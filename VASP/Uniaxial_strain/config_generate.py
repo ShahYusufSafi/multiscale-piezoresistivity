@@ -41,6 +41,8 @@ EDIFF=1E-7
 LCHARG=.TRUE.
 NSW=0
 GGA=PE
+NBANDS=16   #
+NCORE=4     #
 """
 INCAR_BAND = """ISTART=0
 ICHARG=11
@@ -51,9 +53,10 @@ SIGMA=0.05
 ISYM=0
 LORBIT=11
 GGA=PE
+NBANDS=16   #
+NCORE=4 #
+EDIFF=1E-7 #
 """
-
-
 
 def write_line_kpoints(filepath, npts=40):
     segs = [((0.0, 0.5, 0.5), "X_par"),  ((0.0, 0.0, 0.0), "\\Gamma"),

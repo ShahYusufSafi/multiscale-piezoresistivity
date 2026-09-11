@@ -28,7 +28,7 @@ def grid(k0, h = 0.05):
 #print(pnts.shape)
 
 # now I find the actual k0 coordinate from eps_+0.0000
-bs = BSVasprun('./eps_+0.0000/vasprun.xml').get_band_structure('./eps_+0.0000/KPOINTS.line', line_mode=True)
+bs = BSVasprun('./eps_+0.0000/vasprun.band.xml').get_band_structure('./eps_+0.0000/KPOINTS.line', line_mode=True)
 
 cbm1 = bs.get_cbm()
 bi1  = cbm1["band_index"][Spin.up][0]
@@ -95,7 +95,7 @@ os.makedirs(new_DIR, exist_ok=True)
 os.system(f'cp {DIR}/POSCAR {new_DIR}')
 os.system(f'cp {DIR}/POTCAR {new_DIR}')
 os.system(f'cp {DIR}/INCAR.band {new_DIR}')
-os.system(f'cp {DIR}/CHGCAR {new_DIR}')
+os.system(f'cp {DIR}/CHGCAR.scf {new_DIR}')
 
 # create KPOINT
 lines = "Explicit k-points for mass patch\n9\nReciprocal\n"

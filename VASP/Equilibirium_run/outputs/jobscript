@@ -1,0 +1,33 @@
+#!/bin/bash
+#SBATCH -J eq-vasp-vsc5
+#SBATCH -N 1
+#SBATCH --tasks-per-node=64
+#SBATCH --threads-per-core=1
+#SBATCH --time=00:10:00
+#SBATCH --partition=zen3_0512
+#SBATCH --qos=zen3_0512_devel
+
+set -e 
+# VASPBIN=VASP
+# MODFILE=MODULES
+
+
+source /etc/profile.d/modules.sh 2>/dev/null || true
+source "$MODULES"
+
+rm -f OUTCAR* OSZICAR* vasprun*.xml log.scf log.band # remove old stale files
+
+
+# Stage A - SCF on the uniform mesh -> CHGCAR
+cp INCAR.scf   INCAR    || { echo "Missing INCAR.scf";    exit 1; }
+cp KPOINTS.mesh KPOINTS || { echo "Missing KPOINTS.mesh"; exit 1; }
+mpirun -n $SLURM_NTASKS "$VASP" > log.scf
+grep -q "aborting loop because EDIFF is reached" OUTCAR || { echo "ERROR: SCF did not converge"; exit 1; }  
+cp OUTCAR OUTCAR.scf ; cp vasprun.xml vasprun.scf.xml
+
+# Stage B - non-SCF bands on the line path, reads the CHGCAR from Stage A
+cp INCAR.band  INCAR    || { echo "Missing INCAR.band";   exit 1; }
+cp KPOINTS.line KPOINTS || { echo "Missing KPOINTS.line"; exit 1; }
+mpirun -n $SLURM_NTASKS "$VASP" > log.band
+grep -q "aborting loop because EDIFF is reached" OUTCAR || { echo "ERROR: SCF did not converge"; exit 1; }  
+cp OUTCAR OUTCAR.band ; cp vasprun.xml vasprun.band.xml

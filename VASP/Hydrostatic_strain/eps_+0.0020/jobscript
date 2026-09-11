@@ -1,20 +1,38 @@
-source /etc/profile.d/modules.sh 2>/dev/null || true
-module load intel-oneapi-mkl
+#!/bin/bash
+#SBATCH -J hydrostatic-vasp-vsc5
+#SBATCH -N 1
+#SBATCH --tasks-per-node=64
+#SBATCH --threads-per-core=1
+#SBATCH --time=00:10:00
+#SBATCH --partition=zen3_0512
+#SBATCH --qos=zen3_0512_devel
 
-# Stage A - ionic relaxation (shear only; skipped if INCAR.relax absent)
+set -e 
+# VASPBIN=/home/fs72870/shah_soap/VASP/6.6.0/bin/vasp_std
+# MODFILE=/home/fs72870/shah_soap/VASP/6.6.0/modules
+
+source /etc/profile.d/modules.sh 2>/dev/null || true
+: "${VASP:?not exported}" "${MODULES:?not exported}"      # NEW
+source "$MODULES"
+
+# Stage A - ionic relaxation (skipped if INCAR.relax absent)
 if [ -f INCAR.relax ]; then
-    cp INCAR.relax INCAR || { echo "Missing INCAR.relax"; exit 1; }
-    cp KPOINTS.mesh KPOINTS || { echo "Missing kpoints.relax"; exit 1; }
-    vasp > log.relax
+    cp INCAR.relax INCAR   || { echo "Missing INCAR.relax"; exit 1; }
+    cp KPOINTS.mesh KPOINTS || { echo "Missing KPOINTS.mesh"; exit 1; }
+    mpirun -n $SLURM_NTASKS "$VASP" > log.relax           # CHANGED: was $VASPBIN
     cp CONTCAR POSCAR
 fi
 
 # Stage B - SCF on uniform mesh -> writes CHGCAR
-cp INCAR.scf INCAR || { echo "Missing INCAR.scf"; exit 1; }
-cp KPOINTS.mesh KPOINTS || { echo "Missing kpoints.mesh.relax"; exit 1; }
-vasp > log.scf
+cp INCAR.scf INCAR     || { echo "Missing INCAR.scf"; exit 1; }
+cp KPOINTS.mesh KPOINTS || { echo "Missing KPOINTS.mesh"; exit 1; }
+mpirun -n $SLURM_NTASKS "$VASP" > log.scf
+cp OUTCAR OUTCAR.scf ; cp vasprun.xml vasprun.scf.xml ; cp OSZICAR OSZICAR.scf
+grep -q "aborting loop because EDIFF is reached" OUTCAR || { echo "ERROR: SCF not converged"; exit 1; }
 
 # Stage C - non-SCF bands on the k-path, reads CHGCAR
-cp INCAR.band INCAR || { echo "Missing INCAR.band"; exit 1; }
-cp KPOINTS.line KPOINTS || { echo "Missing kopnts.line"; exit 1; }
-vasp > log.band
+cp INCAR.band INCAR     || { echo "Missing INCAR.band"; exit 1; }
+cp KPOINTS.line KPOINTS || { echo "Missing KPOINTS.line"; exit 1; }
+mpirun -n $SLURM_NTASKS "$VASP" > log.band
+cp OUTCAR OUTCAR.band ; cp vasprun.xml vasprun.band.xml
+grep -q "aborting loop because EDIFF is reached" OUTCAR || { echo "ERROR: bands not converged"; exit 1; }

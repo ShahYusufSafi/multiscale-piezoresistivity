@@ -1,0 +1,1907 @@
+ vasp.6.6.0 06Mar2026 (build Mar 13 2026 16:21:33) complex                      
+  
+ executed on             LinuxIFC date 2026.09.10  16:48:51
+ running   64 mpi-ranks, on    1 nodes
+ distrk:  each k-point on   64 cores,    1 groups
+ distr:  one band on NCORE=   4 cores,   16 groups
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+ INCAR:
+   ISTART = 0
+   ICHARG = 2
+   ENCUT = 320
+   ISMEAR = 0
+   SIGMA = 0.05
+   ISYM = 2
+   EDIFF = 1E-6
+   LCHARG = .TRUE.
+   NSW = 0
+   GGA = PE
+   NBANDS = 16
+   NCORE = 4
+
+ POTCAR:    PAW_PBE Si 05Jan2001                  
+ POTCAR:    PAW_PBE Si 05Jan2001                  
+   VRHFIN =Si: s2p2                                                                                 
+   LEXCH  = PE                                                                                      
+   EATOM  =   103.0669 eV,    7.5752 Ry                                                             
+                                                                                                    
+   TITEL  = PAW_PBE Si 05Jan2001                                                                    
+   LULTRA =        F    use ultrasoft PP ?                                                          
+   IUNSCR =        1    unscreen: 0-lin 1-nonlin 2-no                                               
+   RPACOR =    1.500    partial core radius                                                         
+   POMASS =   28.085; ZVAL   =    4.000    mass and valenz                                          
+   RCORE  =    1.900    outmost cutoff radius                                                       
+   RWIGS  =    2.480; RWIGS  =    1.312    wigner-seitz radius (au A)                               
+   ENMAX  =  245.345; ENMIN  =  184.009 eV                                                          
+   ICORE  =        2    local potential                                                             
+   LCOR   =        T    correct aug charges                                                         
+   LPAW   =        T    paw PP                                                                      
+   EAUG   =  322.069                                                                                
+   DEXC   =    0.000                                                                                
+   RMAX   =    1.950    core radius for proj-oper                                                   
+   RAUG   =    1.300    factor for augmentation sphere                                              
+   RDEP   =    1.993    radius for radial grids                                                     
+   RDEPT  =    1.837    core radius for aug-charge                                                  
+                                                                                                    
+   Atomic configuration                                                                             
+    6 entries                                                                                       
+     n  l   j            E        occ.                                                              
+     1  0  0.50     -1785.8828   2.0000                                                             
+     2  0  0.50      -139.4969   2.0000                                                             
+     2  1  1.50       -95.5546   6.0000                                                             
+     3  0  0.50       -10.8127   2.0000                                                             
+     3  1  0.50        -4.0811   2.0000                                                             
+     3  2  1.50        -4.0817   0.0000                                                             
+   Description                                                                                      
+     l       E           TYP  RCUT    TYP  RCUT                                                     
+     0    -10.8127223     23  1.900                                                                 
+     0     -7.6451159     23  1.900                                                                 
+     1     -4.0811372     23  1.900                                                                 
+     1      2.4879257     23  1.900                                                                 
+     2     -4.0817478      7  1.900                                                                 
+  local pseudopotential read in
+  partial core-charges read in
+  partial kinetic energy density read in
+  atomic valenz-charges read in
+  non local Contribution for L=           0  read in
+    real space projection operators read in
+  non local Contribution for L=           0  read in
+    real space projection operators read in
+  non local Contribution for L=           1  read in
+    real space projection operators read in
+  non local Contribution for L=           1  read in
+    real space projection operators read in
+    PAW grid and wavefunctions read in
+ 
+   number of l-projection  operators is LMAX  =           4
+   number of lm-projection operators is LMMAX =           8
+ 
+  PAW_PBE Si 05Jan2001                  :
+ energy of atom  1       EATOM= -103.0669
+ kinetic energy error for atom=    0.0016 (will be added to EATOM!!)
+ 
+ 
+ POSCAR: Si
+  positions in cartesian coordinates
+  No initial velocities read in
+
+
+ exchange-correlation table for PE
+   RHO(1)=    0.500       N(1)  =     2000
+   RHO(2)=  100.500       N(2)  =     4000
+ 
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+ ion  position               nearest neighbor table
+   1  0.000  0.000  0.000-   2 2.33   2 2.33   2 2.33   2 2.33
+   2  0.250  0.250  0.250-   1 2.33   1 2.33   1 2.33   1 2.33
+ 
+  LATTYP: Found a face centered cubic cell.
+ ALAT       =     5.3757000000
+  
+  Lattice vectors:
+  
+ A1 = (   0.0000000000,   2.6878500000,   2.6878500000)
+ A2 = (   2.6878500000,   0.0000000000,   2.6878500000)
+ A3 = (   2.6878500000,   2.6878500000,   0.0000000000)
+
+
+Analysis of symmetry for initial positions (statically):
+=====================================================================
+ Subroutine PRICEL returns:
+ Original cell was already a primitive cell.
+ 
+
+ Routine SETGRP: Setting up the symmetry group for a 
+ face centered cubic supercell.
+
+
+ Subroutine GETGRP returns: Found 48 space group operations
+ (whereof 24 operations were pure point group operations)
+ out of a pool of 48 trial point group operations.
+
+
+The static configuration has the point symmetry T_d .
+ The point group associated with its full space group is O_h .
+
+
+Analysis of symmetry for dynamics (positions and initial velocities):
+=====================================================================
+ Subroutine PRICEL returns:
+ Original cell was already a primitive cell.
+ 
+
+ Routine SETGRP: Setting up the symmetry group for a 
+ face centered cubic supercell.
+
+
+ Subroutine GETGRP returns: Found 48 space group operations
+ (whereof 24 operations were pure point group operations)
+ out of a pool of 48 trial point group operations.
+
+
+The dynamic configuration has the point symmetry T_d .
+ The point group associated with its full space group is O_h .
+
+
+ Subroutine INISYM returns: Found 48 space group operations
+ (whereof 24 operations are pure point group operations),
+ and found     1 'primitive' translations
+
+
+----------------------------------------------------------------------------------------
+
+                                     Primitive cell                                     
+
+  volume of cell :      38.8369
+
+  direct lattice vectors                    reciprocal lattice vectors
+     0.000000000  2.687850000  2.687850000    -0.186022285  0.186022285  0.186022285
+     2.687850000  0.000000000  2.687850000     0.186022285 -0.186022285  0.186022285
+     2.687850000  2.687850000  0.000000000     0.186022285  0.186022285 -0.186022285
+
+  length of vectors
+     3.801193924  3.801193924  3.801193924     0.322200050  0.322200050  0.322200050
+
+  position of ions in fractional coordinates (direct lattice)
+     0.000000000  0.000000000  0.000000000
+     0.250000000  0.250000000  0.250000000
+
+  ion indices of the primitive-cell ions
+   primitive index   ion index
+                 1           1
+                 2           2
+
+----------------------------------------------------------------------------------------
+
+ 
+ 
+ KPOINTS: auto                                    
+
+Automatic generation of k-mesh.
+ Grid dimensions read from file:
+ generate k-points for:    8    8    8
+
+ Generating k-lattice:
+
+  Cartesian coordinates                     Fractional coordinates (reciprocal lattice)
+    -0.023252786  0.023252786  0.023252786     0.125000000  0.000000000  0.000000000
+     0.023252786 -0.023252786  0.023252786     0.000000000  0.125000000  0.000000000
+     0.023252786  0.023252786 -0.023252786     0.000000000  0.000000000  0.125000000
+
+  Length of vectors
+     0.040275006  0.040275006  0.040275006
+
+  Shift w.r.t. Gamma in fractional coordinates (k-lattice)
+     0.000000000  0.000000000  0.000000000
+
+ 
+ Subroutine IBZKPT returns following result:
+ ===========================================
+ 
+ Found     29 irreducible k-points:
+ 
+ Following reciprocal coordinates:
+            Coordinates               Weight
+  0.000000  0.000000  0.000000      1.000000
+  0.125000  0.000000  0.000000      8.000000
+  0.250000  0.000000  0.000000      8.000000
+  0.375000  0.000000  0.000000      8.000000
+  0.500000  0.000000  0.000000      4.000000
+  0.125000  0.125000  0.000000      6.000000
+  0.250000  0.125000  0.000000     24.000000
+  0.375000  0.125000  0.000000     24.000000
+  0.500000  0.125000  0.000000     24.000000
+ -0.375000  0.125000  0.000000     24.000000
+ -0.250000  0.125000  0.000000     24.000000
+ -0.125000  0.125000  0.000000     12.000000
+  0.250000  0.250000  0.000000      6.000000
+  0.375000  0.250000  0.000000     24.000000
+  0.500000  0.250000  0.000000     24.000000
+ -0.375000  0.250000  0.000000     24.000000
+ -0.250000  0.250000  0.000000     12.000000
+  0.375000  0.375000  0.000000      6.000000
+  0.500000  0.375000  0.000000     24.000000
+ -0.375000  0.375000  0.000000     12.000000
+  0.500000  0.500000  0.000000      3.000000
+  0.375000  0.250000  0.125000     24.000000
+  0.500000  0.250000  0.125000     48.000000
+ -0.375000  0.250000  0.125000     24.000000
+  0.500000  0.375000  0.125000     24.000000
+ -0.375000  0.375000  0.125000     48.000000
+ -0.250000  0.375000  0.125000     24.000000
+ -0.375000  0.500000  0.125000     12.000000
+ -0.250000  0.500000  0.250000      6.000000
+ 
+ Following cartesian coordinates:
+            Coordinates               Weight
+  0.000000  0.000000  0.000000      1.000000
+ -0.023253  0.023253  0.023253      8.000000
+ -0.046506  0.046506  0.046506      8.000000
+ -0.069758  0.069758  0.069758      8.000000
+ -0.093011  0.093011  0.093011      4.000000
+  0.000000  0.000000  0.046506      6.000000
+ -0.023253  0.023253  0.069758     24.000000
+ -0.046506  0.046506  0.093011     24.000000
+ -0.069758  0.069758  0.116264     24.000000
+  0.093011 -0.093011 -0.046506     24.000000
+  0.069758 -0.069758 -0.023253     24.000000
+  0.046506 -0.046506  0.000000     12.000000
+  0.000000  0.000000  0.093011      6.000000
+ -0.023253  0.023253  0.116264     24.000000
+ -0.046506  0.046506  0.139517     24.000000
+  0.116264 -0.116264 -0.023253     24.000000
+  0.093011 -0.093011  0.000000     12.000000
+  0.000000  0.000000  0.139517      6.000000
+ -0.023253  0.023253  0.162769     24.000000
+  0.139517 -0.139517  0.000000     12.000000
+  0.000000  0.000000  0.186022      3.000000
+ -0.000000  0.046506  0.093011     24.000000
+ -0.023253  0.069758  0.116264     48.000000
+  0.139517 -0.093011 -0.046506     24.000000
+  0.000000  0.046506  0.139517     24.000000
+  0.162769 -0.116264 -0.023253     48.000000
+  0.139517 -0.093011 -0.000000     24.000000
+  0.186022 -0.139517  0.000000     12.000000
+  0.186022 -0.093011  0.000000      6.000000
+ 
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+
+ Dimension of arrays:
+   k-points           NKPTS =     29   k-points in BZ     NKDIM =     29   number of bands    NBANDS=     16
+   number of dos      NEDOS =    301   number of ions     NIONS =      2
+   non local maximal  LDIM  =      4   non local SUM 2l+1 LMDIM =      8
+   total plane-waves  NPLWV =   5832
+   max r-space proj   IRMAX =      1   max aug-charges    IRDMAX=   5220
+   dimension x,y,z NGX =    18 NGY =   18 NGZ =   18
+   dimension x,y,z NGXF=    36 NGYF=   36 NGZF=   36
+   support grid    NGXF=    36 NGYF=   36 NGZF=   36
+   ions per type =               2
+   NGX,Y,Z   is equivalent  to a cutoff of   7.87,  7.87,  7.87 a.u.
+   NGXF,Y,Z  is equivalent  to a cutoff of  15.74, 15.74, 15.74 a.u.
+
+ SYSTEM =  unknown system                          
+ POSCAR =  Si                                      
+
+ Startparameter for this run:
+   NWRITE =      2    write-flag & timer
+   PREC   = normal    normal or accurate (medium, high low for compatibility)
+   ISTART =      0    job   : 0-new  1-cont  2-samecut
+   ICHARG =      2    charge: 1-file 2-atom 10-const
+   ISPIN  =      1    spin polarized calculation?
+   LNONCOLLINEAR =      F non collinear calculations
+   LSORBIT =      F    spin-orbit coupling
+   INIWAV =      1    electr: 0-lowe 1-rand  2-diag
+   LASPH  =      F    aspherical Exc in radial PAW
+ Electronic Relaxation 1
+   ENCUT  =  320.0 eV  23.52 Ry    4.85 a.u.   5.54  5.54  5.54*2*pi/ulx,y,z
+   ENINI  =  320.0     initial cutoff
+   ENAUG  =  322.1 eV  augmentation charge cutoff
+   NELM   =     60;   NELMIN=  2; NELMDL= -5     # of ELM steps 
+   EDIFF  = 0.1E-05   stopping-criterion for ELM
+   LREAL  =      F    real-space projection
+   NLSPLINE    = F    spline interpolate recip. space projectors
+   LCOMPAT=      F    compatible to vasp.4.4
+   GGA_COMPAT  = T    GGA compatible to vasp.4.4-vasp.4.6
+   LMAXPAW     = -100 max onsite density
+   LMAXMIX     =    2 max onsite mixed and CHGCAR
+   VOSKOWN=      0    Vosko Wilk Nusair interpolation
+   ROPT   =    0.00000
+
+ Ewald summation
+   EWALD_CUTOFF =   4.00
+
+ Ionic relaxation
+   EDIFFG = 0.1E-04   stopping-criterion for IOM
+   NSW    =      0    number of steps for IOM
+   NBLOCK =      1;   KBLOCK =      1    inner block; outer block 
+   IBRION =     -1    ionic relax: 0-MD 1-quasi-New 2-CG
+   NFREE  =      0    steps in history (QN), initial steepest desc. (CG)
+   ISIF   =      2    stress and relaxation
+   IWAVPR =     10    prediction:  0-non 1-charg 2-wave 3-comb
+   MAXDIS =   0.00    maximum displacement; if above reset density
+   ISYM   =      2    0-nonsym 1-usesym 2-fastsym
+   LCORR  =      T    Harris-Foulkes like correction to forces
+
+   POTIM  = 0.5000    time-step for ionic-motion
+   TEIN   =    0.0    initial temperature
+   TEBEG  =    0.0;   TEEND  =   0.0 temperature during run
+   SMASS  =  -3.00    Nose mass-parameter (am)
+   estimated Nose-frequenzy (Omega)   =  0.10E-29 period in steps = 0.13E+47 mass=  -0.330E-27a.u.
+   SCALEE = 1.0000    scale energy and forces
+   NPACO  =    256;   APACO  = 10.0  distance and # of slots for P.C.
+   PSTRESS=    0.0 pullay stress
+
+  Mass of Ions in am
+   POMASS =  28.09
+  Ionic Valenz
+   ZVAL   =   4.00
+  Atomic Wigner-Seitz radii
+   RWIGS  =  -1.00
+  virtual crystal weights 
+   VCA    =   1.00
+   NELECT =       8.0000    total number of electrons
+   NUPDOWN=      -1.0000    fix difference up-down
+
+ DOS related values:
+   EMIN   =  10.00;   EMAX   =-10.00  energy-range for DOS
+   EFERMI =   0.00;   METHOD = LEGACY      
+   ISMEAR =     0;   SIGMA  =   0.05  broadening in eV -4-tet -1-fermi 0-gaus
+   EFERMI_NEDOS =   21; number of points for ismear=-14 and -15
+
+ Electronic relaxation 2 (details)
+   IALGO  =     38    algorithm
+   LDIAG  =      T    sub-space diagonalisation (order eigenvalues)
+   LSUBROT=      F    optimize rotation matrix (better conditioning)
+   LROBUST=      F    robust break criterion during scf (extrapolated energy error)
+   ISEARCH=      0    line search for conjugate gradient (0, 1=use gradient)
+   TURBO    =      0    0=normal 1=particle mesh
+   IRESTART =      0    0=no restart 2=restart with 2 vectors
+   NREBOOT  =      0    no. of reboots
+   NMIN     =      0    reboot dimension
+   EREF     =   0.00    reference energy to select bands
+   IMIX   =      4    mixing-type and parameters
+     AMIX     =   0.40;   BMIX     =  1.00
+     AMIX_MAG =   1.60;   BMIX_MAG =  1.00
+     AMIN     =   0.10
+     WC   =   100.;   INIMIX=   1;  MIXPRE=   1;  MAXMIX= -45
+
+ Intra band minimization:
+   WEIMIN = 0.0000     energy-eigenvalue tresh-hold
+   EBREAK =  0.16E-07  absolut break condition
+   DEPER  =   0.30     relativ break condition  
+
+   TIME   =   0.40     timestep for ELM
+
+  volume/ion in A,a.u.               =      19.42       131.04
+  Fermi-wavevector in a.u.,A,eV,Ry     =   0.966844  1.827070 12.718557  0.934788
+  Thomas-Fermi vector in A             =   2.096680
+ 
+ Write flags
+   LH5          =      F    write vaspwave.h5 (instead of legacy files WAVECAR, CHGCAR, etc.)
+   LWAVE        =      T    write Kohn-Sham orbitals (WAVECAR/vaspwave.h5)
+   LDOWNSAMPLE  =      F    k-point downsampling of WAVECAR
+   LCHARG       =      T    write restart densities (CHGCAR/vaspwave.h5)
+   LCHARGH5     =      F    write charge density to vaspwave.h5
+   LTAU         =      F    evaluate kinetic energy density (TAUCAR/vaspwave.h5)
+   LVTOT        =      F    write LOCPOT, total local potential
+   LVHAR        =      F    write LOCPOT, Hartree potential only
+   WRT_POTENTIAL= None    ! write potential to vaspout.h5
+   WRT_DENSITY  = None    ! write densities to vaspout.h5
+   LELF         =      F    write electronic localiz. function (ELF)
+   LORBIT       =      0    0 simple, 1 ext, 2 COOP (PROOUT), +10 PAW based schemes
+
+
+ Python interface
+   PLUGINS active      =      F    recompile with -DPLUGINS to activate
+ 
+ Dipole corrections
+   LMONO      =      F    monopole corrections only (constant potential shift)
+   LDIPOL     =      F    correct potential (dipole corrections)
+   IDIPOL     =      0    1-x, 2-y, 3-z, 4-all directions 
+   EPSILON    =  1.0000000 bulk dielectric constant
+   LVACPOTAV  =      F  vacuum potentials using an averaging scheme for the charge density
+   VACPOTFLAT =  0.1000000 required flatness to determine vacuum potential
+ 
+Coulomb truncation method
+  LTRUNCATE          =      F  Coulomb kernel truncation to be used
+
+ 
+ Exchange correlation treatment:
+   GGA     = PE    functional components
+   XC_C    = 1    coefficients multiplying the functional components
+   LIBXC   =     F    Libxc                    
+   VOSKOWN =     0    Vosko Wilk Nusair interpolation
+   LHFCALC =     F    Hartree Fock is set to
+   LHFONE  =     F    Hartree Fock one center treatment
+   AEXX    =    0.0000 exact exchange contribution
+   BEXX    =    1.0000 short-range exact exchange contribution
+
+ Parameters of functionals:
+   PE:
+     No parameter
+ 
+ Van der Waals corrections
+   IVDW    =     0    specifies the selected vdW correction
+
+ Linear response parameters
+   LEPSILON=     F    determine dielectric tensor
+   LRPA    =     F    only Hartree local field effects (RPA)
+   LNABLA  =     F    use nabla operator in PAW spheres
+   LVEL    =     F    velocity operator in full k-point grid
+   CSHIFT  =0.1000    complex shift for real part using Kramers Kronig
+   OMEGAMAX=  -1.0    maximum frequency
+   DEG_THRESHOLD= 0.2000000E-02 threshold for treating states as degnerate
+   RTIME   =   -0.100 relaxation time in fs
+  (WPLASMAI=    0.000 imaginary part of plasma frequency in eV, 0.658/RTIME)
+   DFIELD  = 0.0000000 0.0000000 0.0000000 field for delta impulse in time
+ 
+  Optional k-point grid parameters
+   LKPOINTS_OPT  =     F    use optional k-point grid
+   KPOINTS_OPT_MODE=     1    mode for optional k-point grid
+ 
+ Orbital magnetization related:
+   ORBITALMAG=     F  switch on orbital magnetization
+   LCHIMAG   =     F  perturbation theory with respect to B field
+   DQ        =  0.001000  dq finite difference perturbation B field
+   LLRAUG    =     F  two centre corrections for induced B field
+   LZORA     =     F  scalar relativistic for chemical shift
+   LSOSHIFT  =     F  spin-orbit for chemical shift
+   LBONE     =     F  B-component reconstruction in AE one-centre
+   LVGVCALC  =     T  calculate vGv susceptibility
+   LVGVAPPL  =     F  apply vGv susceptibility instead of pGv for G=0
+
+ Random number generation:
+   RANDOM_GENERATOR = DEFAULT
+   PCG_SEED         = not used
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+ Static calculation
+ charge density and potential will be updated during run
+ non-spin polarized calculation
+ Variant of blocked Davidson
+ Davidson routine will perform the subspace rotation
+ perform sub-space diagonalisation
+    after iterative eigenvector-optimisation
+ modified Broyden-mixing scheme, WC =      100.0
+ initial mixing is a Kerker type mixing with AMIX =  0.4000 and BMIX =      1.0000
+ Hartree-type preconditioning will be used
+ using additional bands           12
+ reciprocal scheme for non local part
+ use partial core corrections
+ calculate Harris-corrections to forces 
+   (improved forces if not selfconsistent)
+ use gradient corrections 
+ use of overlap-Matrix (Vanderbilt PP)
+ Gauss-broadening in eV      SIGMA  =   0.05
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+  energy-cutoff  :      320.00
+  volume of cell :       38.84
+      direct lattice vectors                 reciprocal lattice vectors
+     0.000000000  2.687850000  2.687850000    -0.186022285  0.186022285  0.186022285
+     2.687850000  0.000000000  2.687850000     0.186022285 -0.186022285  0.186022285
+     2.687850000  2.687850000  0.000000000     0.186022285  0.186022285 -0.186022285
+
+  length of vectors
+     3.801193924  3.801193924  3.801193924     0.322200050  0.322200050  0.322200050
+
+
+ 
+ k-points in units of 2pi/SCALE and weight: auto                                    
+   0.00000000  0.00000000  0.00000000       0.002
+  -0.02325279  0.02325279  0.02325279       0.016
+  -0.04650557  0.04650557  0.04650557       0.016
+  -0.06975836  0.06975836  0.06975836       0.016
+  -0.09301114  0.09301114  0.09301114       0.008
+   0.00000000  0.00000000  0.04650557       0.012
+  -0.02325279  0.02325279  0.06975836       0.047
+  -0.04650557  0.04650557  0.09301114       0.047
+  -0.06975836  0.06975836  0.11626393       0.047
+   0.09301114 -0.09301114 -0.04650557       0.047
+   0.06975836 -0.06975836 -0.02325279       0.047
+   0.04650557 -0.04650557  0.00000000       0.023
+   0.00000000  0.00000000  0.09301114       0.012
+  -0.02325279  0.02325279  0.11626393       0.047
+  -0.04650557  0.04650557  0.13951671       0.047
+   0.11626393 -0.11626393 -0.02325279       0.047
+   0.09301114 -0.09301114  0.00000000       0.023
+   0.00000000  0.00000000  0.13951671       0.012
+  -0.02325279  0.02325279  0.16276950       0.047
+   0.13951671 -0.13951671  0.00000000       0.023
+   0.00000000  0.00000000  0.18602229       0.006
+  -0.00000000  0.04650557  0.09301114       0.047
+  -0.02325279  0.06975836  0.11626393       0.094
+   0.13951671 -0.09301114 -0.04650557       0.047
+   0.00000000  0.04650557  0.13951671       0.047
+   0.16276950 -0.11626393 -0.02325279       0.094
+   0.13951671 -0.09301114 -0.00000000       0.047
+   0.18602229 -0.13951671  0.00000000       0.023
+   0.18602229 -0.09301114  0.00000000       0.012
+ 
+ k-points in reciprocal lattice and weights: auto                                    
+   0.00000000  0.00000000  0.00000000       0.002
+   0.12500000  0.00000000  0.00000000       0.016
+   0.25000000  0.00000000  0.00000000       0.016
+   0.37500000  0.00000000  0.00000000       0.016
+   0.50000000  0.00000000  0.00000000       0.008
+   0.12500000  0.12500000  0.00000000       0.012
+   0.25000000  0.12500000  0.00000000       0.047
+   0.37500000  0.12500000  0.00000000       0.047
+   0.50000000  0.12500000  0.00000000       0.047
+  -0.37500000  0.12500000  0.00000000       0.047
+  -0.25000000  0.12500000  0.00000000       0.047
+  -0.12500000  0.12500000  0.00000000       0.023
+   0.25000000  0.25000000  0.00000000       0.012
+   0.37500000  0.25000000  0.00000000       0.047
+   0.50000000  0.25000000  0.00000000       0.047
+  -0.37500000  0.25000000  0.00000000       0.047
+  -0.25000000  0.25000000  0.00000000       0.023
+   0.37500000  0.37500000  0.00000000       0.012
+   0.50000000  0.37500000  0.00000000       0.047
+  -0.37500000  0.37500000  0.00000000       0.023
+   0.50000000  0.50000000  0.00000000       0.006
+   0.37500000  0.25000000  0.12500000       0.047
+   0.50000000  0.25000000  0.12500000       0.094
+  -0.37500000  0.25000000  0.12500000       0.047
+   0.50000000  0.37500000  0.12500000       0.047
+  -0.37500000  0.37500000  0.12500000       0.094
+  -0.25000000  0.37500000  0.12500000       0.047
+  -0.37500000  0.50000000  0.12500000       0.023
+  -0.25000000  0.50000000  0.25000000       0.012
+ 
+ position of ions in fractional coordinates (direct lattice) 
+   0.00000000  0.00000000  0.00000000
+   0.25000000  0.25000000  0.25000000
+ 
+ position of ions in cartesian coordinates  (Angst):
+   0.00000000  0.00000000  0.00000000
+   1.34392500  1.34392500  1.34392500
+ 
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+ k-point     1 :   0.0000 0.0000 0.0000  plane waves:     531
+ k-point     2 :   0.1250 0.0000 0.0000  plane waves:     522
+ k-point     3 :   0.2500 0.0000 0.0000  plane waves:     510
+ k-point     4 :   0.3750 0.0000 0.0000  plane waves:     498
+ k-point     5 :   0.5000 0.0000 0.0000  plane waves:     502
+ k-point     6 :   0.1250 0.1250 0.0000  plane waves:     516
+ k-point     7 :   0.2500 0.1250 0.0000  plane waves:     510
+ k-point     8 :   0.3750 0.1250 0.0000  plane waves:     509
+ k-point     9 :   0.5000 0.1250 0.0000  plane waves:     506
+ k-point    10 :  -0.3750 0.1250 0.0000  plane waves:     504
+ k-point    11 :  -0.2500 0.1250 0.0000  plane waves:     507
+ k-point    12 :  -0.1250 0.1250 0.0000  plane waves:     515
+ k-point    13 :   0.2500 0.2500 0.0000  plane waves:     504
+ k-point    14 :   0.3750 0.2500 0.0000  plane waves:     507
+ k-point    15 :   0.5000 0.2500 0.0000  plane waves:     504
+ k-point    16 :  -0.3750 0.2500 0.0000  plane waves:     510
+ k-point    17 :  -0.2500 0.2500 0.0000  plane waves:     500
+ k-point    18 :   0.3750 0.3750 0.0000  plane waves:     496
+ k-point    19 :   0.5000 0.3750 0.0000  plane waves:     494
+ k-point    20 :  -0.3750 0.3750 0.0000  plane waves:     504
+ k-point    21 :   0.5000 0.5000 0.0000  plane waves:     492
+ k-point    22 :   0.3750 0.2500 0.1250  plane waves:     509
+ k-point    23 :   0.5000 0.2500 0.1250  plane waves:     505
+ k-point    24 :  -0.3750 0.2500 0.1250  plane waves:     502
+ k-point    25 :   0.5000 0.3750 0.1250  plane waves:     492
+ k-point    26 :  -0.3750 0.3750 0.1250  plane waves:     501
+ k-point    27 :  -0.2500 0.3750 0.1250  plane waves:     505
+ k-point    28 :  -0.3750 0.5000 0.1250  plane waves:     494
+ k-point    29 :  -0.2500 0.5000 0.2500  plane waves:     516
+
+ maximum and minimum number of plane-waves per node :       137      115
+
+ maximum number of plane-waves:       531
+ maximum index in each direction: 
+   IXMAX=    5   IYMAX=    5   IZMAX=    5
+   IXMIN=   -6   IYMIN=   -6   IZMIN=   -5
+
+
+ parallel 3D FFT for wavefunctions:
+    minimum data exchange during FFTs selected (reduces bandwidth)
+ parallel 3D FFT for charge:
+    minimum data exchange during FFTs selected (reduces bandwidth)
+
+
+ total amount of memory used by VASP MPI-rank0    30577. kBytes
+=======================================================================
+
+   base                                    :      30000. kBytes
+   nonl-proj                               :        271. kBytes
+   fftplans                                :         99. kBytes
+   grid                                    :        130. kBytes
+   one-center                              :          3. kBytes
+   wavefun                                 :         74. kBytes
+ 
+     INWAV:  cpu time      0.0000: real time      0.0000
+ Broyden mixing: mesh for mixing (old mesh)
+   NGX = 11   NGY = 11   NGZ = 11
+  (NGX  = 36   NGY  = 36   NGZ  = 36)
+  gives a total of   1331 points
+
+ initial charge density was supplied:
+ charge density of overlapping atoms calculated
+ number of electron       8.0000000 magnetization 
+ keeping initial charge density in first step
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+ Maximum index for augmentation-charges          313 (set IRDMAX)
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+ First call to EWALD:  gamma=   0.523
+ Maximum number of real-space cells   3x   3x   3
+ Maximum number of reciprocal cells   3x   3x   3
+
+    FEWALD:  cpu time      0.0018: real time      0.0022
+
+
+--------------------------------------- Ionic step        1  -------------------------------------------
+
+
+
+
+--------------------------------------- Iteration      1(   1)  ---------------------------------------
+
+
+    POTLOK:  cpu time      0.0040: real time      0.0044
+    SETDIJ:  cpu time      0.0017: real time      0.0017
+     EDDAV:  cpu time      0.0943: real time      0.0956
+       DOS:  cpu time      0.0017: real time      0.0021
+    --------------------------------------------
+      LOOP:  cpu time      0.1021: real time      0.1042
+
+ eigenvalue-minimisations  :   960
+ total energy-change (2. order) :-0.4816778E+01  (-0.2651075E+03)
+ number of electron       8.0000000 magnetization 
+ augmentation part        8.0000000 magnetization 
+
+ Free energy of the ion-electron system (eV)
+  ---------------------------------------------------
+  alpha Z        PSCENC =         3.46712432
+  Ewald energy   TEWEN  =      -230.87224740
+  -Hartree energ DENC   =       -10.55328700
+  -exchange      EXHF   =         0.00000000
+  -V(xc)+E(xc)   XCENC  =       -18.48216875
+  PAW double counting   =       176.24759923     -141.06103558
+  entropy T*S    EENTRO =        -0.00123084
+  eigenvalues    EBANDS =        10.30780079
+  atomic energy  EATOM  =       206.13066687
+  Solvation  Ediel_sol  =         0.00000000
+  ext. energy  EPLUGINS =         0.00000000
+  ---------------------------------------------------
+  free energy    TOTEN  =        -4.81677837 eV
+
+  energy without entropy =       -4.81554753  energy(sigma->0) =       -4.81616295
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+
+--------------------------------------- Iteration      1(   2)  ---------------------------------------
+
+
+     EDDAV:  cpu time      0.1297: real time      0.1297
+       DOS:  cpu time      0.0003: real time      0.0003
+    --------------------------------------------
+      LOOP:  cpu time      0.1301: real time      0.1301
+
+ eigenvalue-minimisations  :  1312
+ total energy-change (2. order) :-0.6158253E+01  (-0.6087431E+01)
+ number of electron       8.0000000 magnetization 
+ augmentation part        8.0000000 magnetization 
+
+ Free energy of the ion-electron system (eV)
+  ---------------------------------------------------
+  alpha Z        PSCENC =         3.46712432
+  Ewald energy   TEWEN  =      -230.87224740
+  -Hartree energ DENC   =       -10.55328700
+  -exchange      EXHF   =         0.00000000
+  -V(xc)+E(xc)   XCENC  =       -18.48216875
+  PAW double counting   =       176.24759923     -141.06103558
+  entropy T*S    EENTRO =        -0.00000000
+  eigenvalues    EBANDS =         4.14831653
+  atomic energy  EATOM  =       206.13066687
+  Solvation  Ediel_sol  =         0.00000000
+  ext. energy  EPLUGINS =         0.00000000
+  ---------------------------------------------------
+  free energy    TOTEN  =       -10.97503179 eV
+
+  energy without entropy =      -10.97503179  energy(sigma->0) =      -10.97503179
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+
+--------------------------------------- Iteration      1(   3)  ---------------------------------------
+
+
+     EDDAV:  cpu time      0.1014: real time      0.1014
+       DOS:  cpu time      0.0003: real time      0.0003
+    --------------------------------------------
+      LOOP:  cpu time      0.1016: real time      0.1016
+
+ eigenvalue-minimisations  :  1056
+ total energy-change (2. order) :-0.3469313E-01  (-0.3469313E-01)
+ number of electron       8.0000000 magnetization 
+ augmentation part        8.0000000 magnetization 
+
+ Free energy of the ion-electron system (eV)
+  ---------------------------------------------------
+  alpha Z        PSCENC =         3.46712432
+  Ewald energy   TEWEN  =      -230.87224740
+  -Hartree energ DENC   =       -10.55328700
+  -exchange      EXHF   =         0.00000000
+  -V(xc)+E(xc)   XCENC  =       -18.48216875
+  PAW double counting   =       176.24759923     -141.06103558
+  entropy T*S    EENTRO =        -0.00000000
+  eigenvalues    EBANDS =         4.11362339
+  atomic energy  EATOM  =       206.13066687
+  Solvation  Ediel_sol  =         0.00000000
+  ext. energy  EPLUGINS =         0.00000000
+  ---------------------------------------------------
+  free energy    TOTEN  =       -11.00972492 eV
+
+  energy without entropy =      -11.00972492  energy(sigma->0) =      -11.00972492
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+
+--------------------------------------- Iteration      1(   4)  ---------------------------------------
+
+
+     EDDAV:  cpu time      0.1894: real time      0.1903
+       DOS:  cpu time      0.0003: real time      0.0003
+    --------------------------------------------
+      LOOP:  cpu time      0.1898: real time      0.1906
+
+ eigenvalue-minimisations  :  1680
+ total energy-change (2. order) :-0.7988569E-04  (-0.7988549E-04)
+ number of electron       8.0000000 magnetization 
+ augmentation part        8.0000000 magnetization 
+
+ Free energy of the ion-electron system (eV)
+  ---------------------------------------------------
+  alpha Z        PSCENC =         3.46712432
+  Ewald energy   TEWEN  =      -230.87224740
+  -Hartree energ DENC   =       -10.55328700
+  -exchange      EXHF   =         0.00000000
+  -V(xc)+E(xc)   XCENC  =       -18.48216875
+  PAW double counting   =       176.24759923     -141.06103558
+  entropy T*S    EENTRO =        -0.00000000
+  eigenvalues    EBANDS =         4.11354351
+  atomic energy  EATOM  =       206.13066687
+  Solvation  Ediel_sol  =         0.00000000
+  ext. energy  EPLUGINS =         0.00000000
+  ---------------------------------------------------
+  free energy    TOTEN  =       -11.00980481 eV
+
+  energy without entropy =      -11.00980481  energy(sigma->0) =      -11.00980481
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+
+--------------------------------------- Iteration      1(   5)  ---------------------------------------
+
+
+     EDDAV:  cpu time      0.1014: real time      0.1014
+       DOS:  cpu time      0.0003: real time      0.0003
+    CHARGE:  cpu time      0.0038: real time      0.0041
+    MIXING:  cpu time      0.0019: real time      0.0027
+    --------------------------------------------
+      LOOP:  cpu time      0.1073: real time      0.1083
+
+ eigenvalue-minimisations  :  1056
+ total energy-change (2. order) :-0.1978322E-08  (-0.2215067E-08)
+ number of electron       7.9999997 magnetization 
+ augmentation part       -0.4723948 magnetization 
+
+ Broyden mixing:
+  rms(total) = 0.51465E+00    rms(broyden)= 0.51464E+00
+  rms(prec ) = 0.99301E+00
+  weight for this iteration     100.00
+
+ Free energy of the ion-electron system (eV)
+  ---------------------------------------------------
+  alpha Z        PSCENC =         3.46712432
+  Ewald energy   TEWEN  =      -230.87224740
+  -Hartree energ DENC   =       -10.55328700
+  -exchange      EXHF   =         0.00000000
+  -V(xc)+E(xc)   XCENC  =       -18.48216875
+  PAW double counting   =       176.24759923     -141.06103558
+  entropy T*S    EENTRO =        -0.00000000
+  eigenvalues    EBANDS =         4.11354351
+  atomic energy  EATOM  =       206.13066687
+  Solvation  Ediel_sol  =         0.00000000
+  ext. energy  EPLUGINS =         0.00000000
+  ---------------------------------------------------
+  free energy    TOTEN  =       -11.00980481 eV
+
+  energy without entropy =      -11.00980481  energy(sigma->0) =      -11.00980481
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+
+--------------------------------------- Iteration      1(   6)  ---------------------------------------
+
+
+    POTLOK:  cpu time      0.0028: real time      0.0028
+    SETDIJ:  cpu time      0.0008: real time      0.0008
+     EDDAV:  cpu time      0.1237: real time      0.1237
+       DOS:  cpu time      0.0003: real time      0.0003
+    CHARGE:  cpu time      0.0019: real time      0.0019
+    MIXING:  cpu time      0.0009: real time      0.0010
+    --------------------------------------------
+      LOOP:  cpu time      0.1305: real time      0.1306
+
+ eigenvalue-minimisations  :  1216
+ total energy-change (2. order) : 0.1385978E+00  (-0.9366588E-02)
+ number of electron       7.9999997 magnetization 
+ augmentation part       -0.4662493 magnetization 
+
+ Broyden mixing:
+  rms(total) = 0.31390E+00    rms(broyden)= 0.31390E+00
+  rms(prec ) = 0.58654E+00
+  weight for this iteration     100.00
+
+ eigenvalues of (default mixing * dielectric matrix)
+  average eigenvalue GAMMA=   2.5533
+  2.5533
+
+ Free energy of the ion-electron system (eV)
+  ---------------------------------------------------
+  alpha Z        PSCENC =         3.46712432
+  Ewald energy   TEWEN  =      -230.87224740
+  -Hartree energ DENC   =       -12.10037942
+  -exchange      EXHF   =         0.00000000
+  -V(xc)+E(xc)   XCENC  =       -18.23539670
+  PAW double counting   =       398.49855933     -363.43566423
+  entropy T*S    EENTRO =        -0.00000000
+  eigenvalues    EBANDS =         5.67613023
+  atomic energy  EATOM  =       206.13066687
+  Solvation  Ediel_sol  =         0.00000000
+  ext. energy  EPLUGINS =         0.00000000
+  ---------------------------------------------------
+  free energy    TOTEN  =       -10.87120701 eV
+
+  energy without entropy =      -10.87120701  energy(sigma->0) =      -10.87120701
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+
+--------------------------------------- Iteration      1(   7)  ---------------------------------------
+
+
+    POTLOK:  cpu time      0.0027: real time      0.0027
+    SETDIJ:  cpu time      0.0008: real time      0.0008
+     EDDAV:  cpu time      0.1169: real time      0.1169
+       DOS:  cpu time      0.0003: real time      0.0003
+    CHARGE:  cpu time      0.0019: real time      0.0019
+    MIXING:  cpu time      0.0003: real time      0.0003
+    --------------------------------------------
+      LOOP:  cpu time      0.1229: real time      0.1229
+
+ eigenvalue-minimisations  :  1184
+ total energy-change (2. order) : 0.6179234E-01  (-0.1698978E-01)
+ number of electron       7.9999997 magnetization 
+ augmentation part       -0.4587740 magnetization 
+
+ Broyden mixing:
+  rms(total) = 0.20929E-01    rms(broyden)= 0.20929E-01
+  rms(prec ) = 0.43734E-01
+  weight for this iteration     100.00
+
+ eigenvalues of (default mixing * dielectric matrix)
+  average eigenvalue GAMMA=   2.0872
+  1.7941  2.3804
+
+ Free energy of the ion-electron system (eV)
+  ---------------------------------------------------
+  alpha Z        PSCENC =         3.46712432
+  Ewald energy   TEWEN  =      -230.87224740
+  -Hartree energ DENC   =       -14.58809236
+  -exchange      EXHF   =         0.00000000
+  -V(xc)+E(xc)   XCENC  =       -17.83161402
+  PAW double counting   =       932.91051356     -898.00853579
+  entropy T*S    EENTRO =        -0.00000000
+  eigenvalues    EBANDS =         7.98277014
+  atomic energy  EATOM  =       206.13066687
+  Solvation  Ediel_sol  =         0.00000000
+  ext. energy  EPLUGINS =         0.00000000
+  ---------------------------------------------------
+  free energy    TOTEN  =       -10.80941467 eV
+
+  energy without entropy =      -10.80941467  energy(sigma->0) =      -10.80941467
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+
+--------------------------------------- Iteration      1(   8)  ---------------------------------------
+
+
+    POTLOK:  cpu time      0.0027: real time      0.0027
+    SETDIJ:  cpu time      0.0008: real time      0.0008
+     EDDAV:  cpu time      0.1025: real time      0.1025
+       DOS:  cpu time      0.0003: real time      0.0003
+    CHARGE:  cpu time      0.0019: real time      0.0019
+    MIXING:  cpu time      0.0003: real time      0.0003
+    --------------------------------------------
+      LOOP:  cpu time      0.1084: real time      0.1085
+
+ eigenvalue-minimisations  :  1072
+ total energy-change (2. order) :-0.9955284E-03  (-0.3179607E-03)
+ number of electron       7.9999997 magnetization 
+ augmentation part       -0.4593913 magnetization 
+
+ Broyden mixing:
+  rms(total) = 0.91354E-02    rms(broyden)= 0.91353E-02
+  rms(prec ) = 0.14387E-01
+  weight for this iteration     100.00
+
+ eigenvalues of (default mixing * dielectric matrix)
+  average eigenvalue GAMMA=   2.1490
+  2.9302  1.7584  1.7584
+
+ Free energy of the ion-electron system (eV)
+  ---------------------------------------------------
+  alpha Z        PSCENC =         3.46712432
+  Ewald energy   TEWEN  =      -230.87224740
+  -Hartree energ DENC   =       -14.52493248
+  -exchange      EXHF   =         0.00000000
+  -V(xc)+E(xc)   XCENC  =       -17.82894231
+  PAW double counting   =       951.55747713     -916.62849478
+  entropy T*S    EENTRO =        -0.00000000
+  eigenvalues    EBANDS =         7.88893845
+  atomic energy  EATOM  =       206.13066687
+  Solvation  Ediel_sol  =         0.00000000
+  ext. energy  EPLUGINS =         0.00000000
+  ---------------------------------------------------
+  free energy    TOTEN  =       -10.81041020 eV
+
+  energy without entropy =      -10.81041020  energy(sigma->0) =      -10.81041020
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+
+--------------------------------------- Iteration      1(   9)  ---------------------------------------
+
+
+    POTLOK:  cpu time      0.0027: real time      0.0027
+    SETDIJ:  cpu time      0.0008: real time      0.0008
+     EDDAV:  cpu time      0.1431: real time      0.1431
+       DOS:  cpu time      0.0003: real time      0.0003
+    CHARGE:  cpu time      0.0019: real time      0.0019
+    MIXING:  cpu time      0.0001: real time      0.0001
+    --------------------------------------------
+      LOOP:  cpu time      0.1490: real time      0.1490
+
+ eigenvalue-minimisations  :  1392
+ total energy-change (2. order) :-0.1800040E-03  (-0.1811803E-04)
+ number of electron       7.9999997 magnetization 
+ augmentation part       -0.4595307 magnetization 
+
+ Broyden mixing:
+  rms(total) = 0.61051E-02    rms(broyden)= 0.61051E-02
+  rms(prec ) = 0.67727E-02
+  weight for this iteration     100.00
+
+ eigenvalues of (default mixing * dielectric matrix)
+  average eigenvalue GAMMA=   2.0638
+  2.8846  2.2623  2.2623  0.8461
+
+ Free energy of the ion-electron system (eV)
+  ---------------------------------------------------
+  alpha Z        PSCENC =         3.46712432
+  Ewald energy   TEWEN  =      -230.87224740
+  -Hartree energ DENC   =       -14.56584251
+  -exchange      EXHF   =         0.00000000
+  -V(xc)+E(xc)   XCENC  =       -17.81941061
+  PAW double counting   =       964.51009347     -929.57731088
+  entropy T*S    EENTRO =        -0.00000000
+  eigenvalues    EBANDS =         7.91633654
+  atomic energy  EATOM  =       206.13066687
+  Solvation  Ediel_sol  =         0.00000000
+  ext. energy  EPLUGINS =         0.00000000
+  ---------------------------------------------------
+  free energy    TOTEN  =       -10.81059020 eV
+
+  energy without entropy =      -10.81059020  energy(sigma->0) =      -10.81059020
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+
+--------------------------------------- Iteration      1(  10)  ---------------------------------------
+
+
+    POTLOK:  cpu time      0.0027: real time      0.0027
+    SETDIJ:  cpu time      0.0008: real time      0.0008
+     EDDAV:  cpu time      0.1234: real time      0.1234
+       DOS:  cpu time      0.0003: real time      0.0003
+    CHARGE:  cpu time      0.0019: real time      0.0019
+    MIXING:  cpu time      0.0002: real time      0.0002
+    --------------------------------------------
+      LOOP:  cpu time      0.1293: real time      0.1293
+
+ eigenvalue-minimisations  :  1232
+ total energy-change (2. order) :-0.1501424E-04  (-0.1019532E-05)
+ number of electron       7.9999997 magnetization 
+ augmentation part       -0.4594987 magnetization 
+
+ Broyden mixing:
+  rms(total) = 0.66646E-03    rms(broyden)= 0.66646E-03
+  rms(prec ) = 0.11857E-02
+  weight for this iteration     100.00
+
+ eigenvalues of (default mixing * dielectric matrix)
+  average eigenvalue GAMMA=   1.9044
+  2.9406  2.4570  2.1133  1.0055  1.0055
+
+ Free energy of the ion-electron system (eV)
+  ---------------------------------------------------
+  alpha Z        PSCENC =         3.46712432
+  Ewald energy   TEWEN  =      -230.87224740
+  -Hartree energ DENC   =       -14.57075180
+  -exchange      EXHF   =         0.00000000
+  -V(xc)+E(xc)   XCENC  =       -17.81958501
+  PAW double counting   =       956.34536479     -921.41297287
+  entropy T*S    EENTRO =        -0.00000000
+  eigenvalues    EBANDS =         7.92179588
+  atomic energy  EATOM  =       206.13066687
+  Solvation  Ediel_sol  =         0.00000000
+  ext. energy  EPLUGINS =         0.00000000
+  ---------------------------------------------------
+  free energy    TOTEN  =       -10.81060522 eV
+
+  energy without entropy =      -10.81060522  energy(sigma->0) =      -10.81060522
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+
+--------------------------------------- Iteration      1(  11)  ---------------------------------------
+
+
+    POTLOK:  cpu time      0.0026: real time      0.0026
+    SETDIJ:  cpu time      0.0008: real time      0.0008
+     EDDAV:  cpu time      0.1379: real time      0.1379
+       DOS:  cpu time      0.0003: real time      0.0003
+    CHARGE:  cpu time      0.0020: real time      0.0020
+    MIXING:  cpu time      0.0002: real time      0.0002
+    --------------------------------------------
+      LOOP:  cpu time      0.1438: real time      0.1438
+
+ eigenvalue-minimisations  :  1344
+ total energy-change (2. order) :-0.1691397E-05  (-0.2886096E-06)
+ number of electron       7.9999997 magnetization 
+ augmentation part       -0.4595115 magnetization 
+
+ Broyden mixing:
+  rms(total) = 0.46267E-03    rms(broyden)= 0.46267E-03
+  rms(prec ) = 0.59492E-03
+  weight for this iteration     100.00
+
+ eigenvalues of (default mixing * dielectric matrix)
+  average eigenvalue GAMMA=   2.1822
+  3.1367  3.1367  2.6805  2.2073  0.9207  1.0111
+
+ Free energy of the ion-electron system (eV)
+  ---------------------------------------------------
+  alpha Z        PSCENC =         3.46712432
+  Ewald energy   TEWEN  =      -230.87224740
+  -Hartree energ DENC   =       -14.57090213
+  -exchange      EXHF   =         0.00000000
+  -V(xc)+E(xc)   XCENC  =       -17.81948792
+  PAW double counting   =       955.59512863     -920.66215996
+  entropy T*S    EENTRO =        -0.00000000
+  eigenvalues    EBANDS =         7.92127069
+  atomic energy  EATOM  =       206.13066687
+  Solvation  Ediel_sol  =         0.00000000
+  ext. energy  EPLUGINS =         0.00000000
+  ---------------------------------------------------
+  free energy    TOTEN  =       -10.81060691 eV
+
+  energy without entropy =      -10.81060691  energy(sigma->0) =      -10.81060691
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+
+--------------------------------------- Iteration      1(  12)  ---------------------------------------
+
+
+    POTLOK:  cpu time      0.0027: real time      0.0027
+    SETDIJ:  cpu time      0.0008: real time      0.0008
+     EDDAV:  cpu time      0.1236: real time      0.1236
+       DOS:  cpu time      0.0003: real time      0.0004
+    --------------------------------------------
+      LOOP:  cpu time      0.1276: real time      0.1276
+
+ eigenvalue-minimisations  :  1232
+ total energy-change (2. order) :-0.2403182E-06  (-0.4073984E-07)
+ number of electron       7.9999997 magnetization 
+ augmentation part       -0.4595115 magnetization 
+
+ Free energy of the ion-electron system (eV)
+  ---------------------------------------------------
+  alpha Z        PSCENC =         3.46712432
+  Ewald energy   TEWEN  =      -230.87224740
+  -Hartree energ DENC   =       -14.57209613
+  -exchange      EXHF   =         0.00000000
+  -V(xc)+E(xc)   XCENC  =       -17.81959219
+  PAW double counting   =       954.86059111     -919.92772525
+  entropy T*S    EENTRO =        -0.00000000
+  eigenvalues    EBANDS =         7.92267151
+  atomic energy  EATOM  =       206.13066687
+  Solvation  Ediel_sol  =         0.00000000
+  ext. energy  EPLUGINS =         0.00000000
+  ---------------------------------------------------
+  free energy    TOTEN  =       -10.81060715 eV
+
+  energy without entropy =      -10.81060715  energy(sigma->0) =      -10.81060715
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+
+ average (electrostatic) potential at core
+  the test charge radii are     0.9892
+  (the norm of the test charge is              1.0000)
+       1 -82.9000       2 -82.9000
+ 
+ 
+ 
+ E-fermi :   6.4533     XC(G=0):  -9.5284     alpha+bet :-12.3514
+
+ val. band max:        6.1417443996   @ k =   0.0000   0.0000   0.0000
+ cond. band min:       6.7081698201   @ k =   0.3750   0.3750   0.0000
+ fundamental gap:      0.5664254205
+ Fermi energy:         6.4533310888
+
+ k-point     1 :       0.0000    0.0000    0.0000
+  band No.  band energies     occupation 
+      1      -6.0300      2.00000
+      2       6.1417      2.00000
+      3       6.1417      2.00000
+      4       6.1417      2.00000
+      5       8.7203      0.00000
+      6       8.7203      0.00000
+      7       8.7203      0.00000
+      8       9.8708      0.00000
+      9      13.8888      0.00000
+     10      13.8888      0.00000
+     11      14.2238      0.00000
+     12      17.5004      0.00000
+     13      17.5004      0.00000
+     14      17.5004      0.00000
+     15      21.7470      0.00000
+     16      29.6473      0.00000
+
+ k-point     2 :       0.1250    0.0000    0.0000
+  band No.  band energies     occupation 
+      1      -5.8204      2.00000
+      2       4.5330      2.00000
+      3       5.8443      2.00000
+      4       5.8443      2.00000
+      5       8.7306      0.00000
+      6       9.1574      0.00000
+      7       9.1574      0.00000
+      8      11.1441      0.00000
+      9      13.3935      0.00000
+     10      13.3935      0.00000
+     11      15.0266      0.00000
+     12      16.9356      0.00000
+     13      18.6952      0.00000
+     14      18.6952      0.00000
+     15      23.0075      0.00000
+     16      27.5942      0.00000
+
+ k-point     3 :       0.2500    0.0000    0.0000
+  band No.  band energies     occupation 
+      1      -5.2081      2.00000
+      2       2.1586      2.00000
+      3       5.3634      2.00000
+      4       5.3634      2.00000
+      5       8.2789      0.00000
+      6       9.6757      0.00000
+      7       9.6757      0.00000
+      8      13.3215      0.00000
+      9      13.3605      0.00000
+     10      13.3605      0.00000
+     11      15.2432      0.00000
+     12      18.1904      0.00000
+     13      20.9932      0.00000
+     14      20.9932      0.00000
+     15      24.2890      0.00000
+     16      24.2890      0.00000
+
+ k-point     4 :       0.3750    0.0000    0.0000
+  band No.  band energies     occupation 
+      1      -4.2858      2.00000
+      2       0.0869      2.00000
+      3       5.0314      2.00000
+      4       5.0314      2.00000
+      5       7.9195      0.00000
+      6       9.5938      0.00000
+      7       9.5938      0.00000
+      8      14.0903      0.00000
+      9      14.7999      0.00000
+     10      14.7999      0.00000
+     11      16.1123      0.00000
+     12      20.1270      0.00000
+     13      20.1270      0.00000
+     14      20.5999      0.00000
+     15      23.1622      0.00000
+     16      24.9601      0.00000
+
+ k-point     5 :       0.5000    0.0000    0.0000
+  band No.  band energies     occupation 
+      1      -3.6198      2.00000
+      2      -0.9718      2.00000
+      3       4.9179      2.00000
+      4       4.9179      2.00000
+      5       7.7928      0.00000
+      6       9.4712      0.00000
+      7       9.4712      0.00000
+      8      13.9103      0.00000
+      9      16.7896      0.00000
+     10      16.7896      0.00000
+     11      17.6798      0.00000
+     12      17.6798      0.00000
+     13      17.7683      0.00000
+     14      19.6048      0.00000
+     15      25.9422      0.00000
+     16      26.4808      0.00000
+
+ k-point     6 :       0.1250    0.1250    0.0000
+  band No.  band energies     occupation 
+      1      -5.7498      2.00000
+      2       4.8370      2.00000
+      3       5.3078      2.00000
+      4       5.3078      2.00000
+      5       8.1531      0.00000
+      6       9.8978      0.00000
+      7       9.8978      0.00000
+      8      10.8056      0.00000
+      9      12.7085      0.00000
+     10      14.1985      0.00000
+     11      15.3364      0.00000
+     12      17.9839      0.00000
+     13      17.9839      0.00000
+     14      18.4881      0.00000
+     15      23.6093      0.00000
+     16      27.1374      0.00000
+
+ k-point     7 :       0.2500    0.1250    0.0000
+  band No.  band energies     occupation 
+      1      -5.2683      2.00000
+      2       2.8938      2.00000
+      3       4.7832      2.00000
+      4       4.8790      2.00000
+      5       8.2980      0.00000
+      6       9.9779      0.00000
+      7      10.6748      0.00000
+      8      10.9090      0.00000
+      9      13.8882      0.00000
+     10      14.3743      0.00000
+     11      16.3124      0.00000
+     12      17.8884      0.00000
+     13      19.4416      0.00000
+     14      20.7398      0.00000
+     15      24.0341      0.00000
+     16      24.5920      0.00000
+
+ k-point     8 :       0.3750    0.1250    0.0000
+  band No.  band energies     occupation 
+      1      -4.4290      2.00000
+      2       0.7775      2.00000
+      3       4.2758      2.00000
+      4       4.5112      2.00000
+      5       8.4166      0.00000
+      6       9.8637      0.00000
+      7      10.6437      0.00000
+      8      11.6556      0.00000
+      9      15.5525      0.00000
+     10      15.5987      0.00000
+     11      16.3684      0.00000
+     12      19.7626      0.00000
+     13      19.8923      0.00000
+     14      21.6015      0.00000
+     15      23.0476      0.00000
+     16      24.1328      0.00000
+
+ k-point     9 :       0.5000    0.1250    0.0000
+  band No.  band energies     occupation 
+      1      -3.5338      2.00000
+      2      -0.7346      2.00000
+      3       3.8175      2.00000
+      4       4.5396      2.00000
+      5       8.3799      0.00000
+      6       9.7050      0.00000
+      7      10.2552      0.00000
+      8      13.6160      0.00000
+      9      15.2223      0.00000
+     10      16.7382      0.00000
+     11      17.9084      0.00000
+     12      17.9812      0.00000
+     13      19.0072      0.00000
+     14      21.5451      0.00000
+     15      24.8208      0.00000
+     16      26.1090      0.00000
+
+ k-point    10 :      -0.3750    0.1250    0.0000
+  band No.  band energies     occupation 
+      1      -3.7893      2.00000
+      2      -0.3498      2.00000
+      3       3.6262      2.00000
+      4       4.8469      2.00000
+      5       8.5745      0.00000
+      6       9.7959      0.00000
+      7      10.0204      0.00000
+      8      14.1939      0.00000
+      9      14.3046      0.00000
+     10      15.4787      0.00000
+     11      17.5092      0.00000
+     12      18.8609      0.00000
+     13      20.6455      0.00000
+     14      21.2409      0.00000
+     15      23.3330      0.00000
+     16      25.0859      0.00000
+
+ k-point    11 :      -0.2500    0.1250    0.0000
+  band No.  band energies     occupation 
+      1      -4.7447      2.00000
+      2       1.4555      2.00000
+      3       3.7716      2.00000
+      4       5.3530      2.00000
+      5       8.9588      0.00000
+      6       9.8474      0.00000
+      7      10.0333      0.00000
+      8      12.5759      0.00000
+      9      12.6193      0.00000
+     10      16.1245      0.00000
+     11      16.4328      0.00000
+     12      18.7880      0.00000
+     13      20.3531      0.00000
+     14      21.8042      0.00000
+     15      22.8036      0.00000
+     16      24.5978      0.00000
+
+ k-point    12 :      -0.1250    0.1250    0.0000
+  band No.  band energies     occupation 
+      1      -5.4750      2.00000
+      2       3.4472      2.00000
+      3       4.4592      2.00000
+      4       5.8467      2.00000
+      5       9.2939      0.00000
+      6       9.2967      0.00000
+      7       9.5472      0.00000
+      8      11.8756      0.00000
+      9      12.4732      0.00000
+     10      14.2978      0.00000
+     11      16.0663      0.00000
+     12      17.4370      0.00000
+     13      18.6477      0.00000
+     14      20.8172      0.00000
+     15      24.1744      0.00000
+     16      24.5697      0.00000
+
+ k-point    13 :       0.2500    0.2500    0.0000
+  band No.  band energies     occupation 
+      1      -4.9190      2.00000
+      2       2.6319      2.00000
+      3       4.1960      2.00000
+      4       4.1960      2.00000
+      5       7.2450      0.00000
+      6       9.2667      0.00000
+      7      12.0048      0.00000
+      8      12.0048      0.00000
+      9      14.5212      0.00000
+     10      15.1281      0.00000
+     11      17.7857      0.00000
+     12      19.3117      0.00000
+     13      19.3117      0.00000
+     14      20.0221      0.00000
+     15      23.8783      0.00000
+     16      23.8783      0.00000
+
+ k-point    14 :       0.3750    0.2500    0.0000
+  band No.  band energies     occupation 
+      1      -4.1889      2.00000
+      2       1.1689      2.00000
+      3       3.3945      2.00000
+      4       3.8708      2.00000
+      5       7.4656      0.00000
+      6       9.0220      0.00000
+      7      12.2791      0.00000
+      8      12.5068      0.00000
+      9      16.2197      0.00000
+     10      16.6624      0.00000
+     11      17.9889      0.00000
+     12      19.5632      0.00000
+     13      20.1232      0.00000
+     14      21.2313      0.00000
+     15      22.2463      0.00000
+     16      23.5142      0.00000
+
+ k-point    15 :       0.5000    0.2500    0.0000
+  band No.  band energies     occupation 
+      1      -3.2314      2.00000
+      2      -0.3230      2.00000
+      3       2.5089      2.00000
+      4       3.8757      2.00000
+      5       7.6312      0.00000
+      6      10.6131      0.00000
+      7      12.0453      0.00000
+      8      12.1269      0.00000
+      9      16.5501      0.00000
+     10      16.8085      0.00000
+     11      18.4852      0.00000
+     12      19.1057      0.00000
+     13      19.4808      0.00000
+     14      23.2861      0.00000
+     15      24.1520      0.00000
+     16      25.1927      0.00000
+
+ k-point    16 :      -0.3750    0.2500    0.0000
+  band No.  band energies     occupation 
+      1      -3.0164      2.00000
+      2      -0.5941      2.00000
+      3       2.0341      2.00000
+      4       4.2045      2.00000
+      5       7.9704      0.00000
+      6      11.6811      0.00000
+      7      11.6988      0.00000
+      8      13.2267      0.00000
+      9      14.1841      0.00000
+     10      14.3565      0.00000
+     11      18.8756      0.00000
+     12      21.2074      0.00000
+     13      21.6592      0.00000
+     14      22.4920      0.00000
+     15      22.9062      0.00000
+     16      24.8787      0.00000
+
+ k-point    17 :      -0.2500    0.2500    0.0000
+  band No.  band energies     occupation 
+      1      -3.9271      2.00000
+      2       0.6069      2.00000
+      3       2.2724      2.00000
+      4       4.7809      2.00000
+      5       8.6115      0.00000
+      6      10.9990      0.00000
+      7      11.3492      0.00000
+      8      12.4581      0.00000
+      9      12.5825      0.00000
+     10      15.9638      0.00000
+     11      18.9462      0.00000
+     12      19.6324      0.00000
+     13      19.7860      0.00000
+     14      23.0871      0.00000
+     15      23.4706      0.00000
+     16      24.0113      0.00000
+
+ k-point    18 :       0.3750    0.3750    0.0000
+  band No.  band energies     occupation 
+      1      -3.5707      2.00000
+      2       0.3540      2.00000
+      3       3.4620      2.00000
+      4       3.4620      2.00000
+      5       6.7082      0.00000
+      6       7.6282      0.00000
+      7      14.3438      0.00000
+      8      14.3438      0.00000
+      9      16.6661      0.00000
+     10      17.2530      0.00000
+     11      19.3785      0.00000
+     12      19.3785      0.00000
+     13      20.1016      0.00000
+     14      21.5232      0.00000
+     15      22.3037      0.00000
+     16      23.2348      0.00000
+
+ k-point    19 :       0.5000    0.3750    0.0000
+  band No.  band energies     occupation 
+      1      -2.6468      2.00000
+      2      -0.7580      2.00000
+      3       2.5980      2.00000
+      4       3.3846      2.00000
+      5       6.9843      0.00000
+      6       8.0846      0.00000
+      7      14.5497      0.00000
+      8      14.6891      0.00000
+      9      17.0981      0.00000
+     10      17.1364      0.00000
+     11      18.6213      0.00000
+     12      19.4100      0.00000
+     13      21.3092      0.00000
+     14      21.4295      0.00000
+     15      22.3100      0.00000
+     16      25.1264      0.00000
+
+ k-point    20 :      -0.3750    0.3750    0.0000
+  band No.  band energies     occupation 
+      1      -2.1845      2.00000
+      2      -1.1716      2.00000
+      3       1.6967      2.00000
+      4       3.6498      2.00000
+      5       7.3026      0.00000
+      6      10.2958      0.00000
+      7      13.7513      0.00000
+      8      14.3061      0.00000
+      9      14.6182      0.00000
+     10      14.7023      0.00000
+     11      21.2400      0.00000
+     12      21.2483      0.00000
+     13      21.9084      0.00000
+     14      22.1010      0.00000
+     15      22.2929      0.00000
+     16      23.6022      0.00000
+
+ k-point    21 :       0.5000    0.5000    0.0000
+  band No.  band energies     occupation 
+      1      -1.7729      2.00000
+      2      -1.7729      2.00000
+      3       3.2106      2.00000
+      4       3.2106      2.00000
+      5       6.7914      0.00000
+      6       6.7914      0.00000
+      7      16.5275      0.00000
+      8      16.5275      0.00000
+      9      17.2403      0.00000
+     10      17.2403      0.00000
+     11      18.8076      0.00000
+     12      18.8076      0.00000
+     13      19.5932      0.00000
+     14      19.5932      0.00000
+     15      25.2886      0.00000
+     16      25.2886      0.00000
+
+ k-point    22 :       0.3750    0.2500    0.1250
+  band No.  band energies     occupation 
+      1      -4.6640      2.00000
+      2       1.8260      2.00000
+      3       3.3446      2.00000
+      4       4.6783      2.00000
+      5       8.6001      0.00000
+      6      10.1465      0.00000
+      7      10.3350      0.00000
+      8      11.7386      0.00000
+      9      14.0530      0.00000
+     10      16.6400      0.00000
+     11      17.4225      0.00000
+     12      18.3837      0.00000
+     13      20.2276      0.00000
+     14      21.4521      0.00000
+     15      22.2666      0.00000
+     16      24.6847      0.00000
+
+ k-point    23 :       0.5000    0.2500    0.1250
+  band No.  band energies     occupation 
+      1      -3.7477      2.00000
+      2       0.2262      2.00000
+      3       2.7322      2.00000
+      4       4.1561      2.00000
+      5       9.0376      0.00000
+      6       9.7357      0.00000
+      7      11.2259      0.00000
+      8      12.1709      0.00000
+      9      15.3066      0.00000
+     10      16.0441      0.00000
+     11      18.2967      0.00000
+     12      19.3840      0.00000
+     13      20.6532      0.00000
+     14      21.5188      0.00000
+     15      23.6835      0.00000
+     16      24.7843      0.00000
+
+ k-point    24 :      -0.3750    0.2500    0.1250
+  band No.  band energies     occupation 
+      1      -3.0679      2.00000
+      2      -0.7570      2.00000
+      3       2.6076      2.00000
+      4       3.9165      2.00000
+      5       9.2546      0.00000
+      6       9.2768      0.00000
+      7      12.1505      0.00000
+      8      13.3465      0.00000
+      9      13.6760      0.00000
+     10      16.8463      0.00000
+     11      18.0728      0.00000
+     12      18.7513      0.00000
+     13      21.9969      0.00000
+     14      22.0976      0.00000
+     15      24.5852      0.00000
+     16      24.9387      0.00000
+
+ k-point    25 :       0.5000    0.3750    0.1250
+  band No.  band energies     occupation 
+      1      -3.3643      2.00000
+      2       0.1300      2.00000
+      3       2.6764      2.00000
+      4       3.2949      2.00000
+      5       8.0795      0.00000
+      6       8.7701      0.00000
+      7      12.0035      0.00000
+      8      14.2887      0.00000
+      9      16.5114      0.00000
+     10      16.5462      0.00000
+     11      19.3440      0.00000
+     12      19.6905      0.00000
+     13      20.6044      0.00000
+     14      20.9905      0.00000
+     15      23.1211      0.00000
+     16      23.4872      0.00000
+
+ k-point    26 :      -0.3750    0.3750    0.1250
+  band No.  band energies     occupation 
+      1      -2.4578      2.00000
+      2      -0.8670      2.00000
+      3       1.9518      2.00000
+      4       3.0872      2.00000
+      5       8.5219      0.00000
+      6      10.4406      0.00000
+      7      11.5200      0.00000
+      8      13.7146      0.00000
+      9      14.7008      0.00000
+     10      17.4249      0.00000
+     11      18.6164      0.00000
+     12      20.6824      0.00000
+     13      21.8109      0.00000
+     14      22.4876      0.00000
+     15      23.9463      0.00000
+     16      24.7985      0.00000
+
+ k-point    27 :      -0.2500    0.3750    0.1250
+  band No.  band energies     occupation 
+      1      -2.8188      2.00000
+      2      -0.4958      2.00000
+      3       1.7782      2.00000
+      4       3.4768      2.00000
+      5       9.0160      0.00000
+      6      10.7322      0.00000
+      7      11.4319      0.00000
+      8      13.2713      0.00000
+      9      14.1825      0.00000
+     10      15.5532      0.00000
+     11      20.4399      0.00000
+     12      20.7102      0.00000
+     13      20.9849      0.00000
+     14      22.8047      0.00000
+     15      23.0105      0.00000
+     16      24.8771      0.00000
+
+ k-point    28 :      -0.3750    0.5000    0.1250
+  band No.  band energies     occupation 
+      1      -1.6884      2.00000
+      2      -1.6884      2.00000
+      3       2.6172      2.00000
+      4       2.6172      2.00000
+      5       8.0917      0.00000
+      6       8.0917      0.00000
+      7      14.1346      0.00000
+      8      14.1346      0.00000
+      9      16.9154      0.00000
+     10      16.9154      0.00000
+     11      19.2766      0.00000
+     12      19.2766      0.00000
+     13      22.0657      0.00000
+     14      22.0657      0.00000
+     15      23.7780      0.00000
+     16      23.7780      0.00000
+
+ k-point    29 :      -0.2500    0.5000    0.2500
+  band No.  band energies     occupation 
+      1      -1.5947      2.00000
+      2      -1.5947      2.00000
+      3       2.1599      2.00000
+      4       2.1599      2.00000
+      5      10.4094      0.00000
+      6      10.4094      0.00000
+      7      11.2560      0.00000
+      8      11.2560      0.00000
+      9      16.9233      0.00000
+     10      16.9233      0.00000
+     11      19.4510      0.00000
+     12      19.4510      0.00000
+     13      22.8108      0.00000
+     14      22.8108      0.00000
+     15      25.0283      0.00000
+     16      25.0283      0.00000
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+ soft charge-density along one line, spin component           1
+         0         1         2         3         4         5         6         7         8         9
+ total charge-density along one line
+ 
+ pseudopotential strength for first ion, spin component:           1
+ 18.379  25.641  -0.000  -0.000  -0.000  -0.000  -0.000  -0.000
+ 25.641  35.778  -0.000  -0.000  -0.000  -0.000  -0.000  -0.000
+ -0.000  -0.000   4.175  -0.000  -0.000   7.780  -0.000  -0.000
+ -0.000  -0.000  -0.000   4.175  -0.000  -0.000   7.780  -0.000
+ -0.000  -0.000  -0.000  -0.000   4.175  -0.000  -0.000   7.780
+ -0.000  -0.000   7.780  -0.000  -0.000  14.507  -0.000  -0.000
+ -0.000  -0.000  -0.000   7.780  -0.000  -0.000  14.507  -0.000
+ -0.000  -0.000  -0.000  -0.000   7.780  -0.000  -0.000  14.507
+ total augmentation occupancy for first ion, spin component:           1
+  6.008  -2.327   0.000   0.000   0.000   0.000  -0.000  -0.000
+ -2.327   1.013  -0.000   0.000   0.000   0.000   0.000   0.000
+  0.000  -0.000   3.173  -0.000   0.000  -0.736  -0.000   0.000
+  0.000   0.000  -0.000   3.173  -0.000  -0.000  -0.736   0.000
+ -0.000   0.000   0.000  -0.000   3.173   0.000   0.000  -0.736
+ -0.000   0.000  -0.736   0.000   0.000   0.180   0.000   0.000
+ -0.000   0.000  -0.000  -0.736  -0.000  -0.000   0.180  -0.000
+  0.000   0.000   0.000   0.000  -0.736   0.000   0.000   0.180
+
+
+------------------------ aborting loop because EDIFF is reached ----------------------------------------
+
+
+    CHARGE:  cpu time      0.0020: real time      0.0020
+    FORLOC:  cpu time      0.0002: real time      0.0002
+    FORNL :  cpu time      0.0015: real time      0.0017
+    STRESS:  cpu time      0.0080: real time      0.0082
+    FORCOR:  cpu time      0.0026: real time      0.0029
+    FORHAR:  cpu time      0.0007: real time      0.0011
+    MIXING:  cpu time      0.0003: real time      0.0003
+    OFIELD:  cpu time      0.0001: real time      0.0001
+
+  FORCE on cell =-STRESS in cart. coord.  units (eV):
+  Direction    XX          YY          ZZ          XY          YZ          ZX
+  --------------------------------------------------------------------------------------
+  Alpha Z     3.46712     3.46712     3.46712
+  Ewald     -76.95745   -76.95745   -76.95745     0.00000    -0.00000     0.00000
+  Hartree     4.85736     4.85736     4.85736     0.00000     0.00000     0.00000
+  E(xc)     -25.55531   -25.55531   -25.55531     0.00000     0.00000     0.00000
+  Local     -28.84625   -28.84625   -28.84625     0.00003     0.00003     0.00003
+  n-local    79.61081    80.77055    75.01003     2.33685    -1.26263     0.64275
+  augment   -11.65872   -11.65872   -11.65872    -0.00003    -0.00003    -0.00003
+  Kinetic    59.48074    56.79805    56.06770     3.52972    -0.69415     0.99384
+  Fock        0.00000     0.00000     0.00000     0.00000     0.00000     0.00000
+  -------------------------------------------------------------------------------------
+  Total       1.21938     1.21938     1.21938     0.00000    -0.00000     0.00000
+  in kB      50.30406    50.30406    50.30406     0.00000    -0.00000     0.00000
+  external pressure =       50.30 kB  Pullay stress =        0.00 kB
+
+
+ VOLUME and BASIS-vectors are now :
+ -----------------------------------------------------------------------------
+  energy-cutoff  :      320.00
+  volume of cell :       38.84
+      direct lattice vectors                 reciprocal lattice vectors
+     0.000000000  2.687850000  2.687850000    -0.186022285  0.186022285  0.186022285
+     2.687850000  0.000000000  2.687850000     0.186022285 -0.186022285  0.186022285
+     2.687850000  2.687850000  0.000000000     0.186022285  0.186022285 -0.186022285
+
+  length of vectors
+     3.801193924  3.801193924  3.801193924     0.322200050  0.322200050  0.322200050
+
+
+ FORCES acting on ions
+    electron-ion (+dipol)            ewald-force                    non-local-force                 convergence-correction
+ -----------------------------------------------------------------------------------------------
+   0.103E-05 0.103E-05 0.109E-05   0.249E-14 0.339E-14 -.134E-13   0.278E-16 0.694E-17 0.451E-16   -.158E-07 -.158E-07 -.158E-07
+   -.103E-05 -.103E-05 -.109E-05   -.266E-14 -.317E-14 0.126E-13   -.139E-16 0.139E-16 -.694E-17   0.158E-07 0.158E-07 0.158E-07
+ -----------------------------------------------------------------------------------------------
+   -.518E-13 -.513E-13 -.238E-13   -.165E-15 0.220E-15 -.728E-15   0.139E-16 0.208E-16 0.382E-16   0.570E-14 0.290E-14 -.179E-14
+ 
+ 
+ POSITION                                       TOTAL-FORCE (eV/Angst)
+ -----------------------------------------------------------------------------------
+      0.00000      0.00000      0.00000        -0.000000      0.000000      0.000000
+      1.34392      1.34392      1.34392         0.000000     -0.000000     -0.000000
+ -----------------------------------------------------------------------------------
+    total drift:                               -0.000000     -0.000000     -0.000000
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+  FREE ENERGIE OF THE ION-ELECTRON SYSTEM (eV)
+  ---------------------------------------------------
+  free  energy   TOTEN  =       -10.81060715 eV
+
+  energy  without entropy=      -10.81060715  energy(sigma->0) =      -10.81060715
+ 
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+    POTLOK:  cpu time      0.0045: real time      0.0045
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+ writing wavefunctions
+     LOOP+:  cpu time      1.6688: real time      1.6793
+    4ORBIT:  cpu time      0.0000: real time      0.0000
+
+ total amount of memory used by VASP MPI-rank0    30577. kBytes
+=======================================================================
+
+   base                                    :      30000. kBytes
+   nonl-proj                               :        271. kBytes
+   fftplans                                :         99. kBytes
+   grid                                    :        130. kBytes
+   one-center                              :          3. kBytes
+   wavefun                                 :         74. kBytes
+ 
+  
+  
+ General timing and accounting informations for this job:
+ ========================================================
+  
+                  Total CPU time used (sec):        3.066
+                            User time (sec):        2.128
+                          System time (sec):        0.939
+                         Elapsed time (sec):        5.609
+  
+                   Maximum memory used (kb):      183464.
+                   Average memory used (kb):          N/A
+  
+                          Minor page faults:        21441
+                          Major page faults:            3
+                 Voluntary context switches:         6536

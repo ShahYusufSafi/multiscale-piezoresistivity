@@ -1,9 +1,9 @@
- vasp.6.3.0 20Jan22 (build Mar 29 2022 17:59:55) complex                        
+ vasp.6.6.0 06Mar2026 (build Mar 13 2026 16:21:33) complex                      
   
- executed on           IFC91_ompi date 2026.09.01  14:20:11
- running on    1 total cores
- distrk:  each k-point on    1 cores,    1 groups
- distr:  one band on NCORE=   1 cores,    1 groups
+ executed on             LinuxIFC date 2026.09.11  15:47:41
+ running   64 mpi-ranks, on    1 nodes
+ distrk:  each k-point on   64 cores,    1 groups
+ distr:  one band on NCORE=   4 cores,   16 groups
 
 
 --------------------------------------------------------------------------------------------------------
@@ -19,6 +19,9 @@
    ISYM = 0
    LORBIT = 11
    GGA = PE
+   NBANDS = 16
+   NCORE = 4
+   EDIFF = 1E-7
 
  POTCAR:    PAW_PBE Si 05Jan2001                  
  POTCAR:    PAW_PBE Si 05Jan2001                  
@@ -85,7 +88,9 @@
  POSCAR: Si
   positions in cartesian coordinates
   No initial velocities read in
- exchange correlation table for  LEXCH =        8
+
+
+ exchange-correlation table for PE
    RHO(1)=    0.500       N(1)  =     2000
    RHO(2)=  100.500       N(2)  =     4000
  
@@ -205,37 +210,37 @@ Interpolating k-points between supplied coordinates.
 
  Following cartesian coordinates:
             Coordinates               Weight
-  0.149613  0.000000 -0.000000      0.016667
-  0.150041  0.000000 -0.000000      0.016667
-  0.150469  0.000000 -0.000000      0.016667
-  0.150897  0.000000 -0.000000      0.016667
-  0.151325  0.000000 -0.000000      0.016667
-  0.151753  0.000000 -0.000000      0.016667
-  0.152181  0.000000 -0.000000      0.016667
-  0.152609  0.000000 -0.000000      0.016667
-  0.153037 -0.000000  0.000000      0.016667
-  0.153465 -0.000000  0.000000      0.016667
-  0.153893 -0.000000  0.000000      0.016667
-  0.154321 -0.000000  0.000000      0.016667
-  0.154749 -0.000000  0.000000      0.016667
-  0.155177  0.000000 -0.000000      0.016667
-  0.155606  0.000000 -0.000000      0.016667
-  0.156034  0.000000 -0.000000      0.016667
-  0.156462  0.000000 -0.000000      0.016667
-  0.156890  0.000000 -0.000000      0.016667
-  0.157318  0.000000 -0.000000      0.016667
-  0.157746  0.000000 -0.000000      0.016667
-  0.158174  0.000000 -0.000000      0.016667
-  0.158602  0.000000 -0.000000      0.016667
-  0.159030 -0.000000  0.000000      0.016667
-  0.159458 -0.000000  0.000000      0.016667
-  0.159886 -0.000000  0.000000      0.016667
-  0.160314 -0.000000  0.000000      0.016667
-  0.160742 -0.000000  0.000000      0.016667
-  0.161170  0.000000 -0.000000      0.016667
-  0.161598  0.000000 -0.000000      0.016667
-  0.162026  0.000000 -0.000000      0.016667
-  0.155838 -0.006225 -0.000000      0.016667
+  0.149613  0.000000  0.000000      0.016667
+  0.150041  0.000000  0.000000      0.016667
+  0.150469  0.000000  0.000000      0.016667
+  0.150897  0.000000  0.000000      0.016667
+  0.151325  0.000000  0.000000      0.016667
+  0.151753  0.000000  0.000000      0.016667
+  0.152181  0.000000  0.000000      0.016667
+  0.152609  0.000000  0.000000      0.016667
+  0.153037  0.000000  0.000000      0.016667
+  0.153465  0.000000  0.000000      0.016667
+  0.153893  0.000000  0.000000      0.016667
+  0.154321  0.000000  0.000000      0.016667
+  0.154749  0.000000  0.000000      0.016667
+  0.155177  0.000000  0.000000      0.016667
+  0.155606  0.000000  0.000000      0.016667
+  0.156034  0.000000  0.000000      0.016667
+  0.156462  0.000000  0.000000      0.016667
+  0.156890  0.000000  0.000000      0.016667
+  0.157318  0.000000  0.000000      0.016667
+  0.157746  0.000000  0.000000      0.016667
+  0.158174  0.000000  0.000000      0.016667
+  0.158602  0.000000  0.000000      0.016667
+  0.159030  0.000000  0.000000      0.016667
+  0.159458  0.000000  0.000000      0.016667
+  0.159886  0.000000  0.000000      0.016667
+  0.160314  0.000000  0.000000      0.016667
+  0.160742  0.000000  0.000000      0.016667
+  0.161170  0.000000  0.000000      0.016667
+  0.161598  0.000000  0.000000      0.016667
+  0.162026  0.000000  0.000000      0.016667
+  0.155838 -0.006225  0.000000      0.016667
   0.155837 -0.005796  0.000001      0.016667
   0.155837 -0.005367  0.000001      0.016667
   0.155836 -0.004939  0.000002      0.016667
@@ -274,7 +279,7 @@ Interpolating k-points between supplied coordinates.
 
 
  Dimension of arrays:
-   k-points           NKPTS =     60   k-points in BZ     NKDIM =     60   number of bands    NBANDS=      8
+   k-points           NKPTS =     60   k-points in BZ     NKDIM =     60   number of bands    NBANDS=     16
    number of dos      NEDOS =    301   number of ions     NIONS =      2
    non local maximal  LDIM  =      4   non local SUM 2l+1 LMDIM =      8
    total plane-waves  NPLWV =  13824
@@ -304,7 +309,7 @@ Interpolating k-points between supplied coordinates.
    ENINI  =  320.0     initial cutoff
    ENAUG  =  322.1 eV  augmentation charge cutoff
    NELM   =     60;   NELMIN=  2; NELMDL= -5     # of ELM steps 
-   EDIFF  = 0.1E-03   stopping-criterion for ELM
+   EDIFF  = 0.1E-06   stopping-criterion for ELM
    LREAL  =      F    real-space projection
    NLSPLINE    = F    spline interpolate recip. space projectors
    LCOMPAT=      F    compatible to vasp.4.4
@@ -313,14 +318,19 @@ Interpolating k-points between supplied coordinates.
    LMAXMIX     =    2 max onsite mixed and CHGCAR
    VOSKOWN=      0    Vosko Wilk Nusair interpolation
    ROPT   =    0.00000
+
+ Ewald summation
+   EWALD_CUTOFF =   4.00
+
  Ionic relaxation
-   EDIFFG = 0.1E-02   stopping-criterion for IOM
+   EDIFFG = 0.1E-05   stopping-criterion for IOM
    NSW    =      0    number of steps for IOM
    NBLOCK =      1;   KBLOCK =      1    inner block; outer block 
    IBRION =     -1    ionic relax: 0-MD 1-quasi-New 2-CG
    NFREE  =      0    steps in history (QN), initial steepest desc. (CG)
    ISIF   =      2    stress and relaxation
    IWAVPR =     10    prediction:  0-non 1-charg 2-wave 3-comb
+   MAXDIS =   0.00    maximum displacement; if above reset density
    ISYM   =      0    0-nonsym 1-usesym 2-fastsym
    LCORR  =      T    Harris-Foulkes like correction to forces
 
@@ -346,13 +356,16 @@ Interpolating k-points between supplied coordinates.
 
  DOS related values:
    EMIN   =  10.00;   EMAX   =-10.00  energy-range for DOS
-   EFERMI =   0.00
+   EFERMI =   0.00;   METHOD = LEGACY      
    ISMEAR =     0;   SIGMA  =   0.05  broadening in eV -4-tet -1-fermi 0-gaus
+   EFERMI_NEDOS =   21; number of points for ismear=-14 and -15
 
  Electronic relaxation 2 (details)
    IALGO  =     38    algorithm
    LDIAG  =      T    sub-space diagonalisation (order eigenvalues)
    LSUBROT=      F    optimize rotation matrix (better conditioning)
+   LROBUST=      F    robust break criterion during scf (extrapolated energy error)
+   ISEARCH=      0    line search for conjugate gradient (0, 1=use gradient)
    TURBO    =      0    0=normal 1=particle mesh
    IRESTART =      0    0=no restart 2=restart with 2 vectors
    NREBOOT  =      0    no. of reboots
@@ -366,7 +379,7 @@ Interpolating k-points between supplied coordinates.
 
  Intra band minimization:
    WEIMIN = 0.0000     energy-eigenvalue tresh-hold
-   EBREAK =  0.31E-05  absolut break condition
+   EBREAK =  0.16E-08  absolut break condition
    DEPER  =   0.30     relativ break condition  
 
    TIME   =   0.40     timestep for ELM
@@ -376,29 +389,51 @@ Interpolating k-points between supplied coordinates.
   Thomas-Fermi vector in A             =   2.086170
  
  Write flags
-   LWAVE        =      T    write WAVECAR
+   LH5          =      F    write vaspwave.h5 (instead of legacy files WAVECAR, CHGCAR, etc.)
+   LWAVE        =      T    write Kohn-Sham orbitals (WAVECAR/vaspwave.h5)
    LDOWNSAMPLE  =      F    k-point downsampling of WAVECAR
-   LCHARG       =      T    write CHGCAR
+   LCHARG       =      T    write restart densities (CHGCAR/vaspwave.h5)
+   LCHARGH5     =      F    write charge density to vaspwave.h5
+   LTAU         =      F    evaluate kinetic energy density (TAUCAR/vaspwave.h5)
    LVTOT        =      F    write LOCPOT, total local potential
    LVHAR        =      F    write LOCPOT, Hartree potential only
+   WRT_POTENTIAL= None    ! write potential to vaspout.h5
+   WRT_DENSITY  = None    ! write densities to vaspout.h5
    LELF         =      F    write electronic localiz. function (ELF)
    LORBIT       =     11    0 simple, 1 ext, 2 COOP (PROOUT), +10 PAW based schemes
 
 
+ Python interface
+   PLUGINS active      =      F    recompile with -DPLUGINS to activate
+ 
  Dipole corrections
-   LMONO  =      F    monopole corrections only (constant potential shift)
-   LDIPOL =      F    correct potential (dipole corrections)
-   IDIPOL =      0    1-x, 2-y, 3-z, 4-all directions 
-   EPSILON=  1.0000000 bulk dielectric constant
+   LMONO      =      F    monopole corrections only (constant potential shift)
+   LDIPOL     =      F    correct potential (dipole corrections)
+   IDIPOL     =      0    1-x, 2-y, 3-z, 4-all directions 
+   EPSILON    =  1.0000000 bulk dielectric constant
+   LVACPOTAV  =      F  vacuum potentials using an averaging scheme for the charge density
+   VACPOTFLAT =  0.1000000 required flatness to determine vacuum potential
+ 
+Coulomb truncation method
+  LTRUNCATE          =      F  Coulomb kernel truncation to be used
 
+ 
  Exchange correlation treatment:
-   GGA     =    PE    GGA type
-   LEXCH   =     8    internal setting for exchange type
+   GGA     = PE    functional components
+   XC_C    = 1    coefficients multiplying the functional components
    LIBXC   =     F    Libxc                    
    VOSKOWN =     0    Vosko Wilk Nusair interpolation
    LHFCALC =     F    Hartree Fock is set to
    LHFONE  =     F    Hartree Fock one center treatment
    AEXX    =    0.0000 exact exchange contribution
+   BEXX    =    1.0000 short-range exact exchange contribution
+
+ Parameters of functionals:
+   PE:
+     No parameter
+ 
+ Van der Waals corrections
+   IVDW    =     0    specifies the selected vdW correction
 
  Linear response parameters
    LEPSILON=     F    determine dielectric tensor
@@ -421,7 +456,15 @@ Interpolating k-points between supplied coordinates.
    LCHIMAG   =     F  perturbation theory with respect to B field
    DQ        =  0.001000  dq finite difference perturbation B field
    LLRAUG    =     F  two centre corrections for induced B field
+   LZORA     =     F  scalar relativistic for chemical shift
+   LSOSHIFT  =     F  spin-orbit for chemical shift
+   LBONE     =     F  B-component reconstruction in AE one-centre
+   LVGVCALC  =     T  calculate vGv susceptibility
+   LVGVAPPL  =     F  apply vGv susceptibility instead of pGv for G=0
 
+ Random number generation:
+   RANDOM_GENERATOR = DEFAULT
+   PCG_SEED         = not used
 
 
 --------------------------------------------------------------------------------------------------------
@@ -435,7 +478,7 @@ Interpolating k-points between supplied coordinates.
  perform sub-space diagonalisation
     after iterative eigenvector-optimisation
  no mixing
- using additional bands            4
+ using additional bands           12
  reciprocal scheme for non local part
  use partial core corrections
  calculate Harris-corrections to forces 
@@ -463,37 +506,37 @@ Interpolating k-points between supplied coordinates.
 
  
  k-points in units of 2pi/SCALE and weight: mass legs: longitudinal then transverse 
-   0.14961326  0.00000000 -0.00000000       0.017
-   0.15004128  0.00000000 -0.00000000       0.017
-   0.15046930  0.00000000 -0.00000000       0.017
-   0.15089731  0.00000000 -0.00000000       0.017
-   0.15132533  0.00000000 -0.00000000       0.017
-   0.15175335  0.00000000 -0.00000000       0.017
-   0.15218137  0.00000000 -0.00000000       0.017
-   0.15260939  0.00000000 -0.00000000       0.017
-   0.15303740 -0.00000000  0.00000000       0.017
-   0.15346542 -0.00000000  0.00000000       0.017
-   0.15389344 -0.00000000  0.00000000       0.017
-   0.15432146 -0.00000000  0.00000000       0.017
-   0.15474948 -0.00000000  0.00000000       0.017
-   0.15517749  0.00000000 -0.00000000       0.017
-   0.15560551  0.00000000 -0.00000000       0.017
-   0.15603353  0.00000000 -0.00000000       0.017
-   0.15646155  0.00000000 -0.00000000       0.017
-   0.15688957  0.00000000 -0.00000000       0.017
-   0.15731758  0.00000000 -0.00000000       0.017
-   0.15774560  0.00000000 -0.00000000       0.017
-   0.15817362  0.00000000 -0.00000000       0.017
-   0.15860164  0.00000000 -0.00000000       0.017
-   0.15902966 -0.00000000  0.00000000       0.017
-   0.15945767 -0.00000000  0.00000000       0.017
-   0.15988569 -0.00000000  0.00000000       0.017
-   0.16031371 -0.00000000  0.00000000       0.017
-   0.16074173 -0.00000000  0.00000000       0.017
-   0.16116975  0.00000000 -0.00000000       0.017
-   0.16159776  0.00000000 -0.00000000       0.017
-   0.16202578  0.00000000 -0.00000000       0.017
-   0.15583794 -0.00622468 -0.00000000       0.017
+   0.14961326  0.00000000  0.00000000       0.017
+   0.15004128  0.00000000  0.00000000       0.017
+   0.15046930  0.00000000  0.00000000       0.017
+   0.15089731  0.00000000  0.00000000       0.017
+   0.15132533  0.00000000  0.00000000       0.017
+   0.15175335  0.00000000  0.00000000       0.017
+   0.15218137  0.00000000  0.00000000       0.017
+   0.15260939  0.00000000  0.00000000       0.017
+   0.15303740  0.00000000  0.00000000       0.017
+   0.15346542  0.00000000  0.00000000       0.017
+   0.15389344  0.00000000  0.00000000       0.017
+   0.15432146  0.00000000  0.00000000       0.017
+   0.15474948  0.00000000  0.00000000       0.017
+   0.15517749  0.00000000  0.00000000       0.017
+   0.15560551  0.00000000  0.00000000       0.017
+   0.15603353  0.00000000  0.00000000       0.017
+   0.15646155  0.00000000  0.00000000       0.017
+   0.15688957  0.00000000  0.00000000       0.017
+   0.15731758  0.00000000  0.00000000       0.017
+   0.15774560  0.00000000  0.00000000       0.017
+   0.15817362  0.00000000  0.00000000       0.017
+   0.15860164  0.00000000  0.00000000       0.017
+   0.15902966  0.00000000  0.00000000       0.017
+   0.15945767  0.00000000  0.00000000       0.017
+   0.15988569  0.00000000  0.00000000       0.017
+   0.16031371  0.00000000  0.00000000       0.017
+   0.16074173  0.00000000  0.00000000       0.017
+   0.16116975  0.00000000  0.00000000       0.017
+   0.16159776  0.00000000  0.00000000       0.017
+   0.16202578  0.00000000  0.00000000       0.017
+   0.15583794 -0.00622468  0.00000000       0.017
    0.15583730 -0.00579602  0.00000064       0.017
    0.15583667 -0.00536737  0.00000127       0.017
    0.15583603 -0.00493872  0.00000191       0.017
@@ -599,68 +642,68 @@ Interpolating k-points between supplied coordinates.
 --------------------------------------------------------------------------------------------------------
 
 
- k-point   1 :   0.0000 0.4062 0.4062  plane waves:     508
- k-point   2 :   0.0000 0.4074 0.4074  plane waves:     508
- k-point   3 :   0.0000 0.4085 0.4085  plane waves:     508
- k-point   4 :   0.0000 0.4097 0.4097  plane waves:     508
- k-point   5 :   0.0000 0.4108 0.4108  plane waves:     508
- k-point   6 :   0.0000 0.4120 0.4120  plane waves:     508
- k-point   7 :   0.0000 0.4132 0.4132  plane waves:     516
- k-point   8 :   0.0000 0.4143 0.4143  plane waves:     516
- k-point   9 :   0.0000 0.4155 0.4155  plane waves:     520
- k-point  10 :   0.0000 0.4167 0.4167  plane waves:     520
- k-point  11 :   0.0000 0.4178 0.4178  plane waves:     520
- k-point  12 :   0.0000 0.4190 0.4190  plane waves:     516
- k-point  13 :   0.0000 0.4201 0.4201  plane waves:     516
- k-point  14 :   0.0000 0.4213 0.4213  plane waves:     516
- k-point  15 :   0.0000 0.4225 0.4225  plane waves:     516
- k-point  16 :   0.0000 0.4236 0.4236  plane waves:     516
- k-point  17 :   0.0000 0.4248 0.4248  plane waves:     516
- k-point  18 :   0.0000 0.4260 0.4260  plane waves:     516
- k-point  19 :   0.0000 0.4271 0.4271  plane waves:     516
- k-point  20 :   0.0000 0.4283 0.4283  plane waves:     516
- k-point  21 :   0.0000 0.4294 0.4294  plane waves:     516
- k-point  22 :   0.0000 0.4306 0.4306  plane waves:     516
- k-point  23 :   0.0000 0.4318 0.4318  plane waves:     516
- k-point  24 :   0.0000 0.4329 0.4329  plane waves:     516
- k-point  25 :   0.0000 0.4341 0.4341  plane waves:     516
- k-point  26 :   0.0000 0.4353 0.4353  plane waves:     516
- k-point  27 :   0.0000 0.4364 0.4364  plane waves:     516
- k-point  28 :   0.0000 0.4376 0.4376  plane waves:     516
- k-point  29 :   0.0000 0.4387 0.4387  plane waves:     516
- k-point  30 :   0.0000 0.4399 0.4399  plane waves:     516
- k-point  31 :  -0.0169 0.4231 0.4062  plane waves:     512
- k-point  32 :  -0.0157 0.4231 0.4074  plane waves:     512
- k-point  33 :  -0.0146 0.4231 0.4085  plane waves:     512
- k-point  34 :  -0.0134 0.4231 0.4097  plane waves:     512
- k-point  35 :  -0.0122 0.4231 0.4108  plane waves:     512
- k-point  36 :  -0.0111 0.4231 0.4120  plane waves:     512
- k-point  37 :  -0.0099 0.4231 0.4132  plane waves:     512
- k-point  38 :  -0.0087 0.4231 0.4143  plane waves:     511
- k-point  39 :  -0.0076 0.4231 0.4155  plane waves:     511
- k-point  40 :  -0.0064 0.4231 0.4167  plane waves:     514
- k-point  41 :  -0.0052 0.4231 0.4178  plane waves:     514
- k-point  42 :  -0.0041 0.4231 0.4190  plane waves:     514
- k-point  43 :  -0.0029 0.4231 0.4201  plane waves:     516
- k-point  44 :  -0.0017 0.4231 0.4213  plane waves:     516
- k-point  45 :  -0.0006 0.4231 0.4225  plane waves:     516
- k-point  46 :   0.0006 0.4231 0.4236  plane waves:     516
- k-point  47 :   0.0017 0.4231 0.4248  plane waves:     516
- k-point  48 :   0.0029 0.4231 0.4260  plane waves:     516
- k-point  49 :   0.0041 0.4231 0.4271  plane waves:     514
- k-point  50 :   0.0052 0.4231 0.4283  plane waves:     514
- k-point  51 :   0.0064 0.4231 0.4294  plane waves:     514
- k-point  52 :   0.0076 0.4231 0.4306  plane waves:     511
- k-point  53 :   0.0087 0.4231 0.4318  plane waves:     511
- k-point  54 :   0.0099 0.4231 0.4329  plane waves:     512
- k-point  55 :   0.0111 0.4231 0.4341  plane waves:     512
- k-point  56 :   0.0122 0.4231 0.4353  plane waves:     512
- k-point  57 :   0.0134 0.4231 0.4364  plane waves:     512
- k-point  58 :   0.0146 0.4231 0.4376  plane waves:     512
- k-point  59 :   0.0157 0.4231 0.4387  plane waves:     512
- k-point  60 :   0.0169 0.4231 0.4399  plane waves:     512
+ k-point     1 :   0.0000 0.4062 0.4062  plane waves:     508
+ k-point     2 :   0.0000 0.4074 0.4074  plane waves:     508
+ k-point     3 :   0.0000 0.4085 0.4085  plane waves:     508
+ k-point     4 :   0.0000 0.4097 0.4097  plane waves:     508
+ k-point     5 :   0.0000 0.4108 0.4108  plane waves:     508
+ k-point     6 :   0.0000 0.4120 0.4120  plane waves:     508
+ k-point     7 :   0.0000 0.4132 0.4132  plane waves:     516
+ k-point     8 :   0.0000 0.4143 0.4143  plane waves:     516
+ k-point     9 :   0.0000 0.4155 0.4155  plane waves:     520
+ k-point    10 :   0.0000 0.4167 0.4167  plane waves:     520
+ k-point    11 :   0.0000 0.4178 0.4178  plane waves:     520
+ k-point    12 :   0.0000 0.4190 0.4190  plane waves:     516
+ k-point    13 :   0.0000 0.4201 0.4201  plane waves:     516
+ k-point    14 :   0.0000 0.4213 0.4213  plane waves:     516
+ k-point    15 :   0.0000 0.4225 0.4225  plane waves:     516
+ k-point    16 :   0.0000 0.4236 0.4236  plane waves:     516
+ k-point    17 :   0.0000 0.4248 0.4248  plane waves:     516
+ k-point    18 :   0.0000 0.4260 0.4260  plane waves:     516
+ k-point    19 :   0.0000 0.4271 0.4271  plane waves:     516
+ k-point    20 :   0.0000 0.4283 0.4283  plane waves:     516
+ k-point    21 :   0.0000 0.4294 0.4294  plane waves:     516
+ k-point    22 :   0.0000 0.4306 0.4306  plane waves:     516
+ k-point    23 :   0.0000 0.4318 0.4318  plane waves:     516
+ k-point    24 :   0.0000 0.4329 0.4329  plane waves:     516
+ k-point    25 :   0.0000 0.4341 0.4341  plane waves:     516
+ k-point    26 :   0.0000 0.4353 0.4353  plane waves:     516
+ k-point    27 :   0.0000 0.4364 0.4364  plane waves:     516
+ k-point    28 :   0.0000 0.4376 0.4376  plane waves:     516
+ k-point    29 :   0.0000 0.4387 0.4387  plane waves:     516
+ k-point    30 :   0.0000 0.4399 0.4399  plane waves:     516
+ k-point    31 :  -0.0169 0.4231 0.4062  plane waves:     512
+ k-point    32 :  -0.0157 0.4231 0.4074  plane waves:     512
+ k-point    33 :  -0.0146 0.4231 0.4085  plane waves:     512
+ k-point    34 :  -0.0134 0.4231 0.4097  plane waves:     512
+ k-point    35 :  -0.0122 0.4231 0.4108  plane waves:     512
+ k-point    36 :  -0.0111 0.4231 0.4120  plane waves:     512
+ k-point    37 :  -0.0099 0.4231 0.4132  plane waves:     512
+ k-point    38 :  -0.0087 0.4231 0.4143  plane waves:     511
+ k-point    39 :  -0.0076 0.4231 0.4155  plane waves:     511
+ k-point    40 :  -0.0064 0.4231 0.4167  plane waves:     514
+ k-point    41 :  -0.0052 0.4231 0.4178  plane waves:     514
+ k-point    42 :  -0.0041 0.4231 0.4190  plane waves:     514
+ k-point    43 :  -0.0029 0.4231 0.4201  plane waves:     516
+ k-point    44 :  -0.0017 0.4231 0.4213  plane waves:     516
+ k-point    45 :  -0.0006 0.4231 0.4225  plane waves:     516
+ k-point    46 :   0.0006 0.4231 0.4236  plane waves:     516
+ k-point    47 :   0.0017 0.4231 0.4248  plane waves:     516
+ k-point    48 :   0.0029 0.4231 0.4260  plane waves:     516
+ k-point    49 :   0.0041 0.4231 0.4271  plane waves:     514
+ k-point    50 :   0.0052 0.4231 0.4283  plane waves:     514
+ k-point    51 :   0.0064 0.4231 0.4294  plane waves:     514
+ k-point    52 :   0.0076 0.4231 0.4306  plane waves:     511
+ k-point    53 :   0.0087 0.4231 0.4318  plane waves:     511
+ k-point    54 :   0.0099 0.4231 0.4329  plane waves:     512
+ k-point    55 :   0.0111 0.4231 0.4341  plane waves:     512
+ k-point    56 :   0.0122 0.4231 0.4353  plane waves:     512
+ k-point    57 :   0.0134 0.4231 0.4364  plane waves:     512
+ k-point    58 :   0.0146 0.4231 0.4376  plane waves:     512
+ k-point    59 :   0.0157 0.4231 0.4387  plane waves:     512
+ k-point    60 :   0.0169 0.4231 0.4399  plane waves:     512
 
- maximum and minimum number of plane-waves per node :       520      508
+ maximum and minimum number of plane-waves per node :       132      126
 
  maximum number of plane-waves:       520
  maximum index in each direction: 
@@ -668,20 +711,21 @@ Interpolating k-points between supplied coordinates.
    IXMIN=   -5   IYMIN=   -6   IZMIN=   -6
 
 
- serial   3D FFT for wavefunctions
+ parallel 3D FFT for wavefunctions:
+    minimum data exchange during FFTs selected (reduces bandwidth)
  parallel 3D FFT for charge:
     minimum data exchange during FFTs selected (reduces bandwidth)
 
 
- total amount of memory used by VASP MPI-rank0    46069. kBytes
+ total amount of memory used by VASP MPI-rank0    31151. kBytes
 =======================================================================
 
-   base      :      30000. kBytes
-   nonl-proj :       2013. kBytes
-   fftplans  :       3916. kBytes
-   grid      :       6018. kBytes
-   one-center:          6. kBytes
-   wavefun   :       4116. kBytes
+   base                                    :      30000. kBytes
+   nonl-proj                               :        557. kBytes
+   fftplans                                :        184. kBytes
+   grid                                    :        254. kBytes
+   one-center                              :          3. kBytes
+   wavefun                                 :        153. kBytes
  
      INWAV:  cpu time      0.0000: real time      0.0000
  initial charge density was supplied:
@@ -692,31 +736,36 @@ Interpolating k-points between supplied coordinates.
 --------------------------------------------------------------------------------------------------------
 
 
- Maximum index for augmentation-charges        11057 (set IRDMAX)
+ Maximum index for augmentation-charges          559 (set IRDMAX)
 
 
 --------------------------------------------------------------------------------------------------------
 
 
  First call to EWALD:  gamma=   0.518
- Maximum number of real-space cells 3x 3x 3
- Maximum number of reciprocal cells 3x 3x 3
+ Maximum number of real-space cells   3x   3x   3
+ Maximum number of reciprocal cells   3x   3x   3
 
-    FEWALD:  cpu time      0.0014: real time      0.0014
+    FEWALD:  cpu time      0.0017: real time      0.0017
+
+
+--------------------------------------- Ionic step        1  -------------------------------------------
+
+
 
 
 --------------------------------------- Iteration      1(   1)  ---------------------------------------
 
 
-    POTLOK:  cpu time      0.0448: real time      0.0448
-    SETDIJ:  cpu time      0.0039: real time      0.0039
-     EDDAV:  cpu time      0.6508: real time      0.6508
-       DOS:  cpu time      0.0013: real time      0.0013
+    POTLOK:  cpu time      0.0061: real time      0.0063
+    SETDIJ:  cpu time      0.0016: real time      0.0016
+     EDDAV:  cpu time      0.1928: real time      0.1941
+       DOS:  cpu time      0.0009: real time      0.0009
     --------------------------------------------
-      LOOP:  cpu time      0.7008: real time      0.7008
+      LOOP:  cpu time      0.2016: real time      0.2031
 
- eigenvalue-minimisations  :   960
- total energy-change (2. order) : 0.5248928E+00  (-0.2556443E+03)
+ eigenvalue-minimisations  :  2032
+ total energy-change (2. order) :-0.6739335E+01  (-0.2540279E+03)
  number of electron       7.9999999 magnetization 
  augmentation part        7.9999999 magnetization 
 
@@ -724,18 +773,19 @@ Interpolating k-points between supplied coordinates.
   ---------------------------------------------------
   alpha Z        PSCENC =         3.36414726
   Ewald energy   TEWEN  =      -228.56352493
-  -Hartree energ DENC   =       -14.92811417
+  -Hartree energ DENC   =       -14.92810859
   -exchange      EXHF   =         0.00000000
-  -V(xc)+E(xc)   XCENC  =       -17.95897557
-  PAW double counting   =       894.42842651     -859.46775928
-  entropy T*S    EENTRO =        -0.00172552
-  eigenvalues    EBANDS =        17.52175164
+  -V(xc)+E(xc)   XCENC  =       -17.95897688
+  PAW double counting   =       894.41991773     -859.45925448
+  entropy T*S    EENTRO =        -0.00000000
+  eigenvalues    EBANDS =        10.25579836
   atomic energy  EATOM  =       206.13066687
   Solvation  Ediel_sol  =         0.00000000
+  ext. energy  EPLUGINS =         0.00000000
   ---------------------------------------------------
-  free energy    TOTEN  =         0.52489281 eV
+  free energy    TOTEN  =        -6.73933466 eV
 
-  energy without entropy =        0.52661833  energy(sigma->0) =        0.52575557
+  energy without entropy =       -6.73933466  energy(sigma->0) =       -6.73933466
 
 
 --------------------------------------------------------------------------------------------------------
@@ -746,13 +796,13 @@ Interpolating k-points between supplied coordinates.
 --------------------------------------- Iteration      1(   2)  ---------------------------------------
 
 
-     EDDAV:  cpu time      0.8586: real time      0.8586
-       DOS:  cpu time      0.0007: real time      0.0007
+     EDDAV:  cpu time      0.2935: real time      0.2952
+       DOS:  cpu time      0.0005: real time      0.0005
     --------------------------------------------
-      LOOP:  cpu time      0.8593: real time      0.8593
+      LOOP:  cpu time      0.2940: real time      0.2956
 
- eigenvalue-minimisations  :  1400
- total energy-change (2. order) :-0.1274812E+02  (-0.1186641E+02)
+ eigenvalue-minimisations  :  2912
+ total energy-change (2. order) :-0.5620755E+01  (-0.5620755E+01)
  number of electron       7.9999999 magnetization 
  augmentation part        7.9999999 magnetization 
 
@@ -760,18 +810,19 @@ Interpolating k-points between supplied coordinates.
   ---------------------------------------------------
   alpha Z        PSCENC =         3.36414726
   Ewald energy   TEWEN  =      -228.56352493
-  -Hartree energ DENC   =       -14.92811417
+  -Hartree energ DENC   =       -14.92810859
   -exchange      EXHF   =         0.00000000
-  -V(xc)+E(xc)   XCENC  =       -17.95897557
-  PAW double counting   =       894.42842651     -859.46775928
+  -V(xc)+E(xc)   XCENC  =       -17.95897688
+  PAW double counting   =       894.41991773     -859.45925448
   entropy T*S    EENTRO =        -0.00000000
-  eigenvalues    EBANDS =         4.77190195
+  eigenvalues    EBANDS =         4.63504364
   atomic energy  EATOM  =       206.13066687
   Solvation  Ediel_sol  =         0.00000000
+  ext. energy  EPLUGINS =         0.00000000
   ---------------------------------------------------
-  free energy    TOTEN  =       -12.22323136 eV
+  free energy    TOTEN  =       -12.36008938 eV
 
-  energy without entropy =      -12.22323136  energy(sigma->0) =      -12.22323136
+  energy without entropy =      -12.36008938  energy(sigma->0) =      -12.36008938
 
 
 --------------------------------------------------------------------------------------------------------
@@ -782,13 +833,13 @@ Interpolating k-points between supplied coordinates.
 --------------------------------------- Iteration      1(   3)  ---------------------------------------
 
 
-     EDDAV:  cpu time      1.0329: real time      1.0330
-       DOS:  cpu time      0.0007: real time      0.0007
+     EDDAV:  cpu time      0.1946: real time      0.1957
+       DOS:  cpu time      0.0005: real time      0.0005
     --------------------------------------------
-      LOOP:  cpu time      1.0336: real time      1.0337
+      LOOP:  cpu time      0.1950: real time      0.1961
 
- eigenvalue-minimisations  :  1752
- total energy-change (2. order) :-0.1629663E+00  (-0.1629663E+00)
+ eigenvalue-minimisations  :  2080
+ total energy-change (2. order) :-0.2614681E-01  (-0.2614681E-01)
  number of electron       7.9999999 magnetization 
  augmentation part        7.9999999 magnetization 
 
@@ -796,18 +847,19 @@ Interpolating k-points between supplied coordinates.
   ---------------------------------------------------
   alpha Z        PSCENC =         3.36414726
   Ewald energy   TEWEN  =      -228.56352493
-  -Hartree energ DENC   =       -14.92811417
+  -Hartree energ DENC   =       -14.92810859
   -exchange      EXHF   =         0.00000000
-  -V(xc)+E(xc)   XCENC  =       -17.95897557
-  PAW double counting   =       894.42842651     -859.46775928
+  -V(xc)+E(xc)   XCENC  =       -17.95897688
+  PAW double counting   =       894.41991773     -859.45925448
   entropy T*S    EENTRO =        -0.00000000
-  eigenvalues    EBANDS =         4.60893568
+  eigenvalues    EBANDS =         4.60889683
   atomic energy  EATOM  =       206.13066687
   Solvation  Ediel_sol  =         0.00000000
+  ext. energy  EPLUGINS =         0.00000000
   ---------------------------------------------------
-  free energy    TOTEN  =       -12.38619763 eV
+  free energy    TOTEN  =       -12.38623619 eV
 
-  energy without entropy =      -12.38619763  energy(sigma->0) =      -12.38619763
+  energy without entropy =      -12.38623619  energy(sigma->0) =      -12.38623619
 
 
 --------------------------------------------------------------------------------------------------------
@@ -818,13 +870,13 @@ Interpolating k-points between supplied coordinates.
 --------------------------------------- Iteration      1(   4)  ---------------------------------------
 
 
-     EDDAV:  cpu time      0.8576: real time      0.8576
-       DOS:  cpu time      0.0007: real time      0.0007
+     EDDAV:  cpu time      0.4190: real time      0.4214
+       DOS:  cpu time      0.0005: real time      0.0005
     --------------------------------------------
-      LOOP:  cpu time      0.8583: real time      0.8583
+      LOOP:  cpu time      0.4195: real time      0.4219
 
- eigenvalue-minimisations  :  1400
- total energy-change (2. order) :-0.9331988E-04  (-0.9331988E-04)
+ eigenvalue-minimisations  :  3664
+ total energy-change (2. order) :-0.5443898E-04  (-0.5443898E-04)
  number of electron       7.9999999 magnetization 
  augmentation part        7.9999999 magnetization 
 
@@ -832,18 +884,19 @@ Interpolating k-points between supplied coordinates.
   ---------------------------------------------------
   alpha Z        PSCENC =         3.36414726
   Ewald energy   TEWEN  =      -228.56352493
-  -Hartree energ DENC   =       -14.92811417
+  -Hartree energ DENC   =       -14.92810859
   -exchange      EXHF   =         0.00000000
-  -V(xc)+E(xc)   XCENC  =       -17.95897557
-  PAW double counting   =       894.42842651     -859.46775928
+  -V(xc)+E(xc)   XCENC  =       -17.95897688
+  PAW double counting   =       894.41991773     -859.45925448
   entropy T*S    EENTRO =        -0.00000000
-  eigenvalues    EBANDS =         4.60884236
+  eigenvalues    EBANDS =         4.60884239
   atomic energy  EATOM  =       206.13066687
   Solvation  Ediel_sol  =         0.00000000
+  ext. energy  EPLUGINS =         0.00000000
   ---------------------------------------------------
-  free energy    TOTEN  =       -12.38629095 eV
+  free energy    TOTEN  =       -12.38629063 eV
 
-  energy without entropy =      -12.38629095  energy(sigma->0) =      -12.38629095
+  energy without entropy =      -12.38629063  energy(sigma->0) =      -12.38629063
 
 
 --------------------------------------------------------------------------------------------------------
@@ -854,13 +907,13 @@ Interpolating k-points between supplied coordinates.
 --------------------------------------- Iteration      1(   5)  ---------------------------------------
 
 
-     EDDAV:  cpu time      0.9789: real time      0.9790
-       DOS:  cpu time      0.0007: real time      0.0007
+     EDDAV:  cpu time      0.1991: real time      0.2003
+       DOS:  cpu time      0.0005: real time      0.0008
     --------------------------------------------
-      LOOP:  cpu time      0.9796: real time      0.9797
+      LOOP:  cpu time      0.1996: real time      0.2010
 
- eigenvalue-minimisations  :  1648
- total energy-change (2. order) :-0.7364594E-07  (-0.7364586E-07)
+ eigenvalue-minimisations  :  2080
+ total energy-change (2. order) :-0.1970989E-08  (-0.1970955E-08)
  number of electron       7.9999999 magnetization 
  augmentation part        7.9999999 magnetization 
 
@@ -868,18 +921,19 @@ Interpolating k-points between supplied coordinates.
   ---------------------------------------------------
   alpha Z        PSCENC =         3.36414726
   Ewald energy   TEWEN  =      -228.56352493
-  -Hartree energ DENC   =       -14.92811417
+  -Hartree energ DENC   =       -14.92810859
   -exchange      EXHF   =         0.00000000
-  -V(xc)+E(xc)   XCENC  =       -17.95897557
-  PAW double counting   =       894.42842651     -859.46775928
+  -V(xc)+E(xc)   XCENC  =       -17.95897688
+  PAW double counting   =       894.41991773     -859.45925448
   entropy T*S    EENTRO =        -0.00000000
-  eigenvalues    EBANDS =         4.60884228
+  eigenvalues    EBANDS =         4.60884238
   atomic energy  EATOM  =       206.13066687
   Solvation  Ediel_sol  =         0.00000000
+  ext. energy  EPLUGINS =         0.00000000
   ---------------------------------------------------
-  free energy    TOTEN  =       -12.38629102 eV
+  free energy    TOTEN  =       -12.38629063 eV
 
-  energy without entropy =      -12.38629102  energy(sigma->0) =      -12.38629102
+  energy without entropy =      -12.38629063  energy(sigma->0) =      -12.38629063
 
 
 --------------------------------------------------------------------------------------------------------
@@ -890,13 +944,13 @@ Interpolating k-points between supplied coordinates.
 --------------------------------------- Iteration      1(   6)  ---------------------------------------
 
 
-     EDDAV:  cpu time      0.8765: real time      0.8765
-       DOS:  cpu time      0.0007: real time      0.0007
+     EDDAV:  cpu time      0.4144: real time      0.4167
+       DOS:  cpu time      0.0005: real time      0.0005
     --------------------------------------------
-      LOOP:  cpu time      0.8773: real time      0.8773
+      LOOP:  cpu time      0.4150: real time      0.4173
 
- eigenvalue-minimisations  :  1440
- total energy-change (2. order) :-0.1628564E-10  (-0.1624424E-10)
+ eigenvalue-minimisations  :  3632
+ total energy-change (2. order) :-0.2160050E-11  (-0.2146999E-11)
  number of electron       7.9999999 magnetization 
  augmentation part        7.9999999 magnetization 
 
@@ -904,18 +958,19 @@ Interpolating k-points between supplied coordinates.
   ---------------------------------------------------
   alpha Z        PSCENC =         3.36414726
   Ewald energy   TEWEN  =      -228.56352493
-  -Hartree energ DENC   =       -14.92811417
+  -Hartree energ DENC   =       -14.92810859
   -exchange      EXHF   =         0.00000000
-  -V(xc)+E(xc)   XCENC  =       -17.95897557
-  PAW double counting   =       894.42842651     -859.46775928
+  -V(xc)+E(xc)   XCENC  =       -17.95897688
+  PAW double counting   =       894.41991773     -859.45925448
   entropy T*S    EENTRO =        -0.00000000
-  eigenvalues    EBANDS =         4.60884228
+  eigenvalues    EBANDS =         4.60884238
   atomic energy  EATOM  =       206.13066687
   Solvation  Ediel_sol  =         0.00000000
+  ext. energy  EPLUGINS =         0.00000000
   ---------------------------------------------------
-  free energy    TOTEN  =       -12.38629102 eV
+  free energy    TOTEN  =       -12.38629063 eV
 
-  energy without entropy =      -12.38629102  energy(sigma->0) =      -12.38629102
+  energy without entropy =      -12.38629063  energy(sigma->0) =      -12.38629063
 
 
 --------------------------------------------------------------------------------------------------------
@@ -930,9 +985,12 @@ Interpolating k-points between supplied coordinates.
  
  
  
- E-fermi :   3.3895     XC(G=0):  -9.4099     alpha+bet :-11.9845
+ E-fermi :   3.3577     XC(G=0):  -9.4099     alpha+bet :-11.9845
 
- Fermi energy:         3.3894503471
+ val. band max:        3.1201233283   @ k =   0.0000   0.4062   0.4062
+ cond. band min:       6.4055522375   @ k =   0.0000   0.4213   0.4213
+ fundamental gap:      3.2854289092
+ Fermi energy:         3.3576877807
 
  k-point     1 :       0.0000    0.4062    0.4062
   band No.  band energies     occupation 
@@ -944,6 +1002,14 @@ Interpolating k-points between supplied coordinates.
       6       7.0934      0.00000
       7      14.4724      0.00000
       8      14.4724      0.00000
+      9      16.7540      0.00000
+     10      17.2094      0.00000
+     11      18.3377      0.00000
+     12      18.3377      0.00000
+     13      19.6730      0.00000
+     14      20.3293      0.00000
+     15      22.5150      0.00000
+     16      23.3013      0.00000
 
  k-point     2 :       0.0000    0.4074    0.4074
   band No.  band energies     occupation 
@@ -955,6 +1021,14 @@ Interpolating k-points between supplied coordinates.
       6       7.0839      0.00000
       7      14.4944      0.00000
       8      14.4944      0.00000
+      9      16.7722      0.00000
+     10      17.2327      0.00000
+     11      18.3162      0.00000
+     12      18.3162      0.00000
+     13      19.6746      0.00000
+     14      20.3033      0.00000
+     15      22.5419      0.00000
+     16      23.3272      0.00000
 
  k-point     3 :       0.0000    0.4085    0.4085
   band No.  band energies     occupation 
@@ -962,10 +1036,18 @@ Interpolating k-points between supplied coordinates.
       2      -0.4893      2.00000
       3       3.1134      2.00000
       4       3.1134      2.00000
-      5       6.4089      0.00000
+      5       6.4088      0.00000
       6       7.0745      0.00000
       7      14.5164      0.00000
       8      14.5164      0.00000
+      9      16.7904      0.00000
+     10      17.2559      0.00000
+     11      18.2946      0.00000
+     12      18.2946      0.00000
+     13      19.6759      0.00000
+     14      20.2774      0.00000
+     15      22.5689      0.00000
+     16      23.3532      0.00000
 
  k-point     4 :       0.0000    0.4097    0.4097
   band No.  band energies     occupation 
@@ -977,6 +1059,14 @@ Interpolating k-points between supplied coordinates.
       6       7.0651      0.00000
       7      14.5384      0.00000
       8      14.5384      0.00000
+      9      16.8086      0.00000
+     10      17.2791      0.00000
+     11      18.2729      0.00000
+     12      18.2729      0.00000
+     13      19.6768      0.00000
+     14      20.2515      0.00000
+     15      22.5959      0.00000
+     16      23.3794      0.00000
 
  k-point     5 :       0.0000    0.4108    0.4108
   band No.  band energies     occupation 
@@ -988,6 +1078,14 @@ Interpolating k-points between supplied coordinates.
       6       7.0558      0.00000
       7      14.5604      0.00000
       8      14.5604      0.00000
+      9      16.8269      0.00000
+     10      17.3022      0.00000
+     11      18.2512      0.00000
+     12      18.2512      0.00000
+     13      19.6774      0.00000
+     14      20.2257      0.00000
+     15      22.6230      0.00000
+     16      23.4058      0.00000
 
  k-point     6 :       0.0000    0.4120    0.4120
   band No.  band energies     occupation 
@@ -999,6 +1097,14 @@ Interpolating k-points between supplied coordinates.
       6       7.0466      0.00000
       7      14.5824      0.00000
       8      14.5824      0.00000
+      9      16.8452      0.00000
+     10      17.3253      0.00000
+     11      18.2294      0.00000
+     12      18.2294      0.00000
+     13      19.6776      0.00000
+     14      20.1999      0.00000
+     15      22.6502      0.00000
+     16      23.4324      0.00000
 
  k-point     7 :       0.0000    0.4132    0.4132
   band No.  band energies     occupation 
@@ -1010,6 +1116,14 @@ Interpolating k-points between supplied coordinates.
       6       7.0374      0.00000
       7      14.6041      0.00000
       8      14.6041      0.00000
+      9      16.8619      0.00000
+     10      17.3483      0.00000
+     11      18.2062      0.00000
+     12      18.2062      0.00000
+     13      19.6772      0.00000
+     14      20.1709      0.00000
+     15      22.6768      0.00000
+     16      23.4590      0.00000
 
  k-point     8 :       0.0000    0.4143    0.4143
   band No.  band energies     occupation 
@@ -1021,6 +1135,14 @@ Interpolating k-points between supplied coordinates.
       6       7.0283      0.00000
       7      14.6261      0.00000
       8      14.6261      0.00000
+      9      16.8803      0.00000
+     10      17.3713      0.00000
+     11      18.1843      0.00000
+     12      18.1843      0.00000
+     13      19.6768      0.00000
+     14      20.1452      0.00000
+     15      22.7041      0.00000
+     16      23.4859      0.00000
 
  k-point     9 :       0.0000    0.4155    0.4155
   band No.  band energies     occupation 
@@ -1032,6 +1154,14 @@ Interpolating k-points between supplied coordinates.
       6       7.0193      0.00000
       7      14.6480      0.00000
       8      14.6480      0.00000
+      9      16.8988      0.00000
+     10      17.3943      0.00000
+     11      18.1594      0.00000
+     12      18.1594      0.00000
+     13      19.6759      0.00000
+     14      20.1159      0.00000
+     15      22.7314      0.00000
+     16      23.5128      0.00000
 
  k-point    10 :       0.0000    0.4167    0.4167
   band No.  band energies     occupation 
@@ -1043,6 +1173,14 @@ Interpolating k-points between supplied coordinates.
       6       7.0103      0.00000
       7      14.6700      0.00000
       8      14.6700      0.00000
+      9      16.9174      0.00000
+     10      17.4172      0.00000
+     11      18.1374      0.00000
+     12      18.1374      0.00000
+     13      19.6747      0.00000
+     14      20.0903      0.00000
+     15      22.7588      0.00000
+     16      23.5401      0.00000
 
  k-point    11 :       0.0000    0.4178    0.4178
   band No.  band energies     occupation 
@@ -1054,6 +1192,14 @@ Interpolating k-points between supplied coordinates.
       6       7.0015      0.00000
       7      14.6920      0.00000
       8      14.6920      0.00000
+      9      16.9359      0.00000
+     10      17.4401      0.00000
+     11      18.1154      0.00000
+     12      18.1154      0.00000
+     13      19.6733      0.00000
+     14      20.0648      0.00000
+     15      22.7863      0.00000
+     16      23.5674      0.00000
 
  k-point    12 :       0.0000    0.4190    0.4190
   band No.  band energies     occupation 
@@ -1065,6 +1211,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9928      0.00000
       7      14.7151      0.00000
       8      14.7151      0.00000
+      9      16.9552      0.00000
+     10      17.4634      0.00000
+     11      18.0937      0.00000
+     12      18.0937      0.00000
+     13      19.6714      0.00000
+     14      20.0393      0.00000
+     15      22.8166      0.00000
+     16      23.5950      0.00000
 
  k-point    13 :       0.0000    0.4201    0.4201
   band No.  band energies     occupation 
@@ -1076,6 +1230,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9841      0.00000
       7      14.7371      0.00000
       8      14.7371      0.00000
+      9      16.9739      0.00000
+     10      17.4862      0.00000
+     11      18.0716      0.00000
+     12      18.0716      0.00000
+     13      19.6693      0.00000
+     14      20.0139      0.00000
+     15      22.8441      0.00000
+     16      23.6227      0.00000
 
  k-point    14 :       0.0000    0.4213    0.4213
   band No.  band energies     occupation 
@@ -1086,7 +1248,15 @@ Interpolating k-points between supplied coordinates.
       5       6.4056      0.00000
       6       6.9754      0.00000
       7      14.7590      0.00000
-      8      14.7591      0.00000
+      8      14.7590      0.00000
+      9      16.9926      0.00000
+     10      17.5089      0.00000
+     11      18.0495      0.00000
+     12      18.0495      0.00000
+     13      19.6668      0.00000
+     14      19.9885      0.00000
+     15      22.8718      0.00000
+     16      23.6505      0.00000
 
  k-point    15 :       0.0000    0.4225    0.4225
   band No.  band energies     occupation 
@@ -1098,6 +1268,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9668      0.00000
       7      14.7810      0.00000
       8      14.7810      0.00000
+      9      17.0114      0.00000
+     10      17.5316      0.00000
+     11      18.0274      0.00000
+     12      18.0274      0.00000
+     13      19.6640      0.00000
+     14      19.9631      0.00000
+     15      22.8994      0.00000
+     16      23.6785      0.00000
 
  k-point    16 :       0.0000    0.4236    0.4236
   band No.  band energies     occupation 
@@ -1109,6 +1287,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9582      0.00000
       7      14.8029      0.00000
       8      14.8029      0.00000
+      9      17.0303      0.00000
+     10      17.5543      0.00000
+     11      18.0053      0.00000
+     12      18.0053      0.00000
+     13      19.6609      0.00000
+     14      19.9378      0.00000
+     15      22.9271      0.00000
+     16      23.7066      0.00000
 
  k-point    17 :       0.0000    0.4248    0.4248
   band No.  band energies     occupation 
@@ -1120,6 +1306,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9497      0.00000
       7      14.8249      0.00000
       8      14.8249      0.00000
+      9      17.0491      0.00000
+     10      17.5769      0.00000
+     11      17.9832      0.00000
+     12      17.9832      0.00000
+     13      19.6574      0.00000
+     14      19.9125      0.00000
+     15      22.9549      0.00000
+     16      23.7349      0.00000
 
  k-point    18 :       0.0000    0.4260    0.4260
   band No.  band energies     occupation 
@@ -1131,6 +1325,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9413      0.00000
       7      14.8468      0.00000
       8      14.8468      0.00000
+      9      17.0681      0.00000
+     10      17.5994      0.00000
+     11      17.9610      0.00000
+     12      17.9610      0.00000
+     13      19.6536      0.00000
+     14      19.8873      0.00000
+     15      22.9827      0.00000
+     16      23.7633      0.00000
 
  k-point    19 :       0.0000    0.4271    0.4271
   band No.  band energies     occupation 
@@ -1142,6 +1344,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9330      0.00000
       7      14.8687      0.00000
       8      14.8687      0.00000
+      9      17.0871      0.00000
+     10      17.6219      0.00000
+     11      17.9388      0.00000
+     12      17.9388      0.00000
+     13      19.6495      0.00000
+     14      19.8622      0.00000
+     15      23.0105      0.00000
+     16      23.7919      0.00000
 
  k-point    20 :       0.0000    0.4283    0.4283
   band No.  band energies     occupation 
@@ -1153,6 +1363,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9247      0.00000
       7      14.8906      0.00000
       8      14.8906      0.00000
+      9      17.1061      0.00000
+     10      17.6444      0.00000
+     11      17.9167      0.00000
+     12      17.9167      0.00000
+     13      19.6451      0.00000
+     14      19.8370      0.00000
+     15      23.0384      0.00000
+     16      23.8205      0.00000
 
  k-point    21 :       0.0000    0.4294    0.4294
   band No.  band energies     occupation 
@@ -1164,6 +1382,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9165      0.00000
       7      14.9125      0.00000
       8      14.9125      0.00000
+      9      17.1252      0.00000
+     10      17.6668      0.00000
+     11      17.8945      0.00000
+     12      17.8945      0.00000
+     13      19.6404      0.00000
+     14      19.8120      0.00000
+     15      23.0663      0.00000
+     16      23.8493      0.00000
 
  k-point    22 :       0.0000    0.4306    0.4306
   band No.  band energies     occupation 
@@ -1171,10 +1397,18 @@ Interpolating k-points between supplied coordinates.
       2      -0.8625      2.00000
       3       3.0574      2.00000
       4       3.0574      2.00000
-      5       6.4076      0.00000
+      5       6.4075      0.00000
       6       6.9084      0.00000
       7      14.9343      0.00000
       8      14.9343      0.00000
+      9      17.1444      0.00000
+     10      17.6891      0.00000
+     11      17.8723      0.00000
+     12      17.8723      0.00000
+     13      19.6353      0.00000
+     14      19.7869      0.00000
+     15      23.0943      0.00000
+     16      23.8783      0.00000
 
  k-point    23 :       0.0000    0.4318    0.4318
   band No.  band energies     occupation 
@@ -1185,7 +1419,15 @@ Interpolating k-points between supplied coordinates.
       5       6.4081      0.00000
       6       6.9003      0.00000
       7      14.9562      0.00000
-      8      14.9564      0.00000
+      8      14.9562      0.00000
+      9      17.1635      0.00000
+     10      17.7114      0.00000
+     11      17.8501      0.00000
+     12      17.8501      0.00000
+     13      19.6300      0.00000
+     14      19.7620      0.00000
+     15      23.1223      0.00000
+     16      23.9074      0.00000
 
  k-point    24 :       0.0000    0.4329    0.4329
   band No.  band energies     occupation 
@@ -1197,6 +1439,14 @@ Interpolating k-points between supplied coordinates.
       6       6.8923      0.00000
       7      14.9780      0.00000
       8      14.9780      0.00000
+      9      17.1828      0.00000
+     10      17.7337      0.00000
+     11      17.8279      0.00000
+     12      17.8279      0.00000
+     13      19.6243      0.00000
+     14      19.7370      0.00000
+     15      23.1504      0.00000
+     16      23.9366      0.00000
 
  k-point    25 :       0.0000    0.4341    0.4341
   band No.  band energies     occupation 
@@ -1208,6 +1458,14 @@ Interpolating k-points between supplied coordinates.
       6       6.8844      0.00000
       7      14.9998      0.00000
       8      14.9998      0.00000
+      9      17.2021      0.00000
+     10      17.7559      0.00000
+     11      17.8057      0.00000
+     12      17.8057      0.00000
+     13      19.6184      0.00000
+     14      19.7121      0.00000
+     15      23.1785      0.00000
+     16      23.9659      0.00000
 
  k-point    26 :       0.0000    0.4353    0.4353
   band No.  band energies     occupation 
@@ -1219,6 +1477,14 @@ Interpolating k-points between supplied coordinates.
       6       6.8766      0.00000
       7      15.0216      0.00000
       8      15.0216      0.00000
+      9      17.2214      0.00000
+     10      17.7780      0.00000
+     11      17.7835      0.00000
+     12      17.7835      0.00000
+     13      19.6122      0.00000
+     14      19.6873      0.00000
+     15      23.2066      0.00000
+     16      23.9953      0.00000
 
  k-point    27 :       0.0000    0.4364    0.4364
   band No.  band energies     occupation 
@@ -1230,6 +1496,14 @@ Interpolating k-points between supplied coordinates.
       6       6.8688      0.00000
       7      15.0433      0.00000
       8      15.0433      0.00000
+      9      17.2408      0.00000
+     10      17.7614      0.00000
+     11      17.7614      0.00000
+     12      17.8001      0.00000
+     13      19.6056      0.00000
+     14      19.6625      0.00000
+     15      23.2347      0.00000
+     16      24.0249      0.00000
 
  k-point    28 :       0.0000    0.4376    0.4376
   band No.  band energies     occupation 
@@ -1241,6 +1515,14 @@ Interpolating k-points between supplied coordinates.
       6       6.8610      0.00000
       7      15.0650      0.00000
       8      15.0650      0.00000
+      9      17.2603      0.00000
+     10      17.7392      0.00000
+     11      17.7392      0.00000
+     12      17.8222      0.00000
+     13      19.5988      0.00000
+     14      19.6378      0.00000
+     15      23.2629      0.00000
+     16      24.0546      0.00000
 
  k-point    29 :       0.0000    0.4387    0.4387
   band No.  band energies     occupation 
@@ -1252,6 +1534,14 @@ Interpolating k-points between supplied coordinates.
       6       6.8534      0.00000
       7      15.0867      0.00000
       8      15.0867      0.00000
+      9      17.2797      0.00000
+     10      17.7171      0.00000
+     11      17.7171      0.00000
+     12      17.8441      0.00000
+     13      19.5917      0.00000
+     14      19.6131      0.00000
+     15      23.2911      0.00000
+     16      24.0844      0.00000
 
  k-point    30 :       0.0000    0.4399    0.4399
   band No.  band energies     occupation 
@@ -1262,7 +1552,15 @@ Interpolating k-points between supplied coordinates.
       5       6.4133      0.00000
       6       6.8458      0.00000
       7      15.1084      0.00000
-      8      15.1085      0.00000
+      8      15.1084      0.00000
+      9      17.2993      0.00000
+     10      17.6950      0.00000
+     11      17.6950      0.00000
+     12      17.8661      0.00000
+     13      19.5843      0.00000
+     14      19.5884      0.00000
+     15      23.3194      0.00000
+     16      24.1143      0.00000
 
  k-point    31 :      -0.0169    0.4231    0.4062
   band No.  band energies     occupation 
@@ -1274,6 +1572,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9871      0.00000
       7      14.7042      0.00000
       8      14.7930      0.00000
+      9      17.0628      0.00000
+     10      17.5717      0.00000
+     11      17.8887      0.00000
+     12      18.0387      0.00000
+     13      19.7174      0.00000
+     14      20.0284      0.00000
+     15      22.7860      0.00000
+     16      23.6678      0.00000
 
  k-point    32 :      -0.0157    0.4231    0.4074
   band No.  band energies     occupation 
@@ -1283,8 +1589,16 @@ Interpolating k-points between supplied coordinates.
       4       3.0660      2.00000
       5       6.4316      0.00000
       6       6.9838      0.00000
-      7      14.7156      0.00000
-      8      14.7930      0.00000
+      7      14.7155      0.00000
+      8      14.7929      0.00000
+      9      17.0580      0.00000
+     10      17.5677      0.00000
+     11      17.9048      0.00000
+     12      18.0356      0.00000
+     13      19.7120      0.00000
+     14      20.0174      0.00000
+     15      22.8008      0.00000
+     16      23.6709      0.00000
 
  k-point    33 :      -0.0146    0.4231    0.4085
   band No.  band energies     occupation 
@@ -1296,6 +1610,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9807      0.00000
       7      14.7262      0.00000
       8      14.7929      0.00000
+      9      17.0535      0.00000
+     10      17.5641      0.00000
+     11      17.9201      0.00000
+     12      18.0328      0.00000
+     13      19.7065      0.00000
+     14      20.0074      0.00000
+     15      22.8150      0.00000
+     16      23.6740      0.00000
 
  k-point    34 :      -0.0134    0.4231    0.4097
   band No.  band energies     occupation 
@@ -1307,6 +1629,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9779      0.00000
       7      14.7360      0.00000
       8      14.7929      0.00000
+      9      17.0491      0.00000
+     10      17.5608      0.00000
+     11      17.9344      0.00000
+     12      18.0302      0.00000
+     13      19.7010      0.00000
+     14      19.9984      0.00000
+     15      22.8285      0.00000
+     16      23.6782      0.00000
 
  k-point    35 :      -0.0122    0.4231    0.4108
   band No.  band energies     occupation 
@@ -1318,6 +1648,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9753      0.00000
       7      14.7452      0.00000
       8      14.7929      0.00000
+      9      17.0449      0.00000
+     10      17.5578      0.00000
+     11      17.9477      0.00000
+     12      18.0279      0.00000
+     13      19.6956      0.00000
+     14      19.9903      0.00000
+     15      22.8414      0.00000
+     16      23.6804      0.00000
 
  k-point    36 :      -0.0111    0.4231    0.4120
   band No.  band energies     occupation 
@@ -1328,7 +1666,15 @@ Interpolating k-points between supplied coordinates.
       5       6.4186      0.00000
       6       6.9729      0.00000
       7      14.7536      0.00000
-      8      14.7929      0.00000
+      8      14.7928      0.00000
+      9      17.0411      0.00000
+     10      17.5551      0.00000
+     11      17.9600      0.00000
+     12      18.0257      0.00000
+     13      19.6904      0.00000
+     14      19.9830      0.00000
+     15      22.8535      0.00000
+     16      23.6868      0.00000
 
  k-point    37 :      -0.0099    0.4231    0.4132
   band No.  band energies     occupation 
@@ -1338,8 +1684,16 @@ Interpolating k-points between supplied coordinates.
       4       3.0712      2.00000
       5       6.4160      0.00000
       6       6.9708      0.00000
-      7      14.7612      0.00000
+      7      14.7611      0.00000
       8      14.7928      0.00000
+      9      17.0375      0.00000
+     10      17.5527      0.00000
+     11      17.9712      0.00000
+     12      18.0238      0.00000
+     13      19.6855      0.00000
+     14      19.9766      0.00000
+     15      22.8647      0.00000
+     16      23.6858      0.00000
 
  k-point    38 :      -0.0087    0.4231    0.4143
   band No.  band energies     occupation 
@@ -1351,6 +1705,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9689      0.00000
       7      14.7685      0.00000
       8      14.7928      0.00000
+      9      17.0343      0.00000
+     10      17.5507      0.00000
+     11      17.9812      0.00000
+     12      18.0223      0.00000
+     13      19.6808      0.00000
+     14      19.9711      0.00000
+     15      22.8756      0.00000
+     16      23.6874      0.00000
 
  k-point    39 :      -0.0076    0.4231    0.4155
   band No.  band energies     occupation 
@@ -1362,6 +1724,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9673      0.00000
       7      14.7745      0.00000
       8      14.7928      0.00000
+      9      17.0314      0.00000
+     10      17.5489      0.00000
+     11      17.9902      0.00000
+     12      18.0208      0.00000
+     13      19.6766      0.00000
+     14      19.9663      0.00000
+     15      22.8848      0.00000
+     16      23.6930      0.00000
 
  k-point    40 :      -0.0064    0.4231    0.4167
   band No.  band energies     occupation 
@@ -1373,6 +1743,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9659      0.00000
       7      14.7795      0.00000
       8      14.7927      0.00000
+      9      17.0284      0.00000
+     10      17.5474      0.00000
+     11      17.9965      0.00000
+     12      18.0190      0.00000
+     13      19.6726      0.00000
+     14      19.9605      0.00000
+     15      22.8928      0.00000
+     16      23.6900      0.00000
 
  k-point    41 :      -0.0052    0.4231    0.4178
   band No.  band energies     occupation 
@@ -1383,7 +1761,15 @@ Interpolating k-points between supplied coordinates.
       5       6.4086      0.00000
       6       6.9647      0.00000
       7      14.7838      0.00000
-      8      14.7927      0.00000
+      8      14.7926      0.00000
+      9      17.0262      0.00000
+     10      17.5461      0.00000
+     11      18.0030      0.00000
+     12      18.0180      0.00000
+     13      19.6694      0.00000
+     14      19.9572      0.00000
+     15      22.8997      0.00000
+     16      23.6984      0.00000
 
  k-point    42 :      -0.0041    0.4231    0.4190
   band No.  band energies     occupation 
@@ -1395,6 +1781,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9637      0.00000
       7      14.7873      0.00000
       8      14.7926      0.00000
+      9      17.0245      0.00000
+     10      17.5451      0.00000
+     11      18.0082      0.00000
+     12      18.0172      0.00000
+     13      19.6667      0.00000
+     14      19.9546      0.00000
+     15      22.9053      0.00000
+     16      23.6976      0.00000
 
  k-point    43 :      -0.0029    0.4231    0.4201
   band No.  band energies     occupation 
@@ -1405,7 +1799,15 @@ Interpolating k-points between supplied coordinates.
       5       6.4066      0.00000
       6       6.9630      0.00000
       7      14.7898      0.00000
-      8      14.7926      0.00000
+      8      14.7925      0.00000
+      9      17.0227      0.00000
+     10      17.5443      0.00000
+     11      18.0117      0.00000
+     12      18.0165      0.00000
+     13      19.6646      0.00000
+     14      19.9518      0.00000
+     15      22.9094      0.00000
+     16      23.6984      0.00000
 
  k-point    44 :      -0.0017    0.4231    0.4213
   band No.  band energies     occupation 
@@ -1417,6 +1819,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9626      0.00000
       7      14.7915      0.00000
       8      14.7925      0.00000
+      9      17.0218      0.00000
+     10      17.5437      0.00000
+     11      18.0143      0.00000
+     12      18.0161      0.00000
+     13      19.6632      0.00000
+     14      19.9506      0.00000
+     15      22.9123      0.00000
+     16      23.6933      0.00000
 
  k-point    45 :      -0.0006    0.4231    0.4225
   band No.  band energies     occupation 
@@ -1427,7 +1837,15 @@ Interpolating k-points between supplied coordinates.
       5       6.4057      0.00000
       6       6.9623      0.00000
       7      14.7923      0.00000
-      8      14.7925      0.00000
+      8      14.7924      0.00000
+      9      17.0213      0.00000
+     10      17.5435      0.00000
+     11      18.0157      0.00000
+     12      18.0159      0.00000
+     13      19.6625      0.00000
+     14      19.9500      0.00000
+     15      22.9137      0.00000
+     16      23.6934      0.00000
 
  k-point    46 :       0.0006    0.4231    0.4236
   band No.  band energies     occupation 
@@ -1439,6 +1857,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9623      0.00000
       7      14.7923      0.00000
       8      14.7924      0.00000
+      9      17.0213      0.00000
+     10      17.5434      0.00000
+     11      18.0158      0.00000
+     12      18.0159      0.00000
+     13      19.6625      0.00000
+     14      19.9500      0.00000
+     15      22.9137      0.00000
+     16      23.6931      0.00000
 
  k-point    47 :       0.0017    0.4231    0.4248
   band No.  band energies     occupation 
@@ -1450,6 +1876,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9626      0.00000
       7      14.7914      0.00000
       8      14.7924      0.00000
+      9      17.0217      0.00000
+     10      17.5436      0.00000
+     11      18.0145      0.00000
+     12      18.0162      0.00000
+     13      19.6632      0.00000
+     14      19.9506      0.00000
+     15      22.9122      0.00000
+     16      23.6943      0.00000
 
  k-point    48 :       0.0029    0.4231    0.4260
   band No.  band energies     occupation 
@@ -1460,7 +1894,15 @@ Interpolating k-points between supplied coordinates.
       5       6.4065      0.00000
       6       6.9631      0.00000
       7      14.7897      0.00000
-      8      14.7924      0.00000
+      8      14.7923      0.00000
+      9      17.0225      0.00000
+     10      17.5441      0.00000
+     11      18.0120      0.00000
+     12      18.0166      0.00000
+     13      19.6645      0.00000
+     14      19.9519      0.00000
+     15      22.9093      0.00000
+     16      23.6946      0.00000
 
  k-point    49 :       0.0041    0.4231    0.4271
   band No.  band energies     occupation 
@@ -1472,6 +1914,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9638      0.00000
       7      14.7872      0.00000
       8      14.7924      0.00000
+      9      17.0242      0.00000
+     10      17.5448      0.00000
+     11      18.0086      0.00000
+     12      18.0174      0.00000
+     13      19.6667      0.00000
+     14      19.9548      0.00000
+     15      22.9052      0.00000
+     16      23.7018      0.00000
 
  k-point    50 :       0.0052    0.4231    0.4283
   band No.  band energies     occupation 
@@ -1483,6 +1933,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9647      0.00000
       7      14.7837      0.00000
       8      14.7923      0.00000
+      9      17.0259      0.00000
+     10      17.5457      0.00000
+     11      18.0035      0.00000
+     12      18.0183      0.00000
+     13      19.6693      0.00000
+     14      19.9574      0.00000
+     15      22.8996      0.00000
+     16      23.6904      0.00000
 
  k-point    51 :       0.0064    0.4231    0.4294
   band No.  band energies     occupation 
@@ -1494,6 +1952,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9659      0.00000
       7      14.7794      0.00000
       8      14.7923      0.00000
+      9      17.0280      0.00000
+     10      17.5469      0.00000
+     11      17.9972      0.00000
+     12      18.0193      0.00000
+     13      19.6725      0.00000
+     14      19.9607      0.00000
+     15      22.8927      0.00000
+     16      23.6991      0.00000
 
  k-point    52 :       0.0076    0.4231    0.4306
   band No.  band energies     occupation 
@@ -1504,7 +1970,15 @@ Interpolating k-points between supplied coordinates.
       5       6.4116      0.00000
       6       6.9674      0.00000
       7      14.7743      0.00000
-      8      14.7924      0.00000
+      8      14.7923      0.00000
+      9      17.0309      0.00000
+     10      17.5484      0.00000
+     11      17.9910      0.00000
+     12      18.0212      0.00000
+     13      19.6765      0.00000
+     14      19.9666      0.00000
+     15      22.8847      0.00000
+     16      23.6906      0.00000
 
  k-point    53 :       0.0087    0.4231    0.4318
   band No.  band energies     occupation 
@@ -1516,6 +1990,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9690      0.00000
       7      14.7683      0.00000
       8      14.7923      0.00000
+      9      17.0337      0.00000
+     10      17.5502      0.00000
+     11      17.9821      0.00000
+     12      18.0227      0.00000
+     13      19.6807      0.00000
+     14      19.9714      0.00000
+     15      22.8755      0.00000
+     16      23.7010      0.00000
 
  k-point    54 :       0.0099    0.4231    0.4329
   band No.  band energies     occupation 
@@ -1527,6 +2009,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9709      0.00000
       7      14.7609      0.00000
       8      14.7923      0.00000
+      9      17.0368      0.00000
+     10      17.5521      0.00000
+     11      17.9722      0.00000
+     12      18.0243      0.00000
+     13      19.6854      0.00000
+     14      19.9770      0.00000
+     15      22.8644      0.00000
+     16      23.6850      0.00000
 
  k-point    55 :       0.0111    0.4231    0.4341
   band No.  band energies     occupation 
@@ -1538,6 +2028,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9731      0.00000
       7      14.7533      0.00000
       8      14.7922      0.00000
+      9      17.0404      0.00000
+     10      17.5544      0.00000
+     11      17.9611      0.00000
+     12      18.0263      0.00000
+     13      19.6903      0.00000
+     14      19.9834      0.00000
+     15      22.8532      0.00000
+     16      23.6818      0.00000
 
  k-point    56 :       0.0122    0.4231    0.4353
   band No.  band energies     occupation 
@@ -1549,6 +2047,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9754      0.00000
       7      14.7449      0.00000
       8      14.7922      0.00000
+      9      17.0442      0.00000
+     10      17.5570      0.00000
+     11      17.9489      0.00000
+     12      18.0284      0.00000
+     13      19.6955      0.00000
+     14      19.9907      0.00000
+     15      22.8411      0.00000
+     16      23.6819      0.00000
 
  k-point    57 :       0.0134    0.4231    0.4364
   band No.  band energies     occupation 
@@ -1560,6 +2066,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9780      0.00000
       7      14.7357      0.00000
       8      14.7921      0.00000
+      9      17.0482      0.00000
+     10      17.5599      0.00000
+     11      17.9357      0.00000
+     12      18.0308      0.00000
+     13      19.7009      0.00000
+     14      19.9989      0.00000
+     15      22.8282      0.00000
+     16      23.6764      0.00000
 
  k-point    58 :       0.0146    0.4231    0.4376
   band No.  band energies     occupation 
@@ -1570,7 +2084,15 @@ Interpolating k-points between supplied coordinates.
       5       6.4278      0.00000
       6       6.9809      0.00000
       7      14.7258      0.00000
-      8      14.7922      0.00000
+      8      14.7921      0.00000
+      9      17.0526      0.00000
+     10      17.5631      0.00000
+     11      17.9215      0.00000
+     12      18.0334      0.00000
+     13      19.7064      0.00000
+     14      20.0079      0.00000
+     15      22.8145      0.00000
+     16      23.6734      0.00000
 
  k-point    59 :       0.0157    0.4231    0.4387
   band No.  band energies     occupation 
@@ -1582,6 +2104,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9840      0.00000
       7      14.7151      0.00000
       8      14.7921      0.00000
+      9      17.0571      0.00000
+     10      17.5667      0.00000
+     11      17.9064      0.00000
+     12      18.0363      0.00000
+     13      19.7119      0.00000
+     14      20.0179      0.00000
+     15      22.8003      0.00000
+     16      23.6703      0.00000
 
  k-point    60 :       0.0169    0.4231    0.4399
   band No.  band energies     occupation 
@@ -1593,6 +2123,14 @@ Interpolating k-points between supplied coordinates.
       6       6.9873      0.00000
       7      14.7037      0.00000
       8      14.7920      0.00000
+      9      17.0617      0.00000
+     10      17.5706      0.00000
+     11      17.8903      0.00000
+     12      18.0394      0.00000
+     13      19.7174      0.00000
+     14      20.0289      0.00000
+     15      22.7854      0.00000
+     16      23.6665      0.00000
 
 
 --------------------------------------------------------------------------------------------------------
@@ -1637,29 +2175,29 @@ Interpolating k-points between supplied coordinates.
 --------------------------------------------------
 tot          1.541   1.956   0.000   3.497
  
-    CHARGE:  cpu time      0.0567: real time      0.0567
-    FORLOC:  cpu time      0.0028: real time      0.0028
-    FORNL :  cpu time      0.0364: real time      0.0364
-    STRESS:  cpu time      0.1883: real time      0.1883
-    FORCOR:  cpu time      0.0485: real time      0.0485
-    FORHAR:  cpu time      0.0095: real time      0.0095
+    CHARGE:  cpu time      0.0032: real time      0.0032
+    FORLOC:  cpu time      0.0002: real time      0.0002
+    FORNL :  cpu time      0.0019: real time      0.0019
+    STRESS:  cpu time      0.0142: real time      0.0143
+    FORCOR:  cpu time      0.0053: real time      0.0053
+    FORHAR:  cpu time      0.0012: real time      0.0013
     OFIELD:  cpu time      0.0001: real time      0.0001
 
   FORCE on cell =-STRESS in cart. coord.  units (eV):
   Direction    XX          YY          ZZ          XY          YZ          ZX
   --------------------------------------------------------------------------------------
   Alpha Z     3.36415     3.36415     3.36415
-  Ewald     -76.18788   -76.18788   -76.18788    -0.00000    -0.00000     0.00000
+  Ewald     -76.18788   -76.18788   -76.18788     0.00000    -0.00000     0.00000
   Hartree     5.97759     5.27865     5.27873     0.00005     0.00003    -0.00005
   E(xc)     -24.74182   -25.75520   -25.75491    -0.00001     0.00001     0.00000
-  Local     -17.79654   -36.51108   -36.50662    -0.00020     0.00005     0.00023
-  n-local    70.88418    84.55784    84.55187     0.00007    -0.00007    -0.00007
-  augment   -10.65560   -12.57035   -12.57062    -0.00000    -0.00000    -0.00002
+  Local     -17.79654   -36.51108   -36.50661    -0.00020     0.00005     0.00023
+  n-local    70.88417    84.55783    84.55186     0.00007    -0.00007    -0.00007
+  augment   -10.65560   -12.57034   -12.57062    -0.00000    -0.00000    -0.00002
   Kinetic    46.17852    61.41697    61.45659    -0.00034    -0.00013     0.00037
   Fock        0.00000     0.00000     0.00000     0.00000     0.00000     0.00000
   -------------------------------------------------------------------------------------
-  Total      -2.97741     3.59310     3.63132    -0.00043    -0.00010     0.00047
-  in kB    -119.18155   143.82710   145.35670    -0.01727    -0.00417     0.01872
+  Total      -2.97741     3.59310     3.63131    -0.00043    -0.00010     0.00047
+  in kB    -119.18161   143.82698   145.35659    -0.01727    -0.00417     0.01872
   external pressure =       56.67 kB  Pullay stress =        0.00 kB
 
 
@@ -1679,10 +2217,10 @@ tot          1.541   1.956   0.000   3.497
  FORCES acting on ions
     electron-ion (+dipol)            ewald-force                    non-local-force                 convergence-correction
  -----------------------------------------------------------------------------------------------
-   0.910E-04 -.570E-03 0.520E-03   -.476E-15 -.149E-14 0.391E-14   -.748E-04 0.385E-03 -.349E-03   -.890E-05 0.710E-04 -.653E-04
-   -.905E-04 0.570E-03 -.519E-03   0.623E-15 0.106E-14 -.375E-14   0.744E-04 -.385E-03 0.349E-03   0.875E-05 -.711E-04 0.652E-04
+   0.907E-04 -.570E-03 0.519E-03   -.885E-15 0.405E-15 -.186E-14   -.745E-04 0.385E-03 -.349E-03   -.880E-05 0.711E-04 -.653E-04
+   -.908E-04 0.570E-03 -.519E-03   0.725E-15 -.192E-15 0.195E-14   0.746E-04 -.385E-03 0.349E-03   0.883E-05 -.711E-04 0.653E-04
  -----------------------------------------------------------------------------------------------
-   0.547E-06 0.166E-06 0.243E-06   0.147E-15 -.426E-15 0.164E-15   -.378E-06 -.103E-06 -.143E-06   -.151E-06 -.579E-07 -.868E-07
+   -.155E-06 0.826E-07 0.568E-08   -.160E-15 0.213E-15 0.888E-16   0.114E-06 -.634E-07 -.455E-08   0.367E-07 -.189E-07 -.182E-08
  
  
  POSITION                                       TOTAL-FORCE (eV/Angst)
@@ -1690,7 +2228,7 @@ tot          1.541   1.956   0.000   3.497
       0.00000      0.00000      0.00000         0.000007     -0.000114      0.000105
       1.35750      1.35750      1.35750        -0.000007      0.000114     -0.000105
  -----------------------------------------------------------------------------------
-    total drift:                                0.000000      0.000000      0.000000
+    total drift:                               -0.000000      0.000000     -0.000000
 
 
 --------------------------------------------------------------------------------------------------------
@@ -1699,23 +2237,23 @@ tot          1.541   1.956   0.000   3.497
 
   FREE ENERGIE OF THE ION-ELECTRON SYSTEM (eV)
   ---------------------------------------------------
-  free  energy   TOTEN  =       -12.38629102 eV
+  free  energy   TOTEN  =       -12.38629063 eV
 
-  energy  without entropy=      -12.38629102  energy(sigma->0) =      -12.38629102
+  energy  without entropy=      -12.38629063  energy(sigma->0) =      -12.38629063
  
 
 
 --------------------------------------------------------------------------------------------------------
 
 
-    POTLOK:  cpu time      0.0456: real time      0.0456
+    POTLOK:  cpu time      0.0058: real time      0.0058
 
 
 --------------------------------------------------------------------------------------------------------
 
 
  writing wavefunctions
-     LOOP+:  cpu time      5.8175: real time      5.8177
+     LOOP+:  cpu time      1.9432: real time      1.9620
     4ORBIT:  cpu time      0.0000: real time      0.0000
 
 
@@ -1730,29 +2268,29 @@ tot          1.541   1.956   0.000   3.497
 tot          1.541   1.956   0.000   3.497
  
 
- total amount of memory used by VASP MPI-rank0    46069. kBytes
+ total amount of memory used by VASP MPI-rank0    31151. kBytes
 =======================================================================
 
-   base      :      30000. kBytes
-   nonl-proj :       2013. kBytes
-   fftplans  :       3916. kBytes
-   grid      :       6018. kBytes
-   one-center:          6. kBytes
-   wavefun   :       4116. kBytes
+   base                                    :      30000. kBytes
+   nonl-proj                               :        557. kBytes
+   fftplans                                :        184. kBytes
+   grid                                    :        254. kBytes
+   one-center                              :          3. kBytes
+   wavefun                                 :        153. kBytes
  
   
   
  General timing and accounting informations for this job:
  ========================================================
   
-                  Total CPU time used (sec):        6.273
-                            User time (sec):        6.149
-                          System time (sec):        0.124
-                         Elapsed time (sec):        6.567
+                  Total CPU time used (sec):        3.560
+                            User time (sec):        2.858
+                          System time (sec):        0.702
+                         Elapsed time (sec):        5.117
   
-                   Maximum memory used (kb):      108028.
+                   Maximum memory used (kb):      183068.
                    Average memory used (kb):          N/A
   
-                          Minor page faults:        11442
-                          Major page faults:            3
-                 Voluntary context switches:         1156
+                          Minor page faults:        21003
+                          Major page faults:            1
+                 Voluntary context switches:         5022

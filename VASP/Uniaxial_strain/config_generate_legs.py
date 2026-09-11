@@ -78,13 +78,13 @@ out += line(T_frac[0], T_frac[1], "T-", "T+")   # along x̂  -> m_t
 open(f'{d}/KPOINTS.line', 'w').write("\n".join(out).rstrip() + "\n")
 
 
+
+
 '''
 # tests
 k0     = k0_cart @ Binv
 print("L midpoint (frac):", np.round((np.array(L_end[0])+L_end[1])/2, 4))
 print("T midpoint (frac):", np.round((np.array(T_end[0])+T_end[1])/2, 4))
-
-
 
 # these two MUST be equal, and equal to k0_cart @ Binv
 L = np.array([L_end[0], L_end[1]])

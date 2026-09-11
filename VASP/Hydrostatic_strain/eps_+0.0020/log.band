@@ -1,26 +1,28 @@
- running on    1 total cores
- distrk:  each k-point on    1 cores,    1 groups
- distr:  one band on    1 cores,    1 groups
- vasp.6.3.0 20Jan22 (build Mar 29 2022 17:59:55) complex                        
+ running   64 mpi-ranks, on    1 nodes
+ distrk:  each k-point on   64 cores,    1 groups
+ distr:  one band on    4 cores,   16 groups
+ vasp.6.6.0 06Mar2026 (build Mar 13 2026 16:21:33) complex                      
   
  POSCAR found type information on POSCAR Si
  POSCAR found :  1 types and       2 ions
+ Reading from existing POTCAR
  scaLAPACK will be used
- LDA part: xc-table for Pade appr. of Perdew
+ Reading from existing POTCAR
+ LDA part: xc-table for (Slater+PW92), standard interpolation
  WARNING: stress and forces are not correct
  POSCAR, INCAR and KPOINTS ok, starting setup
  FFT: planning ... GRIDC
  FFT: planning ... GRID_SOFT
  FFT: planning ... GRID
  WAVECAR not read
- charge-density read from file: unknown                                 
+ charge density read from file: CHGCAR, unknown                                 
  entering main loop
        N       E                     dE             d eps       ncg     rms          rms(c)
-DAV:   1     0.950727843756E+01    0.95073E+01   -0.25877E+03  1280   0.508E+02
-DAV:   2    -0.513381078560E+01   -0.14641E+02   -0.13683E+02  2200   0.676E+01
-DAV:   3    -0.531404240479E+01   -0.18023E+00   -0.18023E+00  1672   0.958E+00
-DAV:   4    -0.531467029035E+01   -0.62789E-03   -0.62789E-03  2016   0.572E-01
-DAV:   5    -0.531467171722E+01   -0.14269E-05   -0.14267E-05  1712   0.185E-02
-DAV:   6    -0.531467173893E+01   -0.21708E-07   -0.21338E-07  1456   0.173E-03
-   1 F= -.53146717E+01 E0= -.53146717E+01  d E =-.194496E-10
+DAV:   1     0.176427736621E+01    0.17643E+01   -0.26053E+03  2608   0.253E+02
+DAV:   2    -0.525443919847E+01   -0.70187E+01   -0.64724E+01  3616   0.298E+01
+DAV:   3    -0.531459290036E+01   -0.60154E-01   -0.60154E-01  3152   0.312E+00
+DAV:   4    -0.531467794049E+01   -0.85040E-04   -0.85040E-04  4656   0.126E-01
+DAV:   5    -0.531467794307E+01   -0.25766E-08   -0.25766E-08  3104   0.580E-04
+DAV:   6    -0.531467794334E+01   -0.27603E-09   -0.15999E-11  4592   0.137E-05
+   1 F= -.53146779E+01 E0= -.53146779E+01  d E =-.103173E-10
  writing wavefunctions

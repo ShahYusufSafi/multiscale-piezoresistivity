@@ -6,20 +6,25 @@ EQ = '../Equilibirium_run/outputs'
 atoms0 = read(f'{EQ}/POSCAR')
 cell0  = np.array(atoms0.get_cell())
 reset_dirs = True
-#strains = [-0.010, -0.005, -0.002, 0.000, +0.002, +0.005, +0.010]
-strains = [0.000]
+strains = [-0.010, -0.005, -0.002, 0.000, +0.002, +0.005, +0.010]
+#strains = [0.000]
+
 
 INCAR_RELAX = """ISTART=0
 ICHARG=2
 ENCUT=320
+PREC=Accurate
 ISMEAR=0
 SIGMA=0.05
 ISYM=0
 ISIF=2
 IBRION=2
 NSW=60
-EDIFFG=-0.01
+EDIFF=1E-7
+EDIFFG=-1E-3
 GGA=PE
+NBANDS=16
+NCORE=4
 """
 INCAR_SCF = """ISTART=0
 ICHARG=2
@@ -32,6 +37,8 @@ EDIFF=1E-7
 LCHARG=.TRUE.
 NSW=0
 GGA=PE
+NBANDS=16
+NCORE=4
 """
 INCAR_BAND = """ISTART=0
 ICHARG=11
@@ -42,6 +49,9 @@ SIGMA=0.05
 ISYM=0
 LORBIT=11
 GGA=PE
+NBANDS=16 
+NCORE=4
+EDIFF=1E-7
 """
 
 def write_line_kpoints(filepath, npts=40):
