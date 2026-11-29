@@ -1,108 +1,141 @@
 # Multiscale Piezoresistivity Simulation Framework for Semiconductors
 
-Piezoresistivity is the change in electrical conductivity of a material under mechanical deformation. Here it is computed end to end, from the DFT ground state to the device response.
+Piezoresistivity is the change in electrical conductivity of a material under mechanical deformation. This repository computes it for n-type silicon, starting from DFT band structures and ending with the response of a device in a finite-element model. No parameter is fitted to a measured resistivity: the transport inputs are DFT ground-state quantities, and the structure of the result follows from the cubic symmetry of the crystal. The results are compared with the measurements of Smith (1954).
 
-The rule for the whole project is that nothing is fitted to a measured resistivity. Every number downstream follows from DFT ground-state quantities and from symmetry. n-type silicon is the benchmark case, checked against Smith (1954).
+This is MSc thesis work in Computational Materials Physics at the University of Vienna.
 
-MSc thesis work, Computational Materials Physics, University of Vienna.
 
 ## The chain
 
 ```
-DFT (VASP 6.3, PAW-PBE)
-  -> strained band structures
-  -> deformation potentials a, Xi_u, d
-  -> phonons (phonopy, finite displacement)
-  -> Herring-Vogt semiclassical Boltzmann transport
-  -> strain-dependent conductivity tensor sigma(eps)
+DFT (VASP, PAW-PBE), strained cells
+  -> band edges and curvatures at each strain
+  -> deformation potentials a, Xi_u, Xi_d, d and effective masses m_l, m_t
+  -> conductivity tensor sigma(eps): Herring-Vogt multivalley model, constant-tau RTA
   -> piezoresistive coefficients pi_11, pi_12, pi_44
   -> FEM device response
+
+  in parallel, for the shear channel:
+  -> electron-phonon scattering (VASP e-ph, SERTA) -> strain-dependent mobility tensor
 ```
 
-Each stage is validated on its own before it is allowed to feed the next one. A stage that is not validated is not used.
+Each stage is checked on its own (against an analytic limit, a symmetry requirement or a literature value) before its output is passed to the next stage, so that an error is found where it is made and not three stages later.
 
-## Symmetry decomposition
 
-The strain tensor is split into three irreducible channels, and each channel is mapped to a level of transport theory:
+## Symmetry channels
 
-- $\Gamma_1$ hydrostatic: shifts the gap, changes the carrier concentration
-- $\Gamma_{12}$ uniaxial: splits the $\Delta$ valleys, drives repopulation, produces $\pi_{11}$ and $\pi_{12}$
-- $\Gamma_{25'}$ trigonal shear: does not split the $\Delta$ valleys at first order, so $\pi_{44}$ has to come from somewhere else
+A strain tensor in a cubic crystal splits into three irreducible parts, and each part is computed as its own strain series:
 
-This split is the architecture of the code, not just bookkeeping. Labels follow BSW notation, as in Yu and Cardona.
+| Channel | Cell deformation | What it does to the bands | Gives |
+|---|---|---|---|
+| $\Gamma_1$, hydrostatic | `diag(1+ε, 1+ε, 1+ε)` | shifts the gap, no degeneracy is lifted | $a$, $dE_g/dP$, bulk modulus |
+| $\Gamma_{12}$, uniaxial [100] | `diag(1+ε, 1, 1)` (clamped cell) | splits the six $\Delta$ valleys 2 + 4, carriers repopulate | $\Xi_u$, $\Xi_d$, $\pi_{11}$, $\pi_{12}$, $C_{11}$, $C_{12}$ |
+| $\Gamma_{25'}$, [111] shear | off-diagonal ε, internal (Kleinman) relaxation | splits the valence top at $\Gamma$, leaves the $\Delta$ valleys degenerate at first order | $d$, $\pi_{44}$ |
 
-## Milestones
+The split is also how the code is organised: each channel has its own folder in `VASP/`, its own input generator and its own analysis notebook. Labels follow the BSW notation used in Yu and Cardona.
 
-### Done and validated
 
-- 1D FEM for steady conduction with constant conductivity, checked against the analytical linear potential profile
-- 2D FEM cantilever, mechanical response validated
-- Elastic constants $C_{11}$, $C_{12}$ from own DFPT run (IBRION=6), not taken from literature
-- Effective masses $m_l = 0.959$, $m_t = 0.194$, within about 2% of literature
-- Deformation potentials $a = +1.83$ eV, $\Xi_u = 8.89$ eV, $|d| = 5.46$ eV
-- Full Herring-Vogt multivalley conductivity tensor with valley repopulation
-- $\pi_{11} \approx -85$, $\pi_{12} \approx +39$ (units $10^{-11}$ Pa$^{-1}$), about 80% of Smith's magnitudes
-- $\pi_{11}/\pi_{12} = -2$ exactly and independent of $\tau$, which is the internal consistency check on the repopulation channel
-- Phonon pipeline: relax -> `phonopy -d` displaced supercells -> force runs -> `--fc-symmetry` -> bandplot, validated against reference dispersion for unstrained Si
-- Optical triplet at $\Gamma$ splits 2+1 under trigonal shear, as required
-- Phonon dispersions are even in $\varepsilon$, verified numerically on both signs of strain
+## Current results
 
-### Formal results
+Values are read from the results CSVs listed in the last column; the notebooks that write them are in the same folders.
 
-- $\pi_{44} = 0$ under Herring-Vogt rigid valley masses plus constant-$\tau$ RTA. This is an exact symmetry consequence of the $\Delta$-valley geometry, not a numerical failure. The valley axes sit at the magic angle 54.74 degrees from [111], where the shear energy-shift field vanishes because $P_2(\cos\theta) = 0$.
-- The two assumptions are independent. The rigid-mass basis kills the repopulation channel because $\Gamma_{25'}$ has zero multiplicity in the $\Delta$-valley energy-space decomposition. Constant $\tau$ separately kills the scattering channel.
+| Quantity | This work | Reference | Source |
+|---|---|---|---|
+| hydrostatic gap deformation potential $a$ | 1.83 eV | about 1.5 eV | `VASP/DPT_results.csv` |
+| $dE_g/dP$ | −18.9 meV/GPa | about −15 meV/GPa | `Hydrostatic_scalars_linear.csv` |
+| bulk modulus from the equation of state | 97.3 GPa | 97.9 GPa (exp.) | `Hydrostatic_scalars_linear.csv` |
+| $\Xi_u$ | 8.89 eV | 9.0 ± 2 eV | `uniaxial_scalars.csv` |
+| $\Xi_d$ (core-level reference) | ≈ 0 eV | reference-dependent | `Uniaxial.ipynb` |
+| $m_l$, $m_t$ | 0.956, 0.193 $m_e$ | 0.916–0.98, 0.19 | `uniaxial_scalars.csv` |
+| $C_{11}$, $C_{12}$ | 161.9, 65.2 GPa | 165.7, 63.9 GPa | `uniaxial_scalars.csv` |
+| $\pi_{11}$, $\pi_{12}$ | −85.9, +43.0 ×10⁻¹¹ Pa⁻¹ | −102.2, +53.4 (Smith) | `uniaxial_scalars.csv` |
+| $\lvert d\rvert$ | 5.46 eV | about 5.3 eV | `VASP/DPT_results.csv` |
+| $\pi_{44}$, mass channel (constant τ) | −9.7 ×10⁻¹¹ Pa⁻¹ | −13.6 (Smith) | `shearAnlysis.ipynb` |
 
-### The 20% gap
+Notes on these numbers:
 
-The remaining distance to Smith traces to the constant-$\tau$ assumption, not to a pipeline error. This is documented rather than tuned away.
+- $\pi_{11}/\pi_{12} = -2$ holds exactly in the rigid-valley model and does not depend on τ. It follows from the conserved trace of the valley shifts (a uniaxial strain moves carriers between valleys but does not change their total), so it checks the repopulation part of the model, not the magnitude. Smith's ratio is −1.91.
+- The magnitudes of $\pi_{11}$ and $\pi_{12}$ are about 84 % and 80 % of Smith's. The remaining difference is attributed to the constant-τ approximation, which ignores that the scattering rate depends on the valley and on strain.
+- The masses are fitted to eigenvalues read from `vaspout.h5`, which stores them in double precision. The OUTCAR prints them to 0.1 meV, and this rounding made the earlier fits unstable (the curvature signal over the fitting window is about 0.7 meV).
+- $\Xi_d$ depends on the energy reference. Relative to the core potential it is close to zero; relative to VASP's own zero of energy it is about −11 eV. The gap and the valley splitting do not depend on the reference, which is why $a$ (from the gap) and $\Xi_u$ (from the splitting) are the more reliable results.
+- The bulk modulus and $dE_g/dP$ above are from the linear series (strains up to ±0.1 %). The older nonlinear series (up to ±1 %) took the pressures from the band run instead of the SCF run, which gave B ≈ 143 GPa; this is corrected in the notebook (see `VASP/code_guide.md`, Sect. 3.3).
 
-## Two doors for pi_44
 
-Both have to be accounted for before $\pi_{44}$ means anything physically:
+## Shear and $\pi_{44}$
 
-- **Mass door**: off-diagonal inverse-mass tensor $M^{-1}$ generated by shear through $\Delta_1$-$\Delta_{2'}$ interband coupling. Reachable inside constant-$\tau$ RTA once the off-diagonal terms are kept. This is the dominant mechanism for n-Si (Kanda and Suzuki 1991), and the closed-form estimate gives about $-13.4 \times 10^{-11}$ Pa$^{-1}$ against Smith's $-13.6$.
-- **Scattering door**: state-dependent $\tau(\varepsilon)$ under strain. Needs electron-phonon coupling, so EPW, beyond RTA.
+In the rigid-valley model with a constant τ, $\pi_{44} = 0$ exactly. The $\Delta$ valley axes lie at the magic angle (54.74°) to [111], where the first-order energy shift of a valley under [111] shear vanishes, $P_2(\cos\theta) = 0$, so a shear moves no carriers between valleys. The two assumptions remove two different contributions, and each has to be relaxed separately to get a non-zero $\pi_{44}$:
 
-## In progress
+- **Mass channel.** Shear couples the $\Delta_1$ and $\Delta_{2'}$ bands near the X point and gives the inverse-mass tensor an off-diagonal component. This works within constant-τ RTA. The DFT result, from a k-point patch around the valley minimum $k_0$, is $\pi_{44} = -9.7 \times 10^{-11}$ Pa⁻¹, 71 % of Smith's value. Kanda and Suzuki (1991) identify this as the main mechanism in n-Si.
+- **Scattering channel.** A strain-dependent τ needs the electron-phonon coupling. It is computed with VASP's e-ph module in SERTA (`VASP/Shear/elph_shear.ipynb`), with k-meshes up to 128³; the off-diagonal mobility of holes still changes by a few percent between 96³ and 128³.
 
-- Locate the $\Delta$-valley minimum $k_0$, convert to Cartesian reciprocal coordinates, build a k-point patch around it, extract curvature, and get $M^{-1}$ under shear strain
-- Mass door contribution to $\pi_{44}$ within constant-$\tau$ RTA
+The e-ph shear runs use strains of 0.2–1 %, which is about 30 times above the largest stress in Smith's measurement, and the resulting $\pi_{44}$ is clearly nonlinear in |ε| in that range. A linear series (|ε| down to 2 × 10⁻⁴) is planned; until it is run, the e-ph $\pi_{44}$ values are not compared with experiment.
+
+
+## Repository layout
+
+```
+VASP/                          DFT part; details in VASP/code_guide.md
+├── params.py                  shared inputs: strain lists, INCAR settings, meshes, constants
+├── outcar_io.py               extract_run() for OUTCAR, read_bands_h5() for vaspout.h5
+├── results_io.py              write and read the results CSVs
+├── uniaxial_model.py          Herring-Vogt conductivity model used by the FEM handoff
+├── readme.md                  physics of the DFT runs (KS equations, staged runs, k-paths)
+├── code_guide.md              data flow, modules, cluster scripts, conventions
+├── DPT.ipynb                  deformation potentials from all channels
+├── Equilibirium_run/          unstrained reference cell
+├── Hydrostatic_strain/        Γ1 series: linear/ and nonlinear/
+├── Uniaxial_strain/           Γ12 series, effective-mass legs (mass_eps0/), uniaxial_theory.md
+└── Shear/                     Γ25' series, phonons under shear, e-ph runs (elph/)
+FEM/
+├── FEM_Engine/src/fem.py      P1 FEM solver for div(σ grad V) = 0, isotropic or anisotropic σ
+└── results.ipynb              validation, then the DFT conductivity on 1D and 2D devices
+ParametricSolution/            early FEM studies with an assumed σ(ε)
+ErrorAnalysis/                 why a surrogate model that fits band energies can still get their strain derivatives wrong
+AEStructure/                   GPAW ground state and band structure of Si
+AppendicesSimulations/         lattice dynamics of a 1D chain, for the thesis appendix
+```
+
+Each strain folder (`eps_+0.0010/` etc.) contains the inputs (`POSCAR`, `INCAR.*`, `KPOINTS.*`) and the outputs that the notebooks read (`OUTCAR.scf`, `OUTCAR.band`, `vasprun.*.xml`).
+
+
+## Reproducing the results
+
+The Python environment is listed in `reqs.txt` (ASE, pymatgen, h5py, NumPy/SciPy, GPAW); phonopy is only needed on the cluster for the phonon runs. The notebooks run from the saved outputs, so they do not need VASP.
+
+To rerun a DFT series you need a VASP licence. The `POTCAR` files and the `vaspout*.h5` files are not in the repository, because both contain the licensed PAW datasets (`vaspout.h5` includes the full POTCAR). `config_generate.py` in each channel folder writes the input folders, and the `run_ASC_*.sh` scripts submit them to a Slurm cluster; the cluster settings are read from an `ASC.env` file that is not included.
+
+
+## Conventions and known problems
+
+Each of these caused a wrong result at least once:
+
+- Band edges from different strains are compared after subtracting the averaged core potential, $E - \langle V_\text{core}\rangle$, because the zero of energy in a periodic DFT run moves with the cell volume. $E_\text{Fermi}$ cannot be used for this.
+- Pressure and total energy are read from `OUTCAR.scf`. The non-self-consistent band run (`ICHARG = 11`) keeps the density fixed, so its stress is meaningless (271 kB instead of 19 kB at ε = 0).
+- Band edges are read from the band run, because the k-path passes through the conduction minimum at 0.85 of Γ–X, and the 8×8×8 SCF mesh does not contain it.
+- `ISYM = 0` in every strained run. With symmetry on, VASP can symmetrise a slightly strained cell back to cubic and remove the splitting being measured.
+- VASP prints stress in kB with the pressure sign; it is negated for the engineering convention.
+- π is taken as the derivative at ε = 0. A fit over a wide strain range is biased once $\Xi_u\varepsilon/k_BT$ is not small, which is why the linear series (|ε| ≤ 0.1 %) exists next to the original one (|ε| ≤ 1 %).
+- Phonon frequencies are even in strain and the shear-induced off-diagonal masses are odd. Checking the parity of a new derivative over ±ε catches sign and indexing errors.
+
 
 ## Planned
 
-- EPW-based beyond-RTA transport for the scattering door
-- Kanda $P(N,T)$ doping correction, a zero-cost bridge between intrinsic-band results and doped experimental data
-- Ge extension. The L valleys along $\langle 111 \rangle$ do split under trigonal shear, decomposing as $\Gamma_1 \oplus \Gamma_{25'}$ against Si's $\Gamma_1 \oplus \Gamma_{12}$, so Ge gives a nonzero $\pi_{44}$ already at constant $\tau$. This turns the Si null result into a paired symmetry demonstration.
-- 3D FEM and realistic device geometries
-- ML surrogate for $H(R)$ to densify the strain sampling without one VASP run per point. Speculative, and it inherits PBE fidelity limits, so it is most useful for $\Xi_u$ work where band structure is the rate limiter.
+- Linear strain series for the e-ph shear runs, and a carrier-density sweep (all runs so far use 10¹⁷ cm⁻³).
+- Beyond constant τ for the uniaxial channel, to close the remaining 20 % in $\pi_{11}$ and $\pi_{12}$.
+- Germanium: its L valleys lie along ⟨111⟩, so a [111] shear does split them, and Ge should give a non-zero $\pi_{44}$ already at constant τ. Ge and Si together would show the symmetry argument from both sides.
+- 3D FEM and realistic device geometries.
 
-## Conventions and traps
-
-Collected because each of these cost time at least once:
-
-- Use $V_\mathrm{avg}$, not $E_\mathrm{fermi}$, to align band edges across runs
-- VASP prints stress in kB with the pressure sign, so negate it for the engineering convention
-- $\pm 0.2\%$ strain is the clean derivative window. $\pm 1\%$ already carries higher-order odd contamination
-- Extract $\pi$ as the analytic derivative at $\varepsilon = 0$. Fitting over a strain range is biased once $\Xi_u \varepsilon / k_B T$ is not small
-- $(S_{11} - S_{12})$ is the strain-to-stress conversion for the uniaxial channel, and it has to be rebuilt for Ge
-- The single-exponential $\sigma(\varepsilon) = \sigma_0 \exp(-a \varepsilon_h / 2 k_B T)$ only captures the hydrostatic concentration channel. The $\Xi_u$ channel needs the full multivalley tensor sum
-- Phonon frequencies are even in strain, electronic mass cross-terms are expected odd. Useful as a sanity check on any new derivative
-
-## Structure
-
-- `FEM/` – finite element implementation and test cases
-- `Particle Simulation/` – An initial geometric view of crystal structure
-- `PROJECT_STATE.md` – living source of truth for what is validated, pending, or speculative
-- `VASP_FILES.md` – VASP and phonopy input/output reference
-
-## Goal
-
-The long-term goal is a computational framework that connects mechanical deformation, electronic transport, and continuum modelling in piezoresistive materials, with a traceable path from the DFT ground state to a device-level response.
 
 ## References
 
-- Smith, Phys. Rev. 94, 42 (1954)
-- Herring and Vogt, Phys. Rev. 101, 944 (1956)
-- Kanda and Suzuki, Phys. Rev. B 43, 6754 (1991)
+- C. S. Smith, Phys. Rev. 94, 42 (1954)
+- C. Herring and E. Vogt, Phys. Rev. 101, 944 (1956)
+- Y. Kanda and K. Suzuki, Phys. Rev. B 43, 6754 (1991)
 - Roisin et al., npj Comput. Mater. (2024)
-- Yu and Cardona, *Fundamentals of Semiconductors*
+- P. Y. Yu and M. Cardona, *Fundamentals of Semiconductors*
+- C. Hamaguchi, *Basic Semiconductor Physics*
+
+
+## Use of AI tools
+
+Parts of the code and documentation were written with the help of Claude (Anthropic). Those commits list it as a co-author.
