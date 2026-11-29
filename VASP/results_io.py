@@ -7,10 +7,6 @@ Shared helper for reading/writing the pipeline's intermediate results file
 Data model: long format, one row per quantity:
     quantity | value | unit | source
 
-This avoids the overwrite problem you get with a single wide row when
-different notebooks (hydro, uniaxial, shear, elastic compliances, ...)
-each contribute different quantities to the same file.
-
 Usage
 -----
 from results_io import save_result, save_results, load_result, load_results
@@ -41,50 +37,12 @@ import pandas as pd
 _MODULE_DIR = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_PATH = os.path.join(_MODULE_DIR, "DPT_results.csv")
 
-
 def _to_storable(v):
-    """
-    Coerce an incoming value into something safe to round-trip through a
-    single CSV cell:
-      - plain scalar (int/float/np scalar)         -> python float
-      - length-1 list/tuple/array/Series            -> unwrapped python float
-      - longer list/tuple/array/Series               -> JSON string, e.g. "[1.2, 3.4]"
-      - numeric string ("1.83")                      -> python float
-      - list-looking string ("[1.2, 3.4]")           -> re-validated JSON string
-    Raises ValueError (with the offending value shown) for anything else,
-    rather than silently writing garbage that poisons the column later.
-    """
-    if isinstance(v, (pd.Series, pd.Index)):
-        v = v.to_numpy()
-
-    if isinstance(v, (list, tuple, np.ndarray)):
-        arr = np.asarray(v, dtype=float)
-        if arr.size == 1:
-            return float(arr.reshape(-1)[0])
-        # nested list -> shape is preserved through the round trip
-        return json.dumps(arr.tolist())
-
-    if isinstance(v, str):
-        s = v.strip()
-        try:
-            return float(s)
-        except ValueError:
-            pass
-        try:
-            parsed = ast.literal_eval(s)
-        except (ValueError, SyntaxError):
-            raise ValueError(
-                f"Could not interpret string value {v!r} as a number or list of numbers."
-            )
-        return _to_storable(parsed)
-
-    try:
-        return float(v)
-    except (TypeError, ValueError):
-        raise ValueError(
-            f"Value {v!r} of type {type(v)} could not be converted to a number "
-            f"or list of numbers."
-        )
+    """One value -> one CSV cell: a float for a scalar, a JSON list for an array (e.g. the strain grid)."""
+    arr = np.asarray(v, dtype=float)          # scalar, list, numpy array or pandas Series
+    if arr.size == 1:
+        return float(arr.reshape(-1)[0])
+    return json.dumps(arr.tolist())           # nested lists keep their shape
 
 
 def _from_storable(raw):
