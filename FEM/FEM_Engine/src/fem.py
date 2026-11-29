@@ -1,24 +1,16 @@
 """
-fem_aniso.py
+fem.py
 
-FEM assembly and post-processing for ANISOTROPIC conductivity.
-
-Why this exists
----------------
-A scalar-sigma solver is correct for the HYDROSTATIC (Gamma_1) channel, where
-strain shifts the gap and sigma stays a scalar. It cannot represent the UNIAXIAL
-(Gamma_12) channel, whose entire physical content is that sigma becomes
-DIRECTIONAL: valley repopulation makes sigma_xx != sigma_yy. Every routine here
-takes a (2,2) tensor per element, and reduces exactly to the isotropic case when
-sigma = sigma0 * I.
-
-Everything is vectorised over elements -- no Python loop over the mesh -- so the
-same code stays usable on a refined mesh.
+P1 finite-element solver for steady electrical conduction, div(sigma grad V) = 0,
+with an isotropic or anisotropic conductivity per element. The anisotropic case
+is needed for the uniaxial (Gamma_12) channel, where valley repopulation makes
+sigma_xx != sigma_yy; with sigma = sigma0 * I it reduces to the isotropic solver.
+All element operations are vectorised.
 
 Layout
 ------
   mesh          : make_mesh
-  kernel        : element_geometry            (shared by assembly and fields)
+  geometry      : element_geometry
   assembly      : element_stiffness_2d, assemble_2d, assemble_1d
   boundaries    : boundary_nodes, solve_dirichlet, solve_contacts
   post-process  : element_fields_2d, contact_currents, cross_section_flux,
@@ -26,12 +18,12 @@ Layout
 
 Conventions
 -----------
-  sigma_elements accepts, for a mesh of Ne elements:
+  sigma_elements, for a mesh of Ne elements, can be:
       scalar               -> isotropic, same everywhere
       (2,2)                -> anisotropic, same everywhere
       (Ne,)                -> isotropic, per element
       (Ne,2,2)             -> anisotropic, per element
-  V is nodal; E and J are element-wise constant (P1).
+  V is nodal; E and J are constant on each element (P1).
 """
 
 import numpy as np
@@ -46,9 +38,9 @@ def make_mesh(L, H, nx, ny, diagonal="right"):
     """
     Structured triangulation of the rectangle [0,L] x [0,H].
 
-    diagonal : "right", "left", or "cross" -- how each quad is split.
-               "cross" alternates, removing the directional bias that a
-               uniform diagonal introduces into anisotropic problems.
+    diagonal : "right", "left" or "cross", the way each quad is split into two
+               triangles; "cross" alternates the diagonal, which avoids a
+               directional bias in anisotropic problems.
 
     Returns (points (N,2), triangles (Ne,3)).
     """
@@ -70,11 +62,11 @@ def make_mesh(L, H, nx, ny, diagonal="right"):
 
 
 # =====================================================================
-#  Shared kernel: P1 shape-function gradients and areas
+#  Element geometry: P1 shape-function gradients and areas
 # =====================================================================
 def element_geometry(points, triangles):
     """
-    Constant shape-function gradients, areas and centroids for every P1 triangle.
+    Shape-function gradients, areas and centroids of all P1 triangles.
 
     Returns
     -------
@@ -82,8 +74,7 @@ def element_geometry(points, triangles):
     area      : (Ne,)
     centroids : (Ne,2)
 
-    This is the single place element geometry is computed. Assembly and
-    post-processing both call it, so they cannot disagree about the mesh.
+    Used by both assembly and post-processing, so both work on the same geometry.
     """
     points = np.asarray(points, float)
     triangles = np.asarray(triangles, int)
@@ -130,11 +121,9 @@ def _as_tensor_field(sigma_elements, Ne):
 # =====================================================================
 def element_stiffness_2d(p1, p2, p3, sigma):
     """
-    Single-element stiffness,  K_ij = Area * grad(phi_i) . sigma . grad(phi_j).
+    Stiffness matrix of a single element, K_ij = Area * grad(phi_i) . sigma . grad(phi_j).
 
-    Standalone entry point for testing and one-off elements. assemble_2d does
-    not call it -- it uses the vectorised path. Reduces exactly to the standard
-    isotropic stiffness when sigma = sigma0 * I.
+    For tests and single elements; assemble_2d uses the vectorised path instead.
     """
     pts = np.array([p1, p2, p3], float)
     grad, area, _ = element_geometry(pts, np.array([[0, 1, 2]]))
@@ -144,7 +133,7 @@ def element_stiffness_2d(p1, p2, p3, sigma):
 
 def assemble_2d(points, triangles, sigma_elements):
     """
-    Global conduction matrix, vectorised over elements.
+    Global conduction matrix:
 
         K_ij = sum_e  Area_e * grad(phi_i) . sigma_e . grad(phi_j)
     """
@@ -154,19 +143,19 @@ def assemble_2d(points, triangles, sigma_elements):
     grad, area, _ = element_geometry(points, triangles)
     sig = _as_tensor_field(sigma_elements, Ne)
 
-    # all (3,3) local matrices at once
+    # all (3,3) element matrices at once
     Ke = area[:, None, None] * np.einsum('eia,eab,ejb->eij', grad, sig, grad)
 
     rows = np.broadcast_to(triangles[:, :, None], (Ne, 3, 3)).ravel()
     cols = np.broadcast_to(triangles[:, None, :], (Ne, 3, 3)).ravel()
-    # coo sums duplicate (row,col) entries on conversion -- that IS the assembly
+    # duplicate (row, col) entries are summed when converting to CSR, which assembles K
     return coo_matrix((Ke.ravel(), (rows, cols)), shape=(N, N)).tocsr()
 
 
 def assemble_1d(sigma_xx, L, Nx):
     """
-    1D conduction matrix. Only the xx component is meaningful in 1D --
-    pass sigma[...,0,0] if you are holding a tensor field.
+    1D conduction matrix from the element values of sigma_xx
+    (for a tensor field, pass sigma[..., 0, 0]).
 
     Returns (K (Nx,Nx) dense, h).
     """
@@ -194,8 +183,8 @@ def boundary_nodes(points, axis=0, value=0.0, tol=1e-10):
 
 def solve_dirichlet(K, fixed_idx, fixed_val, n_nodes=None):
     """
-    Solve K V = 0 with the listed nodes held at prescribed potentials.
-    Standard lifting: the known columns move to the right-hand side.
+    Solve K V = 0 with prescribed potentials on the listed nodes; the known
+    values are moved to the right-hand side.
     """
     K = csr_matrix(K)
     N = n_nodes if n_nodes is not None else K.shape[0]
@@ -214,7 +203,7 @@ def solve_dirichlet(K, fixed_idx, fixed_val, n_nodes=None):
 
 def solve_contacts(K, points, L, V_left=1.0, V_right=0.0, tol=1e-10):
     """
-    Dirichlet contacts at x=0 and x=L, natural (zero-flux) boundaries elsewhere.
+    Contacts at x=0 and x=L with fixed potentials; zero flux on the other boundaries.
     Returns (V, left_nodes, right_nodes).
     """
     left = boundary_nodes(points, axis=0, value=0.0, tol=tol)
@@ -231,7 +220,7 @@ def solve_contacts(K, points, L, V_left=1.0, V_right=0.0, tol=1e-10):
 # =====================================================================
 def element_fields_2d(points, triangles, V, sigma_elements):
     """
-    Element-wise fields for a P1 solution (constant on each element):
+    Element fields of a P1 solution (constant on each element):
 
         E = -grad V,      J = sigma . E
 
@@ -250,15 +239,12 @@ def element_fields_2d(points, triangles, V, sigma_elements):
 
 def contact_currents(K, V, left, right):
     """
-    Total current through each contact, from the discrete reaction fluxes
-    r = K V summed over the constrained nodes.
+    Total current through each contact: the reaction flux r = K V summed over
+    the contact nodes. This is exact for the discrete problem, so
+    I_left + I_right = 0 to round-off on any mesh; use it for quantitative
+    results instead of integrating J over a cross-section.
 
-    EXACT for the discrete problem and conservative by construction:
-    I_left + I_right = 0 to round-off on any mesh, however coarse. Prefer this
-    over integrating J across a cross-section, which is only as good as the
-    quadrature used.
-
-    Returns (I_left, I_right) -- equal and opposite.
+    Returns (I_left, I_right).
     """
     r = csr_matrix(K) @ np.asarray(V, float)
     return (float(r[np.asarray(left, int)].sum()),
@@ -267,16 +253,12 @@ def contact_currents(K, V, left, right):
 
 def cross_section_flux(centroids, J, x_positions=None, tol=1e-9):
     """
-    Uniformity diagnostic: sum of J_x over the elements at each x-station.
+    Uniformity check: sum of J_x over the elements at each x position.
 
-    NOT a current. It sums current DENSITIES without weighting by element
-    extent, so its absolute value scales with how many elements sit in a
-    cross-section (on a 12-row mesh it comes out 12x the true current). Use
-    contact_currents for anything quantitative.
-
-    What it is good for is locating trouble: the RELATIVE spread across
-    stations should be at round-off, and if it isn't, this shows you WHERE
-    conservation degrades rather than merely that it did.
+    This is a sum of current densities, not weighted by element size, so it is
+    not the current (it scales with the number of elements in a cross-section).
+    Its relative spread over x should be at round-off level; where it is not,
+    current conservation is degraded.
 
     Returns (x_positions, flux_sum).
     """
@@ -289,7 +271,7 @@ def cross_section_flux(centroids, J, x_positions=None, tol=1e-9):
 
 
 def device_resistance(K, V, left, right, V_applied=None):
-    """R = V_applied / |I|, using the exact contact current."""
+    """R = V_applied / |I|, with I from contact_currents."""
     I_left, _ = contact_currents(K, V, left, right)
     if V_applied is None:
         Va = np.asarray(V, float)
@@ -298,9 +280,9 @@ def device_resistance(K, V, left, right, V_applied=None):
 
 
 # ---------------------------------------------------------------------
-#  Backward-compatible alias
+#  Older interface
 # ---------------------------------------------------------------------
 def element_current_2d(points, triangles, sigma_elements, V):
-    """Deprecated: use element_fields_2d, which also returns E and centroids."""
+    """Deprecated: use element_fields_2d, which also returns E and the centroids."""
     _, J, _ = element_fields_2d(points, triangles, V, sigma_elements)
     return J
