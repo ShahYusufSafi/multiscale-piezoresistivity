@@ -1,0 +1,17 @@
+system = diamond
+
+ismear = 0; sigma = 0.05;  efermi = midgap
+
+#isym=0; # test : either the large mobility drop is symmetry reduction of VASP or physics !
+
+prec = accurate
+ediff = 1e-7
+encut = 320
+
+ibrion = 6      # activates the finite-difference driver in VASP
+potim = 0.015
+
+elph_pot_generate = True    #computes the electron-phonon potential.
+
+KPAR=16
+#NCORE=4 turn on with isym=0

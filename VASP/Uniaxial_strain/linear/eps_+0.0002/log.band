@@ -1,0 +1,28 @@
+ running   64 mpi-ranks, on    1 nodes
+ distrk:  each k-point on   64 cores,    1 groups
+ distr:  one band on    4 cores,   16 groups
+ vasp.6.6.0 06Mar2026 (build Mar 13 2026 16:21:33) complex                      
+  
+ POSCAR found type information on POSCAR Si
+ POSCAR found :  1 types and       2 ions
+ Reading from existing POTCAR
+ scaLAPACK will be used
+ Reading from existing POTCAR
+ LDA part: xc-table for (Slater+PW92), standard interpolation
+ WARNING: stress and forces are not correct
+ POSCAR, INCAR and KPOINTS ok, starting setup
+ FFT: planning ... GRIDC
+ FFT: planning ... GRID_SOFT
+ FFT: planning ... GRID
+ WAVECAR not read
+ charge density read from file: CHGCAR, unknown                                 
+ entering main loop
+       N       E                     dE             d eps       ncg     rms          rms(c)
+DAV:   1     0.174281524190E+01    0.17428E+01   -0.25966E+03  2592   0.252E+02
+DAV:   2    -0.523085889138E+01   -0.69737E+01   -0.63522E+01  3616   0.298E+01
+DAV:   3    -0.528599157707E+01   -0.55133E-01   -0.55133E-01  3008   0.306E+00
+DAV:   4    -0.528608523950E+01   -0.93662E-04   -0.93662E-04  4704   0.132E-01
+DAV:   5    -0.528608524279E+01   -0.32899E-08   -0.28901E-08  3040   0.594E-04
+DAV:   6    -0.528608524284E+01   -0.41950E-10   -0.21865E-11  4704   0.150E-05
+   1 F= -.52860852E+01 E0= -.52860852E+01  d E =-.161717E-10
+ writing wavefunctions

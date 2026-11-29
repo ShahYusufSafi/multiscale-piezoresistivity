@@ -1,0 +1,33 @@
+ running   64 mpi-ranks, on    1 nodes
+ distrk:  each k-point on   64 cores,    1 groups
+ distr:  one band on    4 cores,   16 groups
+ vasp.6.6.0 06Mar2026 (build Mar 13 2026 16:21:33) complex                      
+  
+ POSCAR found type information on POSCAR Si
+ POSCAR found :  1 types and       2 ions
+ Reading from existing POTCAR
+ scaLAPACK will be used
+ Reading from existing POTCAR
+ LDA part: xc-table for (Slater+PW92), standard interpolation
+ POSCAR, INCAR and KPOINTS ok, starting setup
+ FFT: planning ... GRIDC
+ FFT: planning ... GRID_SOFT
+ FFT: planning ... GRID
+ WAVECAR not read
+ entering main loop
+       N       E                     dE             d eps       ncg     rms          rms(c)
+DAV:   1    -0.482616033059E+01   -0.48262E+01   -0.25733E+03  8544   0.260E+02
+DAV:   2    -0.109812695118E+02   -0.61551E+01   -0.60802E+01 12480   0.299E+01
+DAV:   3    -0.110176361171E+02   -0.36367E-01   -0.36367E-01  9088   0.268E+00
+DAV:   4    -0.110177161435E+02   -0.80026E-04   -0.80026E-04 15744   0.134E-01
+DAV:   5    -0.110177161455E+02   -0.19386E-08   -0.16697E-08  9024   0.540E-04    0.495E+00
+DAV:   6    -0.108925589855E+02    0.12516E+00   -0.82894E-02 11376   0.750E-01    0.301E+00
+DAV:   7    -0.108355647822E+02    0.56994E-01   -0.15423E-01 11808   0.109E+00    0.179E-01
+DAV:   8    -0.108366071096E+02   -0.10423E-02   -0.29926E-03  9600   0.205E-01    0.863E-02
+DAV:   9    -0.108368019596E+02   -0.19485E-03   -0.20385E-04 12912   0.553E-02    0.576E-02
+DAV:  10    -0.108368164247E+02   -0.14465E-04   -0.99591E-06 10704   0.131E-02    0.773E-03
+DAV:  11    -0.108368182744E+02   -0.18497E-05   -0.28615E-06 12336   0.591E-03    0.408E-03
+DAV:  12    -0.108368185372E+02   -0.26273E-06   -0.43655E-07 11120   0.269E-03    0.197E-03
+DAV:  13    -0.108368185674E+02   -0.30242E-07   -0.23065E-09  9536   0.233E-04
+   1 F= -.10836819E+02 E0= -.10836819E+02  d E =-.162821E-10
+ writing wavefunctions

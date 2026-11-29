@@ -28,9 +28,11 @@ cp KPOINTS.mesh KPOINTS || { echo "Missing KPOINTS.mesh"; exit 1; }
 mpirun -n $SLURM_NTASKS "$VASP" > log.scf
 grep -q "aborting loop because EDIFF is reached" OUTCAR || echo "WARNING: SCF not converged"
 cp OUTCAR OUTCAR.scf ; cp vasprun.xml vasprun.scf.xml     # <-- preserve before Stage C
+cp vaspout.h5 vaspout.scf.h5 || echo "no vaspout.h5 after SCF"      # full-precision eigenvalues
 
 # Stage C - non-SCF bands on the k-path, reads CHGCAR
 cp INCAR.band INCAR     || { echo "Missing INCAR.band";   exit 1; }
 cp KPOINTS.line KPOINTS || { echo "Missing KPOINTS.line"; exit 1; }
 mpirun -n $SLURM_NTASKS "$VASP" > log.band
 cp OUTCAR OUTCAR.band ; cp vasprun.xml vasprun.band.xml
+cp vaspout.h5 vaspout.band.h5 || echo "no vaspout.h5 after bands"

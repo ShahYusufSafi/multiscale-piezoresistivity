@@ -2,40 +2,47 @@ import numpy as np
 from ase.io import read, write
 import os, glob
 
+import sys; sys.path.insert(0, "..")
+import params  
+
 EQ = '../Equilibirium_run/outputs'
 atoms0 = read(f'{EQ}/POSCAR')
 cell0  = np.array(atoms0.get_cell())
-reset_dirs = True
-strains = [-0.010, -0.005, -0.002, 0.000, +0.002, +0.005, +0.010]
+reset_dirs = False
 
-INCAR_SCF = """ISTART=0
+SERIES  = "linear"    # "linear" or "nonlinear"; must match SERIES in run_ASC_uni.sh
+strains = {"linear": params.STRAINS_LINEAR, "nonlinear": params.STRAINS_NONLINEAR}[SERIES]
+
+INCAR_SCF = f"""ISTART=0
 ICHARG=2
-ENCUT=320
-ISMEAR=0
-SIGMA=0.05
+ENCUT={params.ENCUT}
+ISMEAR={params.ISMEAR}
+SIGMA={params.SIGMA}
 ISYM=2
-EDIFF=1E-6
+EDIFF={params.EDIFF}
+PREC={params.PREC}
 LCHARG=.TRUE.
 NSW=0
-GGA=PE
-NBANDS=16
+GGA={params.GGA}
+NBANDS={params.NBANDS}
 NCORE=4
 """
 
-INCAR_BAND = """ISTART=0
+INCAR_BAND = f"""ISTART=0
 ICHARG=11
-ENCUT=320
-ISMEAR=0
-SIGMA=0.05
+ENCUT={params.ENCUT}
+PREC={params.PREC}
+ISMEAR={params.ISMEAR}
+SIGMA={params.SIGMA}
 ISYM=2
 LORBIT=11
-GGA=PE
-NBANDS=16
+GGA={params.GGA}
+NBANDS={params.NBANDS}
 NCORE=4
-EDIFF=1E-6
+EDIFF={params.EDIFF}
 """
 
-def write_line_kpoints(filepath, npts=40):
+def write_line_kpoints(filepath, npts=params.KPATH_POINTS_PER_SEGMENT):
     segs = [((0.0, 0.5, 0.5), "X_par"),  ((0.0, 0.0, 0.0), "\\Gamma"),
             ((0.0, 0.0, 0.0), "\\Gamma"), ((0.5, 0.0, 0.5), "X_perp")]
     out = ["X_par - Gamma - X_perp", str(npts), "line", "reciprocal"]
@@ -51,7 +58,9 @@ for eps in strains:
     a = atoms0.copy()
     a.set_cell(cell0 @ M, scale_atoms=True)
 
-    d = f'eps_{eps:+.4f}'
+
+    #d = params.eps_tag(eps)
+    d = f"{SERIES}/{params.eps_tag(eps)}"            # each series in its own folder, old eps_* folders untouched
     os.makedirs(d, exist_ok=True)
     if reset_dirs:
         for f in glob.glob(f'{d}/*'):
@@ -59,8 +68,8 @@ for eps in strains:
 
     write(f'{d}/POSCAR', a, format='vasp', direct=False)
 
-    open(f'{d}/INCAR.scf',  'w').write(INCAR_SCF)     # no INCAR.relax for uniaxial
+    open(f'{d}/INCAR.scf',  'w').write(INCAR_SCF)     
     open(f'{d}/INCAR.band', 'w').write(INCAR_BAND)
     os.system(f'cp {EQ}/POTCAR {d}/')
-    write_line_kpoints(f'{d}/KPOINTS.line', npts=40)
+    write_line_kpoints(f'{d}/KPOINTS.line')
     open(f'{d}/KPOINTS.mesh', 'w').write("auto\n0\nGamma\n8 8 8\n0 0 0\n")

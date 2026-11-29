@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH -J gird-shear-vasp-vsc5
+#SBATCH -J grid-shear-vasp-vsc5
 #SBATCH -N 1
 #SBATCH --tasks-per-node=64
 #SBATCH --threads-per-core=1
@@ -13,5 +13,6 @@ source "$MODULES"
 
 cp INCAR.band INCAR
 cp KPOINTS.grid KPOINTS
+cp CHGCAR.scf CHGCAR            # VASP reads CHGCAR, not CHGCAR.scf
 mpirun -n $SLURM_NTASKS "$VASP" > log.mass 2>&1
 grep -q "General timing" OUTCAR && echo "VASP OK" || echo "VASP FAILED"

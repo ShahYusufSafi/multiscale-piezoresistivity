@@ -52,8 +52,8 @@ EOF
 
 # Phase 1: upload and submit each strain
 deplist=""
-for d in ../eps_+0.0000/; do
-    [[ "$d" == "eps_phonon/" ]] && continue                # skip phonon
+for d in ../eps_*/; do
+    [[ "$d" == "../eps_phonon/" ]] && continue                # skip phonon
     cp jobscript ${d}
     name="${d%/}"
     name="${name##*/}" 
@@ -76,8 +76,8 @@ else
 fi
 
 # Phase 2: retrieve outputs
-for d in ../eps_+0.0000/; do
-    [[ "$d" == "eps_phonon/" ]] && continue
+for d in ../eps_*/; do
+    [[ "$d" == "../eps_phonon/" ]] && continue
     name="${d%/}"
     name="${name##*/}" 
     echo "=== retrieving ${name} ==="

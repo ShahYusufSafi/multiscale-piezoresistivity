@@ -1,0 +1,16 @@
+PREC = Accurate
+EDIFF = 1e-8
+ENCUT = 320
+ISMEAR = -15; SIGMA = 0.05
+LREAL = .FALSE.
+LWAVE = .FALSE.
+LCHARG = .FALSE.
+NBANDS = 16
+KPAR   = 8
+
+ELPH_MODE = TRANSPORT
+ELPH_SCATTERING_APPROX = SERTA
+ELPH_SELFEN_CARRIER_DEN = -1e17 1e17     # N=1 p-type, N=2 n-type (cm^-3)
+ELPH_SELFEN_TEMPS = 100 300 500
+ELPH_ISMEAR = -15
+TRANSPORT_NEDOS = 401              # (org: 701): number of points for Guass-Legendre integration grid -> for Onsanger coefficient

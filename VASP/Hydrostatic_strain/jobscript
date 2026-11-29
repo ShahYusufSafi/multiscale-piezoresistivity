@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH -J hydrostatic-vasp-vsc5
+#SBATCH -J hydrostatic-linear-vasp-vsc5
 #SBATCH -N 1
 #SBATCH --tasks-per-node=64
 #SBATCH --threads-per-core=1
@@ -12,7 +12,7 @@ set -e
 # MODFILE=/home/fs72870/shah_soap/VASP/6.6.0/modules
 
 source /etc/profile.d/modules.sh 2>/dev/null || true
-: "${VASP:?not exported}" "${MODULES:?not exported}"      # NEW
+: "${VASP:?not exported}" "${MODULES:?not exported}"      
 source "$MODULES"
 
 # Stage A - ionic relaxation (skipped if INCAR.relax absent)

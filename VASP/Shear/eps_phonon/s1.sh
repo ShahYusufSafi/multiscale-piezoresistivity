@@ -9,8 +9,8 @@
 #SBATCH --qos=zen3_0512_devel
 
 set -e
-VASPBIN=/home/fs72870/shah_soap/VASP/6.6.0/bin/vasp_std
-MODFILE=/home/fs72870/shah_soap/VASP/6.6.0/modules
+VASPBIN=/gpfs/data/fs72870/shah_soap/FILES/VASP/6.6.0/bin/vasp_std
+MODFILE=/gpfs/data/fs72870/shah_soap/FILES/VASP/6.6.0/modules
 source /etc/profile.d/modules.sh 2>/dev/null || true
 source "$MODFILE"
 

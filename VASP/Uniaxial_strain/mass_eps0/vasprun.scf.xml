@@ -5,8 +5,8 @@
   <i name="version" type="string">6.6.0  </i>
   <i name="subversion" type="string">06Mar2026 (build Mar 13 2026 16:21:33) complex                        parallel </i>
   <i name="platform" type="string">LinuxIFC </i>
-  <i name="date" type="string">2026 09 11 </i>
-  <i name="time" type="string">15:47:20 </i>
+  <i name="date" type="string">2026 11 27 </i>
+  <i name="time" type="string">22:58:41 </i>
  </generator>
  <incar>
   <i type="int" name="ISTART">     0</i>
@@ -973,8 +973,8 @@
  </structure>
  <calculation>
   <scstep>
-   <time name="dav">    0.80    0.81</time>
-   <time name="total">    0.81    0.82</time>
+   <time name="dav">    0.79    0.80</time>
+   <time name="total">    0.80    0.81</time>
    <energy>
     <i name="alphaZ">      3.36414726 </i>
     <i name="ewald">   -228.56352493 </i>
@@ -991,8 +991,8 @@
    </energy>
   </scstep>
   <scstep>
-   <time name="dav">    1.26    1.27</time>
-   <time name="total">    1.27    1.27</time>
+   <time name="dav">    1.26    1.26</time>
+   <time name="total">    1.26    1.26</time>
    <energy>
     <i name="e_fr_energy">    -10.98126951 </i>
     <i name="e_wo_entrp">    -10.98126951 </i>
@@ -1000,8 +1000,8 @@
    </energy>
   </scstep>
   <scstep>
-   <time name="dav">    0.87    0.88</time>
-   <time name="total">    0.87    0.88</time>
+   <time name="dav">    0.86    0.87</time>
+   <time name="total">    0.86    0.87</time>
    <energy>
     <i name="e_fr_energy">    -11.01763612 </i>
     <i name="e_wo_entrp">    -11.01763612 </i>
@@ -1009,8 +1009,8 @@
    </energy>
   </scstep>
   <scstep>
-   <time name="dav">    1.81    1.82</time>
-   <time name="total">    1.81    1.82</time>
+   <time name="dav">    1.80    1.81</time>
+   <time name="total">    1.80    1.81</time>
    <energy>
     <i name="e_fr_energy">    -11.01771614 </i>
     <i name="e_wo_entrp">    -11.01771614 </i>
@@ -1018,8 +1018,8 @@
    </energy>
   </scstep>
   <scstep>
-   <time name="dav">    0.86    0.87</time>
-   <time name="total">    0.87    0.88</time>
+   <time name="dav">    0.85    0.86</time>
+   <time name="total">    0.87    0.87</time>
    <energy>
     <i name="e_fr_energy">    -11.01771615 </i>
     <i name="e_wo_entrp">    -11.01771615 </i>
@@ -1027,8 +1027,8 @@
    </energy>
   </scstep>
   <scstep>
-   <time name="dav">    1.20    1.20</time>
-   <time name="total">    1.21    1.22</time>
+   <time name="dav">    1.18    1.19</time>
+   <time name="total">    1.20    1.21</time>
    <energy>
     <i name="e_fr_energy">    -10.89255899 </i>
     <i name="e_wo_entrp">    -10.89255899 </i>
@@ -1036,8 +1036,8 @@
    </energy>
   </scstep>
   <scstep>
-   <time name="dav">    1.23    1.24</time>
-   <time name="total">    1.25    1.26</time>
+   <time name="dav">    1.22    1.23</time>
+   <time name="total">    1.24    1.25</time>
    <energy>
     <i name="e_fr_energy">    -10.83556478 </i>
     <i name="e_wo_entrp">    -10.83556478 </i>
@@ -1045,8 +1045,8 @@
    </energy>
   </scstep>
   <scstep>
-   <time name="dav">    0.94    0.94</time>
-   <time name="total">    0.95    0.96</time>
+   <time name="dav">    0.93    0.93</time>
+   <time name="total">    0.94    0.95</time>
    <energy>
     <i name="e_fr_energy">    -10.83660711 </i>
     <i name="e_wo_entrp">    -10.83660711 </i>
@@ -1054,8 +1054,8 @@
    </energy>
   </scstep>
   <scstep>
-   <time name="dav">    1.36    1.37</time>
-   <time name="total">    1.38    1.39</time>
+   <time name="dav">    1.35    1.36</time>
+   <time name="total">    1.37    1.37</time>
    <energy>
     <i name="e_fr_energy">    -10.83680196 </i>
     <i name="e_wo_entrp">    -10.83680196 </i>
@@ -1063,8 +1063,8 @@
    </energy>
   </scstep>
   <scstep>
-   <time name="dav">    1.08    1.09</time>
-   <time name="total">    1.10    1.10</time>
+   <time name="dav">    1.07    1.08</time>
+   <time name="total">    1.09    1.09</time>
    <energy>
     <i name="e_fr_energy">    -10.83681642 </i>
     <i name="e_wo_entrp">    -10.83681642 </i>
@@ -1072,8 +1072,8 @@
    </energy>
   </scstep>
   <scstep>
-   <time name="dav">    1.30    1.30</time>
-   <time name="total">    1.31    1.32</time>
+   <time name="dav">    1.29    1.29</time>
+   <time name="total">    1.30    1.31</time>
    <energy>
     <i name="e_fr_energy">    -10.83681827 </i>
     <i name="e_wo_entrp">    -10.83681827 </i>
@@ -1081,8 +1081,8 @@
    </energy>
   </scstep>
   <scstep>
-   <time name="dav">    1.14    1.14</time>
-   <time name="total">    1.16    1.16</time>
+   <time name="dav">    1.13    1.14</time>
+   <time name="total">    1.15    1.15</time>
    <energy>
     <i name="e_fr_energy">    -10.83681854 </i>
     <i name="e_wo_entrp">    -10.83681854 </i>
@@ -1090,8 +1090,8 @@
    </energy>
   </scstep>
   <scstep>
-   <time name="dav">    1.01    1.01</time>
-   <time name="total">    1.02    1.02</time>
+   <time name="dav">    1.00    1.01</time>
+   <time name="total">    1.01    1.01</time>
    <energy>
     <i name="alphaZ">      3.36414726 </i>
     <i name="ewald">   -228.56352493 </i>
@@ -1140,7 +1140,7 @@
    <i name="e_wo_entrp">    -10.83681857 </i>
    <i name="e_0_energy">    -10.83681857 </i>
   </energy>
-  <time name="totalsc">   15.57   15.67</time>
+  <time name="totalsc">   15.43   15.54</time>
   <eigenvalues>
    <array>
     <dimension dim="1">band</dimension>

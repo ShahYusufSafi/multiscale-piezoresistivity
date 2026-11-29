@@ -1,6 +1,6 @@
  vasp.6.6.0 06Mar2026 (build Mar 13 2026 16:21:33) complex                      
   
- executed on             LinuxIFC date 2026.09.11  16:48:57
+ executed on             LinuxIFC date 2026.09.14  15:22:19
  running   64 mpi-ranks, on    1 nodes
  distrk:  each k-point on   64 cores,    1 groups
  distr:  one band on NCORE=   4 cores,   16 groups
@@ -1768,7 +1768,7 @@ Coulomb truncation method
  Maximum number of real-space cells   3x   3x   3
  Maximum number of reciprocal cells   3x   3x   3
 
-    FEWALD:  cpu time      0.0018: real time      0.0019
+    FEWALD:  cpu time      0.0018: real time      0.0018
 
 
 --------------------------------------- Ionic step        1  -------------------------------------------
@@ -1779,12 +1779,12 @@ Coulomb truncation method
 --------------------------------------- Iteration      1(   1)  ---------------------------------------
 
 
-    POTLOK:  cpu time      0.0064: real time      0.0067
-    SETDIJ:  cpu time      0.0017: real time      0.0017
-     EDDAV:  cpu time      0.7966: real time      0.8022
-       DOS:  cpu time      0.0017: real time      0.0017
+    POTLOK:  cpu time      0.0067: real time      0.0071
+    SETDIJ:  cpu time      0.0015: real time      0.0015
+     EDDAV:  cpu time      0.8207: real time      0.8209
+       DOS:  cpu time      0.0017: real time      0.0018
     --------------------------------------------
-      LOOP:  cpu time      0.8068: real time      0.8126
+      LOOP:  cpu time      0.8309: real time      0.8315
 
  eigenvalue-minimisations  :  8512
  total energy-change (2. order) :-0.4701829E+01  (-0.2597101E+03)
@@ -1818,10 +1818,10 @@ Coulomb truncation method
 --------------------------------------- Iteration      1(   2)  ---------------------------------------
 
 
-     EDDAV:  cpu time      1.2557: real time      1.2639
+     EDDAV:  cpu time      1.2799: real time      1.2799
        DOS:  cpu time      0.0011: real time      0.0011
     --------------------------------------------
-      LOOP:  cpu time      1.2567: real time      1.2650
+      LOOP:  cpu time      1.2810: real time      1.2810
 
  eigenvalue-minimisations  : 12352
  total energy-change (2. order) :-0.6278493E+01  (-0.6198229E+01)
@@ -1855,10 +1855,10 @@ Coulomb truncation method
 --------------------------------------- Iteration      1(   3)  ---------------------------------------
 
 
-     EDDAV:  cpu time      0.8705: real time      0.8764
-       DOS:  cpu time      0.0010: real time      0.0010
+     EDDAV:  cpu time      0.8914: real time      0.8914
+       DOS:  cpu time      0.0011: real time      0.0011
     --------------------------------------------
-      LOOP:  cpu time      0.8714: real time      0.8773
+      LOOP:  cpu time      0.8924: real time      0.8924
 
  eigenvalue-minimisations  :  9056
  total energy-change (2. order) :-0.3731113E-01  (-0.3731113E-01)
@@ -1892,10 +1892,10 @@ Coulomb truncation method
 --------------------------------------- Iteration      1(   4)  ---------------------------------------
 
 
-     EDDAV:  cpu time      1.8127: real time      1.8246
+     EDDAV:  cpu time      1.8656: real time      1.8659
        DOS:  cpu time      0.0011: real time      0.0011
     --------------------------------------------
-      LOOP:  cpu time      1.8138: real time      1.8257
+      LOOP:  cpu time      1.8667: real time      1.8670
 
  eigenvalue-minimisations  : 15680
  total energy-change (2. order) :-0.8309474E-04  (-0.8309460E-04)
@@ -1929,12 +1929,12 @@ Coulomb truncation method
 --------------------------------------- Iteration      1(   5)  ---------------------------------------
 
 
-     EDDAV:  cpu time      0.8771: real time      0.8830
-       DOS:  cpu time      0.0012: real time      0.0012
-    CHARGE:  cpu time      0.0104: real time      0.0105
-    MIXING:  cpu time      0.0013: real time      0.0013
+     EDDAV:  cpu time      0.9004: real time      0.9004
+       DOS:  cpu time      0.0011: real time      0.0011
+    CHARGE:  cpu time      0.0104: real time      0.0104
+    MIXING:  cpu time      0.0011: real time      0.0011
     --------------------------------------------
-      LOOP:  cpu time      0.8897: real time      0.8957
+      LOOP:  cpu time      0.9126: real time      0.9126
 
  eigenvalue-minimisations  :  9088
  total energy-change (2. order) :-0.2744002E-08  (-0.2592775E-08)
@@ -1973,14 +1973,14 @@ Coulomb truncation method
 --------------------------------------- Iteration      1(   6)  ---------------------------------------
 
 
-    POTLOK:  cpu time      0.0054: real time      0.0056
+    POTLOK:  cpu time      0.0077: real time      0.0078
     SETDIJ:  cpu time      0.0009: real time      0.0009
-     EDDAV:  cpu time      1.2050: real time      1.2127
+     EDDAV:  cpu time      1.2281: real time      1.2282
        DOS:  cpu time      0.0011: real time      0.0011
-    CHARGE:  cpu time      0.0097: real time      0.0098
-    MIXING:  cpu time      0.0006: real time      0.0008
+    CHARGE:  cpu time      0.0096: real time      0.0096
+    MIXING:  cpu time      0.0007: real time      0.0007
     --------------------------------------------
-      LOOP:  cpu time      1.2227: real time      1.2308
+      LOOP:  cpu time      1.2482: real time      1.2483
 
  eigenvalue-minimisations  : 11408
  total energy-change (2. order) : 0.1251574E+00  (-0.8289209E-02)
@@ -2023,14 +2023,14 @@ Coulomb truncation method
 --------------------------------------- Iteration      1(   7)  ---------------------------------------
 
 
-    POTLOK:  cpu time      0.0054: real time      0.0056
+    POTLOK:  cpu time      0.0055: real time      0.0056
     SETDIJ:  cpu time      0.0008: real time      0.0008
-     EDDAV:  cpu time      1.2459: real time      1.2538
+     EDDAV:  cpu time      1.2725: real time      1.2725
        DOS:  cpu time      0.0011: real time      0.0011
-    CHARGE:  cpu time      0.0098: real time      0.0099
+    CHARGE:  cpu time      0.0098: real time      0.0098
     MIXING:  cpu time      0.0003: real time      0.0003
     --------------------------------------------
-      LOOP:  cpu time      1.2633: real time      1.2714
+      LOOP:  cpu time      1.2901: real time      1.2902
 
  eigenvalue-minimisations  : 11888
  total energy-change (2. order) : 0.5699320E-01  (-0.1542478E-01)
@@ -2073,14 +2073,14 @@ Coulomb truncation method
 --------------------------------------- Iteration      1(   8)  ---------------------------------------
 
 
-    POTLOK:  cpu time      0.0052: real time      0.0053
-    SETDIJ:  cpu time      0.0008: real time      0.0008
-     EDDAV:  cpu time      0.9586: real time      0.9647
-       DOS:  cpu time      0.0011: real time      0.0011
+    POTLOK:  cpu time      0.0057: real time      0.0057
+    SETDIJ:  cpu time      0.0009: real time      0.0009
+     EDDAV:  cpu time      0.9827: real time      0.9827
+       DOS:  cpu time      0.0012: real time      0.0012
     CHARGE:  cpu time      0.0097: real time      0.0097
     MIXING:  cpu time      0.0003: real time      0.0003
     --------------------------------------------
-      LOOP:  cpu time      0.9757: real time      0.9820
+      LOOP:  cpu time      1.0004: real time      1.0004
 
  eigenvalue-minimisations  :  9728
  total energy-change (2. order) :-0.1041513E-02  (-0.2979710E-03)
@@ -2123,14 +2123,14 @@ Coulomb truncation method
 --------------------------------------- Iteration      1(   9)  ---------------------------------------
 
 
-    POTLOK:  cpu time      0.0054: real time      0.0056
+    POTLOK:  cpu time      0.0056: real time      0.0057
     SETDIJ:  cpu time      0.0008: real time      0.0008
-     EDDAV:  cpu time      1.3279: real time      1.3363
+     EDDAV:  cpu time      1.3680: real time      1.3680
        DOS:  cpu time      0.0011: real time      0.0011
-    CHARGE:  cpu time      0.0097: real time      0.0098
+    CHARGE:  cpu time      0.0097: real time      0.0097
     MIXING:  cpu time      0.0003: real time      0.0003
     --------------------------------------------
-      LOOP:  cpu time      1.3452: real time      1.3539
+      LOOP:  cpu time      1.3855: real time      1.3856
 
  eigenvalue-minimisations  : 12608
  total energy-change (2. order) :-0.1949607E-03  (-0.2040997E-04)
@@ -2173,14 +2173,14 @@ Coulomb truncation method
 --------------------------------------- Iteration      1(  10)  ---------------------------------------
 
 
-    POTLOK:  cpu time      0.0055: real time      0.0056
-    SETDIJ:  cpu time      0.0008: real time      0.0008
-     EDDAV:  cpu time      1.1200: real time      1.1274
-       DOS:  cpu time      0.0012: real time      0.0012
-    CHARGE:  cpu time      0.0097: real time      0.0098
-    MIXING:  cpu time      0.0004: real time      0.0004
+    POTLOK:  cpu time      0.0057: real time      0.0057
+    SETDIJ:  cpu time      0.0009: real time      0.0009
+     EDDAV:  cpu time      1.1408: real time      1.1408
+       DOS:  cpu time      0.0011: real time      0.0011
+    CHARGE:  cpu time      0.0097: real time      0.0097
+    MIXING:  cpu time      0.0003: real time      0.0003
     --------------------------------------------
-      LOOP:  cpu time      1.1376: real time      1.1452
+      LOOP:  cpu time      1.1584: real time      1.1584
 
  eigenvalue-minimisations  : 10960
  total energy-change (2. order) :-0.1434931E-04  (-0.9837050E-06)
@@ -2223,14 +2223,14 @@ Coulomb truncation method
 --------------------------------------- Iteration      1(  11)  ---------------------------------------
 
 
-    POTLOK:  cpu time      0.0055: real time      0.0056
+    POTLOK:  cpu time      0.0057: real time      0.0057
     SETDIJ:  cpu time      0.0008: real time      0.0008
-     EDDAV:  cpu time      1.2621: real time      1.2701
-       DOS:  cpu time      0.0011: real time      0.0011
-    CHARGE:  cpu time      0.0096: real time      0.0097
-    MIXING:  cpu time      0.0004: real time      0.0004
+     EDDAV:  cpu time      1.2845: real time      1.2845
+       DOS:  cpu time      0.0012: real time      0.0012
+    CHARGE:  cpu time      0.0097: real time      0.0097
+    MIXING:  cpu time      0.0003: real time      0.0003
     --------------------------------------------
-      LOOP:  cpu time      1.2795: real time      1.2878
+      LOOP:  cpu time      1.3021: real time      1.3022
 
  eigenvalue-minimisations  : 12048
  total energy-change (2. order) :-0.1881964E-05  (-0.2878359E-06)
@@ -2273,14 +2273,14 @@ Coulomb truncation method
 --------------------------------------- Iteration      1(  12)  ---------------------------------------
 
 
-    POTLOK:  cpu time      0.0055: real time      0.0056
+    POTLOK:  cpu time      0.0056: real time      0.0056
     SETDIJ:  cpu time      0.0009: real time      0.0009
-     EDDAV:  cpu time      1.1587: real time      1.1661
+     EDDAV:  cpu time      1.1811: real time      1.1811
        DOS:  cpu time      0.0011: real time      0.0011
     CHARGE:  cpu time      0.0096: real time      0.0096
-    MIXING:  cpu time      0.0004: real time      0.0004
+    MIXING:  cpu time      0.0005: real time      0.0005
     --------------------------------------------
-      LOOP:  cpu time      1.1762: real time      1.1837
+      LOOP:  cpu time      1.1988: real time      1.1988
 
  eigenvalue-minimisations  : 11232
  total energy-change (2. order) :-0.2603864E-06  (-0.4317589E-07)
@@ -2324,11 +2324,11 @@ Coulomb truncation method
 
 
     POTLOK:  cpu time      0.0055: real time      0.0056
-    SETDIJ:  cpu time      0.0008: real time      0.0008
-     EDDAV:  cpu time      1.0294: real time      1.0360
+    SETDIJ:  cpu time      0.0009: real time      0.0009
+     EDDAV:  cpu time      1.0480: real time      1.0480
        DOS:  cpu time      0.0011: real time      0.0011
     --------------------------------------------
-      LOOP:  cpu time      1.0371: real time      1.0438
+      LOOP:  cpu time      1.0557: real time      1.0558
 
  eigenvalue-minimisations  :  9680
  total energy-change (2. order) :-0.3076957E-07  (-0.2257525E-09)
@@ -7344,14 +7344,14 @@ Coulomb truncation method
 ------------------------ aborting loop because EDIFF is reached ----------------------------------------
 
 
-    CHARGE:  cpu time      0.0098: real time      0.0099
-    FORLOC:  cpu time      0.0004: real time      0.0004
-    FORNL :  cpu time      0.0062: real time      0.0062
-    STRESS:  cpu time      0.0599: real time      0.0604
-    FORCOR:  cpu time      0.0053: real time      0.0053
-    FORHAR:  cpu time      0.0013: real time      0.0014
+    CHARGE:  cpu time      0.0098: real time      0.0098
+    FORLOC:  cpu time      0.0001: real time      0.0001
+    FORNL :  cpu time      0.0065: real time      0.0065
+    STRESS:  cpu time      0.0615: real time      0.0615
+    FORCOR:  cpu time      0.0057: real time      0.0057
+    FORHAR:  cpu time      0.0012: real time      0.0013
     MIXING:  cpu time      0.0003: real time      0.0003
-    OFIELD:  cpu time      0.0002: real time      0.0002
+    OFIELD:  cpu time      0.0001: real time      0.0001
 
   FORCE on cell =-STRESS in cart. coord.  units (eV):
   Direction    XX          YY          ZZ          XY          YZ          ZX
@@ -7416,14 +7416,14 @@ Coulomb truncation method
 --------------------------------------------------------------------------------------------------------
 
 
-    POTLOK:  cpu time      0.0060: real time      0.0061
+    POTLOK:  cpu time      0.0067: real time      0.0067
 
 
 --------------------------------------------------------------------------------------------------------
 
 
  writing wavefunctions
-     LOOP+:  cpu time     15.6357: real time     15.7468
+     LOOP+:  cpu time     16.0305: real time     16.0410
     4ORBIT:  cpu time      0.0000: real time      0.0000
 
  total amount of memory used by VASP MPI-rank0    33841. kBytes
@@ -7441,14 +7441,14 @@ Coulomb truncation method
  General timing and accounting informations for this job:
  ========================================================
   
-                  Total CPU time used (sec):       17.217
-                            User time (sec):       16.476
-                          System time (sec):        0.741
-                         Elapsed time (sec):       18.888
+                  Total CPU time used (sec):       17.671
+                            User time (sec):       16.756
+                          System time (sec):        0.915
+                         Elapsed time (sec):       19.524
   
-                   Maximum memory used (kb):      190784.
+                   Maximum memory used (kb):      191628.
                    Average memory used (kb):          N/A
   
-                          Minor page faults:        22478
-                          Major page faults:            0
-                 Voluntary context switches:         5448
+                          Minor page faults:        23222
+                          Major page faults:            2
+                 Voluntary context switches:         4141
