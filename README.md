@@ -44,7 +44,8 @@ Values are read from the results CSVs listed in the last column; the notebooks t
 | hydrostatic gap deformation potential $a$ | 1.83 eV | about 1.5 eV | `VASP/DPT_results.csv` |
 | $dE_g/dP$ | −18.9 meV/GPa | about −15 meV/GPa | `Hydrostatic_scalars_linear.csv` |
 | bulk modulus from the equation of state | 97.3 GPa | 97.9 GPa (exp.) | `Hydrostatic_scalars_linear.csv` |
-| $\Xi_u$ | 8.89 eV | 9.0 ± 2 eV | `uniaxial_scalars.csv` |
+| $\Xi_u$ | 8.89 eV | 8.77 eV (Yu & Cardona); 9.0 ± 2 eV (Hamaguchi) | `uniaxial_scalars.csv` |
+| valence shear deformation potential $\lvert b\rvert$ (from the $\Gamma_{25'}$ split, no spin–orbit) | 2.36 eV | 2.2 eV (Yu & Cardona) | `uniaxial_scalars.csv` (`b_star`) |
 | $\Xi_d$ (core-level reference) | ≈ 0 eV | reference-dependent | `Uniaxial.ipynb` |
 | $m_l$, $m_t$ | 0.956, 0.193 $m_e$ | 0.916–0.98, 0.19 | `uniaxial_scalars.csv` |
 | $C_{11}$, $C_{12}$ | 161.9, 65.2 GPa | 165.7, 63.9 GPa | `uniaxial_scalars.csv` |
@@ -54,6 +55,7 @@ Values are read from the results CSVs listed in the last column; the notebooks t
 
 Notes on these numbers:
 
+- $\lvert b\rvert$ is the splitting of the valence triplet at $\Gamma$ divided by 3. Without spin–orbit coupling the triplet splits under [100] strain by $3b\,\varepsilon$, with $b = (l-m)/3$ in the constants of Bir & Pikus (§30), and this $b$ equals the one quoted for the spin–orbit-split $J = 3/2$ states when the spin–orbit splitting does not depend on strain (Yu & Cardona, Problem 3.8). Details in `VASP/Uniaxial_strain/uniaxial_theory.md`, §3.5.
 - $\pi_{11}/\pi_{12} = -2$ holds exactly in the rigid-valley model and does not depend on τ. It follows from the conserved trace of the valley shifts (a uniaxial strain moves carriers between valleys but does not change their total), so it checks the repopulation part of the model, not the magnitude. Smith's ratio is −1.91.
 - The magnitudes of $\pi_{11}$ and $\pi_{12}$ are about 84 % and 80 % of Smith's. The remaining difference is attributed to the constant-τ approximation, which ignores that the scattering rate depends on the valley and on strain.
 - The masses are fitted to eigenvalues read from `vaspout.h5`, which stores them in double precision. The OUTCAR prints them to 0.1 meV, and this rounding made the earlier fits unstable (the curvature signal over the fitting window is about 0.7 meV).
@@ -76,7 +78,7 @@ The e-ph shear runs use strains of 0.2–1 %, which is about 30 times above the 
 ```
 VASP/                          DFT part; details in VASP/code_guide.md
 ├── params.py                  shared inputs: strain lists, INCAR settings, meshes, constants
-├── outcar_io.py               extract_run() for OUTCAR, read_bands_h5() for vaspout.h5
+├── io_handler.py              readers: OUTCAR (extract_run), vaspout.h5 (read_bands_h5), band path (load_bs, kidx)
 ├── results_io.py              write and read the results CSVs
 ├── uniaxial_model.py          Herring-Vogt conductivity model used by the FEM handoff
 ├── readme.md                  physics of the DFT runs (KS equations, staged runs, k-paths)
@@ -132,6 +134,7 @@ Each of these caused a wrong result at least once:
 - C. Herring and E. Vogt, Phys. Rev. 101, 944 (1956)
 - Y. Kanda and K. Suzuki, Phys. Rev. B 43, 6754 (1991)
 - Roisin et al., npj Comput. Mater. (2024)
+- G. L. Bir and G. E. Pikus, *Symmetry and Strain-Induced Effects in Semiconductors* (Wiley/Halsted, New York, 1974; translated from the Russian edition, Nauka, Moscow, 1972)
 - P. Y. Yu and M. Cardona, *Fundamentals of Semiconductors*
 - C. Hamaguchi, *Basic Semiconductor Physics*
 

@@ -5,6 +5,7 @@ wsl_venv/
 .env/
 .venv/
 ENV/
+resources/
 
 # Python cache files
 __pycache__/
@@ -56,6 +57,7 @@ dist/
 *.old
 
 
+
 # Logs and database
 *.db
 *.sqlite
@@ -98,3 +100,13 @@ Desktop.ini
 
 # LaTeX temp dirs (if using latexmk)
 .latexmk_out/
+
+# dirs
+/private
+
+# private cluster settings
+*.env
+
+# VASP licensed data: POTCAR pseudopotentials, and vaspout*.h5 which embeds the full POTCAR (input/potcar/content)
+POTCAR*
+*.h5

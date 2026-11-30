@@ -13,7 +13,7 @@ params.py ──► <channel>/config_generate.py ──► <channel>/<SERIES>/ep
                                                       ▼
                          eps_*/OUTCAR.scf, OUTCAR.band, vasprun.*.xml, (e-ph: OUTCAR, vaspout.h5)
                                                       │
-                                  analysis notebook ──┤ outcar_io.extract_run(), pymatgen, h5py
+                                  analysis notebook ──┤ io_handler.extract_run(), pymatgen, h5py
                                                       │
                                     results_io.save_results() ──► *_scalars.csv / DPT_results.csv
                                                       │                    │
@@ -31,7 +31,7 @@ Each number has a single source, which avoids inconsistent or stale values. Inpu
 VASP/
 ├── params.py            shared inputs (strains, INCAR settings, meshes, constants)
 ├── results_io.py        write and read computed results (long-format CSV)
-├── outcar_io.py         extract_run(): parse one OUTCAR
+├── io_handler.py        readers: extract_run, read_bands_h5, load_bs, kidx, core_alignment
 ├── DPT.ipynb            deformation potentials from all channels -> DPT_results.csv
 ├── DPT_results.csv
 ├── Equilibirium_run/    reference cell: outputs/{OUTCAR.scf, OUTCAR.band, POSCAR, POTCAR}
@@ -55,7 +55,7 @@ The three modules are in `VASP/`. A notebook or script one folder below `VASP/` 
 import sys; sys.path.insert(0, "..")
 import params as P
 from results_io import save_results, load_result
-from outcar_io import extract_run
+from io_handler import extract_run
 ```
 
 After a module is edited, the kernel has to be restarted (or the module reloaded with `importlib.reload(P)`), because a running kernel keeps the version it imported first.
@@ -107,9 +107,20 @@ def _to_storable(v):
 
 after which `import ast` is no longer needed.
 
-### 3.3 `outcar_io.py`
+### 3.3 `io_handler.py`
 
 `extract_run(path)` parses one OUTCAR and returns a dict with `E_fermi`, `volume`, `TOTEN`, `pressure` (in kB, 1 kB = 0.1 GPa), `V_avg` (the mean electrostatic potential at the ion cores), `VBM`, `CBM`, `gap`, and the aligned edges `VBM_aligned = VBM - V_avg` and `CBM_aligned = CBM - V_avg`. It uses only the last `NKPTS` eigenvalue tables, which belong to the converged electronic step, and it counts a state as filled when its occupation is above 0.5. This works for a semiconductor with `SIGMA = 0.05`, but not for a metal, where occupations close to 0.5 are common. The function replaces three copies (Hydrostatic, Equilibrium, `outcar_explore`) that had diverged, so a fix now reaches every notebook.
+
+The other readers take a run folder (e.g. `nonlinear/eps_+0.0010`) or a file in it:
+
+| function | reads | returns |
+|---|---|---|
+| `read_bands_h5(h5_path)` | `vaspout.band.h5` or `vaspout.scf.h5` | eigenvalues at full precision, occupations, k-points (fractional and Cartesian), distance along the path, VBM, CBM, gap |
+| `load_bs(run_dir, kpoints_file="KPOINTS.line")` | `vasprun.band.xml` | a pymatgen band structure |
+| `kidx(bs, frac)` | a pymatgen band structure | index of the k-point at fractional coordinates `frac` |
+| `core_alignment(run_dir)` | `OUTCAR.band` | the averaged core potential, the same value as `V_avg` in `extract_run` |
+
+`read_bands_h5` is used for band edges and curvatures, because `OUTCAR` and `vasprun.xml` round eigenvalues to 0.1 meV. The core potential is only in `OUTCAR`, so `core_alignment` still reads it from there (4 decimals).
 
 Each strain folder has an SCF run and a band run, and they are valid for different numbers:
 
@@ -282,7 +293,7 @@ For n-type at 300 and 500 K the results change by less than 1 % from k96 to k128
 ## 10. Open items
 
 - Hydrostatic notebook: read `pressure` and `TOTEN` from `OUTCAR.scf` (in the strain loop and for `r_eq`), then run Restart & Run All. The saved `dEg_dP`, `B_eos`, `P_resid` and `TOTEN_eq` were computed from the band run and are wrong. With the SCF pressures dEg/dP is about −18.7 meV/GPa, which agrees with the −18.66 meV/GPa from DPT.
-- Replace the `extract_run` copies in Hydrostatic, Equilibrium and `outcar_explore` with `from outcar_io import extract_run`.
+- Replace the `extract_run` copies in Hydrostatic, Equilibrium and `outcar_explore` with `from io_handler import extract_run`.
 - `DPT_results.csv`: `eu` is a duplicate of `strains`, and `dEg/dP` is labelled eV/GPa but contains meV/GPa.
 - `\StrainRange` in `numbers.tex` still gives the nonlinear range.
 - Shorten `results_io.py`; make the shear and FEM notebooks write CSVs and remove the regex path from `export_numbers.py`.

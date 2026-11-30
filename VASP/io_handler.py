@@ -1,12 +1,12 @@
 """
-outcar_io.py
+io_handler.py
 
 Readers for VASP output files, shared by all strain channels.
 One copy of each parser, so a fix reaches every notebook.
 
 Usage from a notebook one folder down (e.g. VASP/Hydrostatic_strain/):
     import sys; sys.path.insert(0, "..")
-    from outcar_io import extract_run, read_bands_h5
+    from io_handler import extract_run, read_bands_h5, load_bs, kidx, core_alignment
 """
 
 import re
@@ -14,6 +14,16 @@ from pathlib import Path
 
 import h5py
 import numpy as np
+from pymatgen.io.vasp import BSVasprun
+
+
+def _core_potential(text):
+    """Mean of the "average (electrostatic) potential at core" block of an OUTCAR, or None."""
+    m = re.search(r"average \(electrostatic\) potential at core.*?\n.*?\n"
+                  r"((?:\s+\d+\s+[-\d.]+)+)", text, re.DOTALL)
+    if m is None:
+        return None
+    return float(np.mean([float(x) for x in re.findall(r"-?\d+\.\d+", m.group(1))]))
 
 
 def extract_run(outcar_path):
@@ -29,14 +39,7 @@ def extract_run(outcar_path):
     TOTEN = float(re.findall(r"free  energy   TOTEN\s*=\s*([-\d.]+)", text)[-1])
     P     = float(re.findall(r"external pressure =\s*([-\d.]+)", text)[-1])   # kBar
 
-    # average electrostatic potential at the cores, for cross-run alignment
-    pot_block = re.search(
-        r"average \(electrostatic\) potential at core.*?\n.*?\n((?:\s+\d+\s+[-\d.]+)+)",
-        text, re.DOTALL)
-    V_avg = None
-    if pot_block:
-        nums = re.findall(r"-?\d+\.\d+", pot_block.group(1))
-        V_avg = float(np.mean([float(x) for x in nums]))
+    V_avg = _core_potential(text)   # average electrostatic potential at the cores, for cross-run alignment
 
     # eigenvalues: last SCF block only
     kpat = re.compile(
@@ -103,4 +106,30 @@ def read_bands_h5(h5_path, spin=0):
     VBM = float(E[occ > 0.5].max())
     CBM = float(E[occ <= 0.5].min())
     return {"E": E, "occ": occ, "k_frac": k_frac, "k_cart": k_cart, "dist": dist,
-            "VBM": VBM, "CBM": CBM, "gap": CBM - VBM}
+            "VBM": VBM, "CBM": CBM, "gap": CBM - VBM} 
+
+
+
+def load_bs(run_dir, kpoints_file="KPOINTS.line"):
+    """pymatgen band structure of the band run in run_dir (e.g. ".../nonlinear/eps_+0.0010")."""
+    run_dir = Path(run_dir)
+    return BSVasprun(str(run_dir / "vasprun.band.xml")).get_band_structure(
+        kpoints_filename=str(run_dir / kpoints_file), line_mode=True)
+
+
+def kidx(bs, frac, tol=2e-3):
+    """Index of the first k-point of bs at fractional coordinates frac."""
+    for i, kp in enumerate(bs.kpoints):
+        if np.allclose(kp.frac_coords, frac, atol=tol):
+            return i
+    raise ValueError(f"k-point {frac} not on path")
+
+
+def core_alignment(run_dir):
+    """Average electrostatic potential at the cores in run_dir/OUTCAR.band [eV]:
+    the common reference for comparing band energies across strained cells."""
+    outcar = Path(run_dir) / "OUTCAR.band"
+    V = _core_potential(outcar.read_text())
+    if V is None:
+        raise ValueError(f"no core-potential block in {outcar}")
+    return V

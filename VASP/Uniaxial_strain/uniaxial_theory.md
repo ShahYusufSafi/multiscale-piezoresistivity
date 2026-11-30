@@ -232,6 +232,43 @@ Running the mass legs at each strain point would give $dm/d\varepsilon$, the str
 *In the notebook: Part 3, the sweep cell uses `.min()` on each leg; the mass legs are built by `config_generate_legs.py` (§2.4).*
 
 
+## 3.5 Parity of the strain response
+
+Under $\varepsilon \to -\varepsilon$ the conduction split and the valence split behave differently, which shows what each one should be fitted against. Any response sampled on a symmetric grid $\pm\varepsilon$ can be expanded in a Taylor series and separated into an odd and an even part:
+
+$$f(\varepsilon) = f_0 + f_1\,\varepsilon + \tfrac12 f_2\,\varepsilon^2 + \mathcal O(\varepsilon^3),$$
+
+$$\text{odd}(\varepsilon) = \frac{f(\varepsilon) - f(-\varepsilon)}{2} = f_1\,\varepsilon + \mathcal O(\varepsilon^3),
+\qquad
+\text{even}(\varepsilon) = \frac{f(\varepsilon) + f(-\varepsilon)}{2} - f_0 = \tfrac12 f_2\,\varepsilon^2 + \mathcal O(\varepsilon^4).$$
+
+The first-order term changes sign with the strain and is odd, and the second-order term keeps its sign and is even. An odd function is symmetric under a rotation by 180° about the origin, not under a mirror, so on a plot it rises on one side and falls on the other; an even function is a mirror image about $\varepsilon = 0$.
+
+**Conduction split: odd, with a small second-order even part.** With $f_1 = \Xi_u$ and $f_2 = \Xi_u^{(2)}$,
+
+$$\text{split}(\varepsilon) = \Xi_u\,\varepsilon + \tfrac12\,\Xi_u^{(2)}\,\varepsilon^2 + \mathcal O(\varepsilon^3).$$
+
+In the nonlinear series the odd part divided by $\varepsilon$ is 8.896, 8.896 and 8.885 eV at $\varepsilon$ = 0.002, 0.005 and 0.01, which is $\Xi_u$. The even part is $-0.05$, $-0.29$ and $-1.22$ meV, and even/$\varepsilon^2$ is constant to about 5 % ($-11.6$ to $-12.2$ eV), so it is a second-order term with $\tfrac12\Xi_u^{(2)} \approx -12$ eV. It is small (1.2 meV against 89 meV at 1 %) and is the reason $+\varepsilon$ and $-\varepsilon$ do not mirror each other exactly. It does not bias the fitted $\Xi_u$: on a symmetric grid an $\varepsilon^2$ term is orthogonal to the slope of a linear least-squares fit, so it cancels.
+
+A sampling error could also produce an even part: the valley minimum moves along $\Delta$ under strain, and `.min()` takes the nearest grid point, not the true minimum. To exclude this, the even part was recomputed with the vertex of a parabola through the three lowest points of each leg; it changes from $-1.224$ to $-1.208$ meV at 1 %, so the $\varepsilon^2$ term is physical and not a sampling artefact.
+
+**Valence split: even, but first order.** Under [100] strain the $\Gamma_{25'}$ triplet at $\Gamma$ splits into a singlet ($p_x$, along the strain axis) and a doublet ($p_y, p_z$). This is a different situation from the conduction valleys. A $\Delta$ valley is a single non-degenerate state at its own k-point, so the strain only shifts it, by an amount set by the orientation of its axis (Bir & Pikus, §29, Eq. (29.29), p. 306). The triplet is three degenerate states at one k-point, and the strain acts on them as a $3\times3$ matrix and splits them (Bir & Pikus, §30, Eqs. (30.1)–(30.2), p. 310). Bir & Pikus label the three states $X, Y, Z$ for all triplets at $\Gamma$, because the strain matrix has the same form for each: for $\Gamma_{15}$ they transform like $x, y, z$, for $\Gamma_{15}'$ like $J_x, J_y, J_z$, and for $\Gamma_{25'}$, the valence top of Si, like $yz, zx, xy$ (p. 310). The splitting part of the strain is the traceless $\Gamma_{12}$ part, so the mean of the three levels is not changed by it, only by the hydrostatic part $\mathrm{Tr}\,\varepsilon$. With a fixed mean, a 2 + 1 split must satisfy
+
+$$2\,x_\text{doublet} + x_\text{singlet} = 0 \;\Rightarrow\; x_\text{singlet} = -2\,x_\text{doublet},$$
+
+and the data follow this $-2 : +1$ pattern (e.g. $-0.0472$, $+0.0236$, $+0.0236$ eV from the mean at $\varepsilon = +0.01$). The signed singlet–doublet gap is linear in $\varepsilon$ and odd. `Ev_split = Ev.max() - Ev.min()` is its absolute value, $c\,|\varepsilon|$, which is even because $|-\varepsilon| = |\varepsilon|$, but first order: a V shape, not a parabola. For this reason it is fitted against `np.abs(eps)`; the even part divided by $|\varepsilon|$ is 7.064 eV at all three strains, which is `b_slope`.
+
+The span `max - min` covers the full $-2 : +1$ pattern, i.e. three times the shift of one doublet level, so `b_star = b_slope / 3` is the shift of one level per unit strain. This is the normalisation of the Pikus–Bir strain Hamiltonian without spin–orbit coupling (Yu & Cardona, Problem 3.8(d), Eq. (3.41), solution in Appendix B):
+
+$$H_\text{PB} = a\,\mathrm{Tr}\,\varepsilon + 3b^*\left[\left(L_x^2 - \tfrac{L^2}{3}\right)\varepsilon_{xx} + \text{c.p.}\right] + \dots$$
+
+Under [100] strain the $L = 1$ triplet splits into a doublet shifted by $b^*(\varepsilon_{xx}-\varepsilon_{yy})$ and a singlet shifted by $-2b^*(\varepsilon_{xx}-\varepsilon_{yy})$, a total splitting of $3b^*(\varepsilon_{xx}-\varepsilon_{yy})$. Bir & Pikus write the same result with three constants $l, m, n$: the diagonal element of the strain matrix for $X$ is $l\,\varepsilon_{xx} + m(\varepsilon_{yy}+\varepsilon_{zz})$, and cyclically for $Y$ and $Z$, and $a = (l+2m)/3$, $b = (l-m)/3$, $d = n/\sqrt3$ (§30, p. 311). Under $\varepsilon_{xx} = \varepsilon$ alone, $X$ shifts by $l\varepsilon$ and $Y, Z$ by $m\varepsilon$, so the span is $(l-m)\varepsilon = 3b\varepsilon$. In the clamped cell $\varepsilon_{xx}-\varepsilon_{yy} = \varepsilon$, so the span is $3b^*\varepsilon$ and $|b^*|$ = `b_slope / 3`. With spin–orbit coupling the four-fold $J = 3/2$ states split into two doublets by $2b(\varepsilon_{xx}-\varepsilon_{yy})$ instead; the factor $3/2$ between the two splittings is the ratio of the degeneracies of the initial states (6 and 4, including spin). Yu & Cardona define the two Hamiltonians so that $b^* = b$ when the spin–orbit splitting does not depend on strain, which is the usual assumption. Our $b^* = 2.355$ eV can therefore be compared directly with $|b| = 2.2$ eV for Si (Yu & Cardona, Table 3.1), a difference of 7 %. The runs have no spin–orbit coupling (`LSORBIT = F`), which avoids a second effect: with spin–orbit coupling, a strain large enough that $b\varepsilon$ is not small compared with the spin–orbit splitting (44 meV in Si) couples the $m_J = \pm 1/2$ states of $J = 3/2$ and $J = 1/2$, and the splitting becomes nonlinear in strain (Yu & Cardona, Appendix B, solution to Problem 3.8).
+
+VASP returns the eigenvalues at each k-point sorted by energy, so the column of the singlet is its rank, not a label. In these runs the singlet lies above the doublet for $\varepsilon < 0$ (last column) and below it for $\varepsilon > 0$ (first column), so it moves from column 2 to column 0 across $\varepsilon = 0$ although it is the same orbital. `Ev.max() - Ev.min()` does not depend on the order, but any code that follows one state by its column does.
+
+*In the notebook: Part 3, "Parity of the strain response" (`split`, `Ev_split`, `b_star`).*
+
+
 ---
 
 ## Overlaps with other files (to resolve later)
@@ -248,4 +285,4 @@ The same theory also appears in these places:
 | Conductivity from band structure | §1.3 | `../readme.md`, §2 "From bands to conductivity" |
 | Cyclotron picture: tilted field projects a fixed mass tensor | Part 1 intro, §2.1, §3.1 | — |
 | Herring–Vogt form and the split $\Xi_u(\varepsilon_{xx}-\varepsilon_{yy})$ | §1.1, §3.2 | `../DPT.md`, "The Herring–Vogt form" |
-| Energy alignment with the core potential | §3.3 | `../outcar_io.py` (`extract_run`), hydrostatic notebook Part 1 |
+| Energy alignment with the core potential | §3.3 | `../io_handler.py` (`extract_run`), hydrostatic notebook Part 1 |
